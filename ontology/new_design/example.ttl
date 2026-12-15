@@ -95,130 +95,130 @@
                  :name "Human Oversight" .
 
 
-###  https://w3id.org/airism#motif1
-:motif1 rdf:type owl:NamedIndividual ,
-                 :RiskMotif ;
+###  https://w3id.org/airism#pattern1
+:pattern1 rdf:type owl:NamedIndividual ,
+                 :RiskPattern ;
         :indicatesRisk :prompt_injection ;
-        :manifestsAt :motif1_input ;
-        :requiresContext :motif1_architeture ;
+        :manifestsAt :pattern1_input ;
+        :requiresContext :pattern1_architeture ;
         :description "A large language model (LLM) is used to infer on data supplied by a user" ;
         :identifier "M-001" ;
         :name "LLLM infer on supplied data" .
 
 
-###  https://w3id.org/airism#motif1_architeture
-:motif1_architeture rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern1_architeture
+:pattern1_architeture rdf:type owl:NamedIndividual ,
                              :ArchitecturalContext ;
-                    :hasElement :motif1_infer ,
-                                :motif1_input ,
-                                :motif1_llm ,
-                                :motif1_output ;
-                    :name "Motif 1 Architecture" .
+                    :hasElement :pattern1_infer ,
+                                :pattern1_input ,
+                                :pattern1_llm ,
+                                :pattern1_output ;
+                    :name "Pattern 1 Architecture" .
 
 
-###  https://w3id.org/airism#motif1_infer
-:motif1_infer rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern1_infer
+:pattern1_infer rdf:type owl:NamedIndividual ,
                        :Infer ;
-              :produces :motif1_output ;
-              :uses :motif1_input ,
-                    :motif1_llm .
+              :produces :pattern1_output ;
+              :uses :pattern1_input ,
+                    :pattern1_llm .
 
 
-###  https://w3id.org/airism#motif1_input
-:motif1_input rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern1_input
+:pattern1_input rdf:type owl:NamedIndividual ,
                        :Data .
 
 
-###  https://w3id.org/airism#motif1_llm
-:motif1_llm rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern1_llm
+:pattern1_llm rdf:type owl:NamedIndividual ,
                      :LLM .
 
 
-###  https://w3id.org/airism#motif1_output
-:motif1_output rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern1_output
+:pattern1_output rdf:type owl:NamedIndividual ,
                         :Data .
 
 
-###  https://w3id.org/airism#motif2
-:motif2 rdf:type owl:NamedIndividual ,
-                 :RiskMotif ;
+###  https://w3id.org/airism#pattern2
+:pattern2 rdf:type owl:NamedIndividual ,
+                 :RiskPattern ;
         :indicatesRisk :sensitive_data_exposure ;
-        :manifestsAt :motif2_output ,
-                     :motif2_stored ;
-        :requiresContext :motif2_architeture ;
+        :manifestsAt :pattern2_output ,
+                     :pattern2_stored ;
+        :requiresContext :pattern2_architeture ;
         :description "A large language model (LLM) is used to infer on personal data supplied by a user" ;
         :identifier "M-002" ;
         :name "LLLM infer on supplied personal data" .
 
 
-###  https://w3id.org/airism#motif2_architeture
-:motif2_architeture rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern2_architeture
+:pattern2_architeture rdf:type owl:NamedIndividual ,
                              :ArchitecturalContext ;
-                    :hasElement :motif2_infer ,
-                                :motif2_llm ,
-                                :motif2_output ,
-                                :motif2_stored ;
-                    :name "Motif 2 Architecture" .
+                    :hasElement :pattern2_infer ,
+                                :pattern2_llm ,
+                                :pattern2_output ,
+                                :pattern2_stored ;
+                    :name "Pattern 2 Architecture" .
 
 
-###  https://w3id.org/airism#motif2_infer
-:motif2_infer rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern2_infer
+:pattern2_infer rdf:type owl:NamedIndividual ,
                        :Infer ;
-              :produces :motif2_output ;
-              :uses :motif2_llm ,
-                    :motif2_stored .
+              :produces :pattern2_output ;
+              :uses :pattern2_llm ,
+                    :pattern2_stored .
 
 
-###  https://w3id.org/airism#motif2_llm
-:motif2_llm rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern2_llm
+:pattern2_llm rdf:type owl:NamedIndividual ,
                      :LLM .
 
 
-###  https://w3id.org/airism#motif2_output
-:motif2_output rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern2_output
+:pattern2_output rdf:type owl:NamedIndividual ,
                         :Data .
 
 
-###  https://w3id.org/airism#motif2_stored
-:motif2_stored rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern2_stored
+:pattern2_stored rdf:type owl:NamedIndividual ,
                         :PersonalData .
 
 
-###  https://w3id.org/airism#motif3
-:motif3 rdf:type owl:NamedIndividual ,
-                 :RiskMotif ;
+###  https://w3id.org/airism#pattern3
+:pattern3 rdf:type owl:NamedIndividual ,
+                 :RiskPattern ;
         :indicatesRisk :unexplainable_output ;
-        :manifestsAt :motif3_output ;
+        :manifestsAt :pattern3_output ;
         :requiresContext :financial_services ,
-                         :motif3_architecture ;
+                         :pattern3_architecture ;
         :description "required explainable for decision from LLM output in financial domain" ;
         :identifier "M-003" ;
         :name "LLM use in financial services domain" .
 
 
-###  https://w3id.org/airism#motif3_architecture
-:motif3_architecture rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern3_architecture
+:pattern3_architecture rdf:type owl:NamedIndividual ,
                               :ArchitecturalContext ;
-                     :hasElement :motif3_infer ,
-                                 :motif3_llm ,
-                                 :motif3_output ;
-                     :name "Motif3 Architecture" .
+                     :hasElement :pattern3_infer ,
+                                 :pattern3_llm ,
+                                 :pattern3_output ;
+                     :name "Pattern3 Architecture" .
 
 
-###  https://w3id.org/airism#motif3_infer
-:motif3_infer rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern3_infer
+:pattern3_infer rdf:type owl:NamedIndividual ,
                        :Infer ;
-              :produces :motif3_output ;
-              :uses :motif3_llm .
+              :produces :pattern3_output ;
+              :uses :pattern3_llm .
 
 
-###  https://w3id.org/airism#motif3_llm
-:motif3_llm rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern3_llm
+:pattern3_llm rdf:type owl:NamedIndividual ,
                      :LLM .
 
 
-###  https://w3id.org/airism#motif3_output
-:motif3_output rdf:type owl:NamedIndividual ,
+###  https://w3id.org/airism#pattern3_output
+:pattern3_output rdf:type owl:NamedIndividual ,
                         :Data .
 
 
@@ -246,7 +246,8 @@
                              :hasArchitecturalContext :qa_architecture ;
                              :hasAutonomyLevel :assistive ;
                              :hasLifecycleStage :operation ;
-                             :hasTask :question_answering ;
+                             :hasTask :retrieval ,
+                                      :generation_creation_unstructured_text ;
                              :isWorkflowOf :bank_support_assistant .
 
 

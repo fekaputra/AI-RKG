@@ -13,10 +13,10 @@ staging/incidents/incidents.csv
 sources/manual/beam_core.ttl
 extractor/*/cache/
 extractor/*/output/prompts_preview/
-extractor/llm_motif/output/**/profiles.jsonl
-extractor/llm_motif/output/**/invalid_profiles.jsonl
-extractor/llm_motif/output/**/motifs.jsonl
-extractor/llm_motif/output/**/invalid_motifs.jsonl
+extractor/llm_motif/output/**/workflows.jsonl
+extractor/llm_motif/output/**/invalid_workflows.jsonl
+extractor/llm_motif/output/**/patterns.jsonl
+extractor/llm_motif/output/**/invalid_patterns.jsonl
 extractor/llm_motif/output/**/*.md
 site/*
 !site/.gitkeep

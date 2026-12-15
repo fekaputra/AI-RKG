@@ -49,19 +49,19 @@ def cfg(tmp_path):
     conf["provider"] = "fake"
     conf["concurrency"] = 1
     conf["shortlist"]["k_risks"] = 2
-    conf["group"]["min_support"] = 1
+    conf["group"]["architectural_group_threshold"] = 1
     conf["affects"] = {"min_support": 99}
     conf["leads_to"] = {"min_support": 99}
-    conf["model"] = {"profile": "claude-haiku-5-5", "abstract": "claude-sonnet-5-5", "judge": "judge-model"}
+    conf["model"] = {"extract": "claude-haiku-5-5", "abstract": "claude-sonnet-5-5", "judge": "judge-model"}
     conf["judge"].pop("provider", None)
-    conf["judge"].pop("systems_provider", None)
+    conf["judge"].pop("workflows_provider", None)
     conf["scope"]["aiid_require_gmf"] = True
-    conf["group"]["application_min_support"] = 8
+    conf["group"]["application_group_threshold"] = 8
     conf["retries_on_invalid"] = 1
     conf["abstract_concurrency"] = 1
-    conf["judge"]["systems"] = False
+    conf["judge"]["workflows"] = False
     conf["evaluation"] = {"test_fraction": 0}
-    conf["motif_checks"] = {"max_match_share": 1, "min_group_matched": 0}
+    conf["pattern_rule"] = {"upper_bound": 1, "lower_bound": 0}
     (tmp_path / "staging").mkdir()
     conf["paths"].update({"incidents": "data/incidents.csv", "risks": "data/risks.csv", "output_dir": "output",
                           "cache_dir": "cache", "accepted_dir": "staging"})

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/airkg/llm_motif/profile.schema.json",
-  "title": "Extracted AI system of one incident record (enums are filled in per call)",
+  "$id": "https://w3id.org/airism/llm_motif/workflow.schema.json",
+  "title": "Extracted AI workflow of one incident record (enums are filled in per call)",
   "type": "object",
   "properties": {
     "elements": {

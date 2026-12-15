@@ -8,15 +8,16 @@
 @base <https://w3id.org/airism#> .
 
 <https://w3id.org/airism> rdf:type owl:Ontology ;
-                            rdfs:label "AI Risk Motif (AIRiMO) Ontology"@en ;
+                            rdfs:label "AIRISM Ontology"@en ;
+                            rdfs:comment "AIRISM (working expansion: AI Risk Manifestation) is an ontology of AI risk patterns: recurring conditions in an AI workflow under which a catalogued AI risk arises."@en ;
                             owl:versionInfo "1.0"@en .
 
 #################################################################
 #    Annotation properties
 #################################################################
 
-###  https://w3id.org/airism#forMotif
-:forMotif rdf:type owl:AnnotationProperty .
+###  https://w3id.org/airism#forPattern
+:forPattern rdf:type owl:AnnotationProperty .
 
 
 #################################################################
@@ -48,6 +49,12 @@
                   rdfs:subPropertyOf :hasContext ;
                   rdfs:domain :AIWorkflow ;
                   rdfs:range :AutonomyLevel .
+
+
+###  https://w3id.org/airism#hasCapability
+:hasCapability rdf:type owl:ObjectProperty ;
+               rdfs:domain :AISystem ;
+               rdfs:range :Capability .
 
 
 ###  https://w3id.org/airism#hasContext
@@ -114,7 +121,7 @@
 ###  https://w3id.org/airism#indicatesRisk
 :indicatesRisk rdf:type owl:ObjectProperty ;
                rdfs:subPropertyOf owl:topObjectProperty ;
-               rdfs:domain :RiskMotif ;
+               rdfs:domain :RiskPattern ;
                rdfs:range :Risk .
 
 
@@ -134,7 +141,7 @@
 
 ###  https://w3id.org/airism#manifestsAt
 :manifestsAt rdf:type owl:ObjectProperty ;
-             rdfs:domain :RiskMotif ;
+             rdfs:domain :RiskPattern ;
              rdfs:range :Element .
 
 
@@ -186,7 +193,7 @@
 ###  https://w3id.org/airism#requiresContext
 :requiresContext rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf owl:topObjectProperty ;
-                 rdfs:domain :RiskMotif ;
+                 rdfs:domain :RiskPattern ;
                  rdfs:range :Context .
 
 
@@ -324,6 +331,11 @@
                                  owl:onProperty :level ;
                                  owl:cardinality "1"^^xsd:nonNegativeInteger
                                ] .
+
+
+###  https://w3id.org/airism#Capability
+:Capability rdf:type owl:Class ;
+            rdfs:comment "A capability of an AI system, for example face recognition. It is not an application context and a risk pattern does not require it."@en .
 
 
 ###  https://w3id.org/airism#Context
@@ -467,8 +479,8 @@
                       ] .
 
 
-###  https://w3id.org/airism#RiskMotif
-:RiskMotif rdf:type owl:Class ;
+###  https://w3id.org/airism#RiskPattern
+:RiskPattern rdf:type owl:Class ;
            rdfs:subClassOf [ rdf:type owl:Restriction ;
                              owl:onProperty :manifestsAt ;
                              owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;

@@ -9,8 +9,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix t4b: <http://tool4boxology.org/> .
 
-#   Element subclasses      DPV 2.3 (dpv, tech, ai), exact matches only
-#   Task                    DPV-AI 2.3, ai:Capability
+#   Element subclasses      DPV 2.3 (dpv, tech, ai), exact matches only; form of data from the TÜV taxonomy
+#   Task                    TÜV AI System Taxonomy 0.1, category task
+#   Form of data            TÜV AI System Taxonomy 0.1, category input
+#   Capability              DPV-AI 2.3, ai:Capability (of an AI system; optional)
 #   Domain                  ISIC Rev.4, sections
 #   Deployment Environment  DPV 2.3, dpv:Location (concept: tech:DeploymentLocation)
 #   Lifecycle Stage         DPV-AI 2.3, ai:LifecycleStage
@@ -23,7 +25,7 @@
 #    Annotation properties
 #################################################################
 
-# Motif review provenance
+# Pattern review provenance
 
 :reviewedBy a owl:AnnotationProperty ;
     rdfs:subPropertyOf dct:contributor ;
@@ -98,29 +100,85 @@
     rdfs:comment "Data involved in the training of an AI system or model." ;
     skos:exactMatch ai:TrainingData .
 
+# Form of data (source: TÜV AI System Taxonomy 0.1, category input; the same terms describe the output of generation).
+
 :Text a owl:Class ;
     rdfs:subClassOf :Data ;
-    rdfs:label "Textual Content"@en ;
-    rdfs:comment "Content that is or has a textual component." ;
-    skos:exactMatch tech:TextualContent .
+    rdfs:label "Text"@en ;
+    rdfs:comment "Data in the form of text. Use a subclass when the text says which kind." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)".
+   
+:Token a owl:Class ;
+    rdfs:subClassOf :Text ;
+    rdfs:label "Token"@en ;
+    rdfs:comment "Sub-word units of text, the result of a tokenisation done before the AI system." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 
-:Image a owl:Class ;
-    rdfs:subClassOf :Data ;
-    rdfs:label "Image Content"@en ;
-    rdfs:comment "Content that is or has an image component." ;
-    skos:exactMatch tech:ImageContent .
+:StructuredText a owl:Class ;
+    rdfs:subClassOf :Text ;
+    rdfs:label "Structured Text"@en ;
+    rdfs:comment "Text with a consistent, at least partly predetermined format, e.g. JSON, Markdown or code." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 
-:Audio a owl:Class ;
-    rdfs:subClassOf :Data ;
-    rdfs:label "Audio Content"@en ;
-    rdfs:comment "Content that is or has an audio component." ;
-    skos:exactMatch tech:AudioContent .
+:UnstructuredText a owl:Class ;
+    rdfs:subClassOf :Text ;
+    rdfs:label "Unstructured Text"@en ;
+    rdfs:comment "Text without a consistent predetermined format, e.g. a prompt, an article or a chat message." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 
-:Video a owl:Class ;
+:ImageData a owl:Class ;
     rdfs:subClassOf :Data ;
-    rdfs:label "Video Content"@en ;
-    rdfs:comment "Content that is or has a video component." ;
-    skos:exactMatch tech:VideoContent .
+    rdfs:label "Image Data"@en ;
+    rdfs:comment "Data in the form of an image. Use a subclass when the text says which kind." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:Static2DImage a owl:Class ;
+    rdfs:subClassOf :ImageData ;
+    rdfs:label "Static 2D Image"@en ;
+    rdfs:comment "A still two-dimensional image, e.g. a photo or a scan." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:Static3DImage a owl:Class ;
+    rdfs:subClassOf :ImageData ;
+    rdfs:label "Static 3D Image"@en ;
+    rdfs:comment "A still three-dimensional image, e.g. a volume scan or a point cloud." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:AudioData a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Audio Data"@en ;
+    rdfs:comment "Data in the form of sound, e.g. a voice recording." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:VideoData a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Video Data"@en ;
+    rdfs:comment "Data in the form of moving images, e.g. camera footage." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:StructuredData a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Structured Data"@en ;
+    rdfs:comment "Tabular data or other data with a predetermined structure, e.g. records of a database." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:TimeSeriesData a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Time-Series Data"@en ;
+    rdfs:comment "Data points recorded over time where the time stamp matters, e.g. sensor readings." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:GraphData a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Graph Data"@en ;
+    rdfs:comment "Data in the form of nodes and edges, e.g. a social network or a knowledge graph." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:Multimedia a owl:Class ;
+    rdfs:subClassOf :Data ;
+    rdfs:label "Multimedia"@en ;
+    rdfs:comment "One input or output that holds several kinds of data without a predetermined structure, e.g. a document with text and images." ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 
 # Models (source: DPV-AI 2.3)
 
@@ -155,6 +213,10 @@
     rdfs:label "Pseudonymisation"@en ;
     rdfs:comment "Processing personal data so that it can no longer be attributed to a person without additional information that is kept apart." ;
     skos:exactMatch dpv:Pseudonymisation .
+
+# Mapping of the Capability class of the core ontology (values below, source DPV-AI 2.3)
+
+:Capability skos:exactMatch ai:Capability .
 
 #################################################################
 #    Individuals: context values
@@ -288,92 +350,330 @@
     :identifier "ISIC Rev.4 section U (99)" ;
     dct:source "ISIC Rev.4" .
 
-# Tasks (source: DPV-AI 2.3, ai:Capability)
+# Tasks (source: TÜV AI System Taxonomy 0.1, category task). A workflow can have several tasks.
 
-:content_generation a :Task ;
+:clustering a :Task ;
+    :name "Clustering" ;
+    :description "Grouping the input into clusters of relative similarity." ;
+    :identifier "Task: Clustering" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:future_state_prediction a :Task ;
+    :name "Future State Prediction" ;
+    :description "Calculating one or more possible future states from the input, usually the current state of a system." ;
+    :identifier "Task: Future State Prediction" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:identification a :Task ;
+    :name "Identification" ;
+    :description "Picking elements from the given input based on relevance criteria." ;
+    :identifier "Task: Identification" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:labelling a :Task ;
+    :name "Labelling" ;
+    :description "Grouping node. Finding a label for the input." ;
+    :identifier "Task: Labelling" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:labelling_binary a :Task ;
+    :name "Labelling: Binary" ;
+    :description "Finding a label for the input when there are two possible labels." ;
+    :identifier "Task: Labelling, specification Binary" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :labelling .
+
+:labelling_multi_class a :Task ;
+    :name "Labelling: Multi-Class" ;
+    :description "Finding a label for the input when there are more than two possible labels." ;
+    :identifier "Task: Labelling, specification Multi-Class" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :labelling .
+
+:ranking a :Task ;
+    :name "Ranking" ;
+    :description "Arranging the input into an order according to relevance criteria." ;
+    :identifier "Task: Ranking" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:regression a :Task ;
+    :name "Regression" ;
+    :description "Detecting relationships between the input data and calculating numerical values from them." ;
+    :identifier "Task: Regression" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:retrieval a :Task ;
+    :name "Retrieval" ;
+    :description "Searching for and returning relevant entities from a search space larger than the provided input; the returned entities are not or only insignificantly altered." ;
+    :identifier "Task: Retrieval" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:segmentation a :Task ;
+    :name "Segmentation" ;
+    :description "Splitting the input into multiple singular entities." ;
+    :identifier "Task: Segmentation" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:generation a :Task ;
+    :name "Generation" ;
+    :description "Grouping node. Creating output based on the input." ;
+    :identifier "Task: Generation" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
+
+:generation_creation a :Task ;
+    :name "Generation-Creation" ;
+    :description "Grouping node. Creating output based on the input where the output is new or original to a significant degree." ;
+    :identifier "Task: Generation, specification Creation" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation .
+
+:generation_transformation a :Task ;
+    :name "Generation-Transformation" ;
+    :description "Grouping node. Creating output based on the input where the output is a transformation of the input in content or form." ;
+    :identifier "Task: Generation, specification Transformation" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation .
+
+:generation_creation_static_2d_image a :Task ;
+    :name "Generation-Creation-Static 2D Image" ;
+    :description "Generating new or original output in the form static 2d image." ;
+    :identifier "Task: Generation, specification Creation, output Static 2D Image" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_static_3d_image a :Task ;
+    :name "Generation-Creation-Static 3D Image" ;
+    :description "Generating new or original output in the form static 3d image." ;
+    :identifier "Task: Generation, specification Creation, output Static 3D Image" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_token a :Task ;
+    :name "Generation-Creation-Token" ;
+    :description "Generating new or original output in the form token." ;
+    :identifier "Task: Generation, specification Creation, output Token" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_structured_text a :Task ;
+    :name "Generation-Creation-Structured Text" ;
+    :description "Generating new or original output in the form structured text." ;
+    :identifier "Task: Generation, specification Creation, output Structured Text" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_unstructured_text a :Task ;
+    :name "Generation-Creation-Unstructured Text" ;
+    :description "Generating new or original output in the form unstructured text." ;
+    :identifier "Task: Generation, specification Creation, output Unstructured Text" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_audio_data a :Task ;
+    :name "Generation-Creation-Audio Data" ;
+    :description "Generating new or original output in the form audio data." ;
+    :identifier "Task: Generation, specification Creation, output Audio Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_video_data a :Task ;
+    :name "Generation-Creation-Video Data" ;
+    :description "Generating new or original output in the form video data." ;
+    :identifier "Task: Generation, specification Creation, output Video Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_structured_data a :Task ;
+    :name "Generation-Creation-Structured Data" ;
+    :description "Generating new or original output in the form structured data." ;
+    :identifier "Task: Generation, specification Creation, output Structured Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_time_series_data a :Task ;
+    :name "Generation-Creation-Time-Series Data" ;
+    :description "Generating new or original output in the form time-series data." ;
+    :identifier "Task: Generation, specification Creation, output Time-Series Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_graph_data a :Task ;
+    :name "Generation-Creation-Graph Data" ;
+    :description "Generating new or original output in the form graph data." ;
+    :identifier "Task: Generation, specification Creation, output Graph Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_creation_multimedia a :Task ;
+    :name "Generation-Creation-Multimedia" ;
+    :description "Generating new or original output in the form multimedia." ;
+    :identifier "Task: Generation, specification Creation, output Multimedia" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_creation .
+
+:generation_transformation_static_2d_image a :Task ;
+    :name "Generation-Transformation-Static 2D Image" ;
+    :description "Generating a transformation of the input in the form static 2d image." ;
+    :identifier "Task: Generation, specification Transformation, output Static 2D Image" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_static_3d_image a :Task ;
+    :name "Generation-Transformation-Static 3D Image" ;
+    :description "Generating a transformation of the input in the form static 3d image." ;
+    :identifier "Task: Generation, specification Transformation, output Static 3D Image" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_token a :Task ;
+    :name "Generation-Transformation-Token" ;
+    :description "Generating a transformation of the input in the form token." ;
+    :identifier "Task: Generation, specification Transformation, output Token" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_structured_text a :Task ;
+    :name "Generation-Transformation-Structured Text" ;
+    :description "Generating a transformation of the input in the form structured text." ;
+    :identifier "Task: Generation, specification Transformation, output Structured Text" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_unstructured_text a :Task ;
+    :name "Generation-Transformation-Unstructured Text" ;
+    :description "Generating a transformation of the input in the form unstructured text." ;
+    :identifier "Task: Generation, specification Transformation, output Unstructured Text" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_audio_data a :Task ;
+    :name "Generation-Transformation-Audio Data" ;
+    :description "Generating a transformation of the input in the form audio data." ;
+    :identifier "Task: Generation, specification Transformation, output Audio Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_video_data a :Task ;
+    :name "Generation-Transformation-Video Data" ;
+    :description "Generating a transformation of the input in the form video data." ;
+    :identifier "Task: Generation, specification Transformation, output Video Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_structured_data a :Task ;
+    :name "Generation-Transformation-Structured Data" ;
+    :description "Generating a transformation of the input in the form structured data." ;
+    :identifier "Task: Generation, specification Transformation, output Structured Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_time_series_data a :Task ;
+    :name "Generation-Transformation-Time-Series Data" ;
+    :description "Generating a transformation of the input in the form time-series data." ;
+    :identifier "Task: Generation, specification Transformation, output Time-Series Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_graph_data a :Task ;
+    :name "Generation-Transformation-Graph Data" ;
+    :description "Generating a transformation of the input in the form graph data." ;
+    :identifier "Task: Generation, specification Transformation, output Graph Data" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+:generation_transformation_multimedia a :Task ;
+    :name "Generation-Transformation-Multimedia" ;
+    :description "Generating a transformation of the input in the form multimedia." ;
+    :identifier "Task: Generation, specification Transformation, output Multimedia" ;
+    dct:source "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" ;
+    skos:broader :generation_transformation .
+
+# Capabilities of an AI system (source: DPV-AI 2.3, ai:Capability). Optional; not an application context.
+
+:content_generation a :Capability ;
     :name "Content Generation" ;
     :description "Producing new content of any kind (text, images, audio, video, code)." ;
     skos:exactMatch ai:ContentGeneration .
 
-:image_generation a :Task ;
+:image_generation a :Capability ;
     :name "Image Generation" ;
     :description "Producing images." ;
     skos:exactMatch ai:ImageGeneration ;
     skos:broader :content_generation .
 
-:video_generation a :Task ;
+:video_generation a :Capability ;
     :name "Video Generation" ;
     :description "Producing video." ;
     skos:exactMatch ai:VideoGeneration ;
     skos:broader :content_generation .
 
-:audio_generation a :Task ;
+:audio_generation a :Capability ;
     :name "Audio Generation" ;
     :description "Producing audio, including synthetic speech." ;
     skos:exactMatch ai:AudioGeneration ;
     skos:broader :content_generation .
 
-:natural_language_generation a :Task ;
+:natural_language_generation a :Capability ;
     :name "Natural Language Generation" ;
     :description "Converting data that carries meaning into natural language." ;
     skos:exactMatch ai:NaturalLanguageGeneration .
 
-:automatic_summarisation a :Task ;
+:automatic_summarisation a :Capability ;
     :name "Automatic Summarisation" ;
     :description "Shortening a portion of content such as text while keeping the important meaning." ;
     skos:exactMatch ai:AutomaticSummarisation .
 
-:machine_translation a :Task ;
+:machine_translation a :Capability ;
     :name "Machine Translation" ;
     :description "Translating text or speech from one language into another." ;
     skos:exactMatch ai:MachineTranslation .
 
-:question_answering a :Task ;
+:question_answering a :Capability ;
     :name "Question Answering" ;
     :description "Answering questions posed in natural language, from documents, knowledge sources or a model." ;
     skos:exactMatch ai:QuestionAnswering .
 
-:named_entity_recognition a :Task ;
+:named_entity_recognition a :Capability ;
     :name "Named Entity Recognition" ;
     :description "Identifying names of people, organisations, places and other entities in text." ;
     skos:exactMatch ai:NamedEntityRecognition .
 
-:text_classification a :Task ;
+:text_classification a :Capability ;
     :name "Text Classification" ;
     :description "Assigning texts to categories, e.g. content moderation or hate-speech detection." ;
     skos:exactMatch ai:TextClassification .
 
-:image_classification a :Task ;
+:image_classification a :Capability ;
     :name "Image Classification" ;
     :description "Assigning images to categories." ;
     skos:exactMatch ai:ImageClassification .
 
-:object_detection a :Task ;
+:object_detection a :Capability ;
     :name "Object Detection" ;
     :description "Locating and identifying objects in images, video or sensor data." ;
     skos:exactMatch ai:ObjectDetection .
 
-:face_recognition a :Task ;
+:face_recognition a :Capability ;
     :name "Face Recognition" ;
     :description "Identifying or verifying people from images of their faces." ;
     skos:exactMatch ai:FaceRecognition .
 
-:biometric_identification a :Task ;
+:biometric_identification a :Capability ;
     :name "Biometric Identification" ;
     :description "Identifying people from physical or behavioural characteristics." ;
     skos:exactMatch ai:BiometricIdentification .
 
-:speech_recognition a :Task ;
+:speech_recognition a :Capability ;
     :name "Speech Recognition" ;
     :description "Converting spoken language into text." ;
     skos:exactMatch ai:SpeechRecognition .
 
-:emotion_recognition a :Task ;
+:emotion_recognition a :Capability ;
     :name "Emotion Recognition" ;
     :description "Inferring emotions or intentions of people from their data." ;
     skos:exactMatch ai:EmotionRecognition .
 
-:profiling a :Task ;
+:profiling a :Capability ;
     :name "Profiling" ;
     :description "Constructing a profile of a person or a group of people." ;
     skos:exactMatch ai:Profiling .

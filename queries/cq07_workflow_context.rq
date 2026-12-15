@@ -1,13 +1,12 @@
-# CQ: In which context is an AI system used, in which environment, with how much autonomy?
+# CQ: In which context does an AI workflow run: task, domain, environment, autonomy?
 PREFIX ak: <https://w3id.org/airism#>
 
-SELECT ?system ?workflow ?property ?value ?valueName
+SELECT ?workflow ?property ?value ?valueName
 WHERE {
-  ?system a ak:AISystem ;
-          ak:hasWorkflow ?workflow .
-  { ?system ?property ?value } UNION { ?workflow ?property ?value }
+  ?workflow a ak:AIWorkflow .
+  { ?workflow ?property ?value } UNION { ?workflow ak:isWorkflowOf ?system . ?system ?property ?value }
   VALUES ?property { ak:hasDomain ak:hasTask ak:hasDeploymentEnvironment ak:hasAutonomyLevel
                      ak:hasLifecycleStage ak:hasRegulatoryContext }
   OPTIONAL { ?value ak:name ?valueName }
 }
-ORDER BY ?system ?property ?value
+ORDER BY ?workflow ?property ?value

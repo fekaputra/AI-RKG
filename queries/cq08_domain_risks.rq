@@ -1,17 +1,17 @@
-# CQ: Which risks are known for AI systems in a domain, how do they arise, and which risk motifs occur most often?
+# CQ: Which risks are known for AI workflows in a domain, how do they arise, and which risk patterns occur most often?
 PREFIX ak: <https://w3id.org/airism#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
-SELECT ?domain ?domainName ?system ?motif ?risk
+SELECT ?domain ?domainName ?workflow ?pattern ?risk
 WHERE {
-  ?system a ak:AISystem ;
-          ak:hasDomain ?domain .
+  ?workflow a ak:AIWorkflow ;
+            ak:isWorkflowOf/ak:hasDomain ?domain .
   ?domain ak:name ?domainName .
   OPTIONAL {
-    ?motif prov:wasDerivedFrom ?system ;
+    ?pattern prov:wasDerivedFrom ?workflow ;
            ak:indicatesRisk ?risk .
-    FILTER NOT EXISTS { ?motif owl:deprecated true }
+    FILTER NOT EXISTS { ?pattern owl:deprecated true }
   }
 }
-ORDER BY ?domainName ?system
+ORDER BY ?domainName ?workflow

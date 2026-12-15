@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from collections import Counter
 
 from rdflib import OWL, RDF, RDFS, Graph, Namespace, URIRef
@@ -9,6 +10,7 @@ from rdflib.namespace import SKOS
 from scripts.common import STG_RISKS, STG_CROSSWALKS, STG_MITIGATIONS, BUILD, REPORTS, ROOT, STAGING, load_config, log, provenance_line, read_csv, write_text
 
 LLM_OUT = ROOT / "extractor" / "llm_mitigation" / "output"
+RULES_OUT = ROOT / "extractor" / "llm_motif" / "output" / "rules"
 MATCH = [SKOS.exactMatch, SKOS.closeMatch, SKOS.relatedMatch, SKOS.broadMatch, SKOS.narrowMatch]
 
 
@@ -87,13 +89,13 @@ def main() -> None:
           f"({sum(1 for s, _, _ in mitigates if str(s).startswith(ak))} authored in the ontology file, "
           f"{sum(1 for s, _, _ in mitigates if str(s).startswith(base))} on imported controls)", ""]
 
-    # risk motifs
-    motifs = sorted(set(g.subjects(RDF.type, AK.RiskMotif)), key=str)
-    det = REPORTS / "motif_detections.csv"
-    L += ["## Risk motifs", "", f"- `ak:RiskMotif` individuals: {len(motifs)}",
-          f"- risks indicated by a motif: {len(set(g.objects(None, AK.indicatesRisk)))}",
+    # risk patterns
+    patterns = sorted(set(g.subjects(RDF.type, AK.RiskPattern)), key=str)
+    det = REPORTS / "pattern_detections.csv"
+    L += ["## Risk patterns", "", f"- `ak:RiskPattern` individuals: {len(patterns)}",
+          f"- risks indicated by a pattern: {len(set(g.objects(None, AK.indicatesRisk)))}",
           f"- detections in the last validation run: {len(read_csv(det)) if det.exists() else 'not run yet'} "
-          "(`build/reports/motif_detections.csv`)", ""]
+          "(`build/reports/pattern_detections.csv`)", ""]
 
     # validation summary pointer
     val = REPORTS / "validation.md"
@@ -101,6 +103,9 @@ def main() -> None:
         status = next((l for l in val.read_text(encoding="utf-8").splitlines() if l.startswith("**PASS") or l.startswith("**FAIL")), "")
         L += ["## Validation", "", f"{status} (details: `build/reports/validation.md`).", ""]
     write_text(REPORTS / "stats.md", "\n".join(L))
+    for name in ("pattern_rules.csv", "part_effects.csv"):
+        if (RULES_OUT / name).exists():
+            shutil.copyfile(RULES_OUT / name, REPORTS / name)
     log("  wrote build/reports/stats.md")
 
 

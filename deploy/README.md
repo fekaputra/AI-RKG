@@ -48,8 +48,8 @@ The proxy must pass the request header `Accept` unchanged (the default).
 | `/` with `Accept: text/turtle` | the ontology, `ontology/airkg.ttl` |
 | `/ontology/airkg.ttl`, `/ontology/contexts.ttl`, `/ontology/shapes.ttl` | ontology files, `text/turtle` |
 | `/data/airkg-core-kg.ttl`, `/data/airkg-core-kg.nt`, `/data/dataset.ttl` | knowledge graph files |
-| `/risk/<id>`, `/motif/<id>`, `/system/<id>`, `/mitigation/<id>` | HTML page of the entry; with `Accept: text/turtle` its Turtle description |
-| `/motif/<id>/<part>`, `/system/<id>/<part>` | redirect (303) to the entry `<id>` |
+| `/risk/<id>`, `/pattern/<id>`, `/system/<id>`, `/mitigation/<id>` | HTML page of the entry; with `Accept: text/turtle` its Turtle description |
+| `/pattern/<id>/<part>`, `/system/<id>/<part>` | redirect (303) to the entry `<id>` |
 
 Every answer carries `Access-Control-Allow-Origin: *`, so the files can be loaded by web tools.
 

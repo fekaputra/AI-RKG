@@ -11,7 +11,7 @@ Imported entries carry `dct:license` and `dct:source`; output files are describe
 | `build/parts/imported_mitigations.nt` | 831 MIT mitigation controls | CC BY 4.0 | "MIT AI Risk Mitigation Taxonomy, via IBM AI Atlas Nexus (CC BY 4.0)" |
 | `build/parts/manual_mitigation_links.nt` | curated control-to-risk links | CC BY 4.0 (assumed) | `staging/mitigations/manual_mitigation_links.csv` |
 | `build/parts/accepted_mitigation_links.nt` | accepted LLM link candidates | CC BY 4.0 | `staging/mitigations/accepted_mitigation_links.csv` |
-| `build/parts/accepted_motifs.nt` | accepted risk motifs from AIID and AVID | CC BY-SA 4.0 | "AI Incident Database (CC BY-SA 4.0); AI Vulnerability Database (MIT)" |
+| `build/parts/accepted_patterns.nt` | accepted risk patterns from AIID and AVID | CC BY-SA 4.0 | "AI Incident Database (CC BY-SA 4.0); AI Vulnerability Database (MIT)" |
 | `ontology/new_design/*.ttl`, code | authored | not decided | - |
 | `build/airkg-core-kg.ttl` | merge of the above | mixed, strictest CC BY-SA 4.0 | all of the above |
 

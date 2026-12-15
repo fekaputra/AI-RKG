@@ -3,26 +3,26 @@ PREFIX ak: <https://w3id.org/airism#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?risk ?riskName ?motif ?via
+SELECT ?risk ?riskName ?pattern ?via
 WHERE {
   ?risk a ak:Risk ;
         ak:name ?riskName .
   OPTIONAL {
     {
-      ?motif ak:indicatesRisk ?risk .
+      ?pattern ak:indicatesRisk ?risk .
       BIND("direct" AS ?via)
     } UNION {
-      ?motif ak:indicatesRisk ?other .
+      ?pattern ak:indicatesRisk ?other .
       { ?other skos:exactMatch|skos:closeMatch ?risk } UNION { ?risk skos:exactMatch|skos:closeMatch ?other }
       BIND("exact or close match" AS ?via)
     } UNION {
-      # a motif for a narrower risk also shows the broader one
-      ?motif ak:indicatesRisk ?narrower .
+      # a pattern for a narrower risk also shows the broader one
+      ?pattern ak:indicatesRisk ?narrower .
       { ?narrower skos:broadMatch ?risk } UNION { ?risk skos:narrowMatch ?narrower }
       BIND("narrower risk" AS ?via)
     }
-    ?motif a ak:RiskMotif .
-    FILTER NOT EXISTS { ?motif owl:deprecated true }
+    ?pattern a ak:RiskPattern .
+    FILTER NOT EXISTS { ?pattern owl:deprecated true }
   }
 }
 ORDER BY ?riskName

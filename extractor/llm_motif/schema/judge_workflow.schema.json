@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/airkg/llm_motif/judge_system.schema.json",
-  "title": "Judgement of one extracted AI system against its incident record",
+  "$id": "https://w3id.org/airism/llm_motif/judge_workflow.schema.json",
+  "title": "Judgement of one extracted AI workflow against its incident record",
   "type": "object",
   "properties": {
     "elements": {
@@ -140,6 +140,40 @@
         "additionalProperties": false
       }
     },
+    "risk_follows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "supported",
+              "not_supported",
+              "unclear"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "id",
+          "verdict",
+          "rationale",
+          "quote"
+        ],
+        "additionalProperties": false
+      }
+    },
     "failure_point": {
       "type": "array",
       "items": {
@@ -180,6 +214,7 @@
     "flows",
     "contexts",
     "risks",
+    "risk_follows",
     "failure_point"
   ],
   "additionalProperties": false

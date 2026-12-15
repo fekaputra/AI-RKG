@@ -11,16 +11,16 @@ PARTS = [
     ("imported_risks_ibm.nt", True), ("imported_risks_mit.nt", True), ("imported_risks_owasp.nt", True),
     ("imported_crosswalks.nt", True), ("imported_mitigations.nt", True),
     ("manual_mitigation_links.nt", False), ("accepted_mitigation_links.nt", False),
-    ("accepted_motifs.nt", False),  
+    ("accepted_patterns.nt", False),  
 ]
 
 
 def declarations() -> Graph:
     g = Graph()
     for p in (SKOS.relatedMatch, SKOS.broadMatch, SKOS.narrowMatch, DCTERMS.license, DCTERMS.source,
-              DCTERMS.dateAccepted, DCTERMS.date, DCTERMS.contributor,          # provenance of accepted motifs
-              OWL.deprecated, DCTERMS.replaces, DCTERMS.isReplacedBy, PROV.invalidatedAtTime,    # motif lifecycle
-              PROV.wasDerivedFrom, SKOS.broader):                    # motif evidence; context value hierarchy
+              DCTERMS.dateAccepted, DCTERMS.date, DCTERMS.contributor,          # provenance of accepted patterns
+              OWL.deprecated, DCTERMS.replaces, DCTERMS.isReplacedBy, PROV.invalidatedAtTime,    # pattern lifecycle
+              PROV.wasDerivedFrom, SKOS.broader):                    # pattern evidence; context value hierarchy
         g.add((p, RDF.type, OWL.AnnotationProperty))
     return g
 
@@ -34,7 +34,7 @@ def bind_prefixes(g: Graph, cfg: dict) -> None:
         g.bind(prefix, Namespace(ns), override=True, replace=True)
 
 
-AUTHORED_KEEP = ["context_values", "stakeholders", "mitigation_links", "risk_motifs"]
+AUTHORED_KEEP = ["context_values", "stakeholders", "mitigation_links", "risk_patterns"]
 
 
 def split_authored(onto: Graph, cfg: dict) -> tuple[Graph, Graph, dict]:
@@ -63,8 +63,8 @@ def split_authored(onto: Graph, cfg: dict) -> tuple[Graph, Graph, dict]:
     if "mitigation_links" in keep_opts:
         for m, r in onto.subject_objects(AK.mitigates):
             keep |= {x for x in (m, r) if x in inst}
-    if "risk_motifs" in keep_opts:
-        keep |= closure({s for s in inst if typed(s, "RiskMotif")},
+    if "risk_patterns" in keep_opts:
+        keep |= closure({s for s in inst if typed(s, "RiskPattern")},
                         [AK.requiresContext, AK.indicatesRisk, AK.manifestsAt, AK.hasElement])
     test = set()
     if "workflows" in test_opts:

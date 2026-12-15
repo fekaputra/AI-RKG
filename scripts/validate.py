@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pyshacl import validate as shacl_validate
 from rdflib import OWL, RDF, XSD, BNode, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import SH
+from rdflib.namespace import PROV, SH
 
 from scripts.common import TEST_DIR, BUILD, QUERIES, REPORTS, ROOT, load_config, log, provenance_line, write_csv, write_text
 
@@ -70,12 +70,12 @@ def split_shapes(shapes: Graph, detect: URIRef) -> tuple[Graph, Graph]:
     return rest, only
 
 
-def detect_job(data_nt: str, shapes_ttl: str, motif_type: str, keep: list[str]) -> list[tuple]:
+def detect_job(data_nt: str, shapes_ttl: str, pattern_type: str, keep: list[str]) -> list[tuple]:
     g = Graph().parse(data=data_nt, format="nt")
     keep_set = {URIRef(k) for k in keep}
-    for m in list(g.subjects(RDF.type, URIRef(motif_type))):
+    for m in list(g.subjects(RDF.type, URIRef(pattern_type))):
         if m not in keep_set:
-            g.remove((m, RDF.type, URIRef(motif_type)))
+            g.remove((m, RDF.type, URIRef(pattern_type)))
     _, res, _ = shacl_validate(g, shacl_graph=Graph().parse(data=shapes_ttl, format="turtle"), inference="none",
                                advanced=True, allow_warnings=True)
     if not isinstance(res, Graph):
@@ -86,25 +86,25 @@ def detect_job(data_nt: str, shapes_ttl: str, motif_type: str, keep: list[str]) 
 
 
 def run_shacl(data: Graph, shapes: Graph, ak: str) -> list[tuple]:
-    detect = URIRef(ak + "MotifDetectionShape")
+    detect = URIRef(ak + "PatternDetectionShape")
     if (detect, None, None) not in shapes:
-        return detect_job(data.serialize(format="nt"), shapes.serialize(format="turtle"), ak + "RiskMotif", [])
+        return detect_job(data.serialize(format="nt"), shapes.serialize(format="turtle"), ak + "RiskPattern", [])
     rest, only = split_shapes(shapes, detect)
     nt = data.serialize(format="nt")
-    out = detect_job(nt, rest.serialize(format="turtle"), ak + "RiskMotif",
-                     [str(m) for m in data.subjects(RDF.type, URIRef(ak + "RiskMotif"))])
-    motifs = sorted(str(m) for m in data.subjects(RDF.type, URIRef(ak + "RiskMotif")))
-    if not motifs:
+    out = detect_job(nt, rest.serialize(format="turtle"), ak + "RiskPattern",
+                     [str(m) for m in data.subjects(RDF.type, URIRef(ak + "RiskPattern"))])
+    patterns = sorted(str(m) for m in data.subjects(RDF.type, URIRef(ak + "RiskPattern")))
+    if not patterns:
         return out
-    n = max(1, min(len(motifs), (os.cpu_count() or 2) - 1))
-    chunks = [motifs[i::n] for i in range(n)]
+    n = max(1, min(len(patterns), (os.cpu_count() or 2) - 1))
+    chunks = [patterns[i::n] for i in range(n)]
     only_ttl = only.serialize(format="turtle")
     if n == 1:
-        found = [detect_job(nt, only_ttl, ak + "RiskMotif", chunks[0])]
+        found = [detect_job(nt, only_ttl, ak + "RiskPattern", chunks[0])]
     else:
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(max_workers=n) as pool:
-            found = list(pool.map(detect_job, [nt] * n, [only_ttl] * n, [ak + "RiskMotif"] * n, chunks))
+            found = list(pool.map(detect_job, [nt] * n, [only_ttl] * n, [ak + "RiskPattern"] * n, chunks))
     return out + [r for part in found for r in part]
 
 
@@ -135,7 +135,7 @@ def main() -> None:
           f"Self-test (planted contradiction: a second `ak:level` on an `ak:AutonomyLevel`): "
           f"{'detected - check is effective' if self_test else '**NOT detected**'}.", ""]
 
-    # SHACL integrity and motif detection
+    # SHACL integrity and pattern detection
     shapes_rel = cfg["ontology"].get("shapes")
     if not shapes_rel:
         raise SystemExit("validate: config/pipeline.yaml has no ontology.shapes (path of the SHACL shapes file)")
@@ -150,9 +150,9 @@ def main() -> None:
     for sev, msg, focus, value in run_shacl(g + test_g, shapes, ak):
         sev = sev.split("#")[-1]
         by_sev[sev] += 1
-        if sev == "Info":   # risk-motif detection
+        if sev == "Info":   # risk-pattern detection
             at = re.search(r"manifests at (\S+?)\.?$", msg)  # element where risk is located
-            detections.append({"workflow": focus, "motif": value, "location": at.group(1) if at else "", "message": msg})
+            detections.append({"workflow": focus, "pattern": value, "location": at.group(1) if at else "", "message": msg})
             continue
         by_msg[(sev, msg)] += 1
     for (sev, msg), n in sorted(by_msg.items()):
@@ -160,18 +160,26 @@ def main() -> None:
     L += [f"## 3. SHACL (`{shapes_rel}`)", "",
           f"Run on the KG plus `build/test/authored_test_data.ttl`"
           f"{f' and `{examples_rel}`' if examples_rel else ''} ({len(test_g)} triples: authored example workflows, "
-          f"not part of the KG, used to test motif detection).", "",
+          f"not part of the KG, used to test pattern detection).", "",
           f"{'PASS' if not by_sev.get('Violation') else 'FAIL'}: {by_sev.get('Violation', 0)} violations, "
           f"{by_sev.get('Warning', 0)} warnings.", "", "| Severity | Message | Count |", "|---|---|---|"]
     L += [f"| {s} | {m} | {n} |" for (s, m), n in sorted(by_msg.items())] or ["| — | none | 0 |"]
-    detections.sort(key=lambda d: (d["workflow"], d["motif"], d["message"]))
+    detections.sort(key=lambda d: (d["workflow"], d["pattern"], d["message"]))
     short = lambda s: s.replace(ak, "ak:").replace(base, "")
-    L += ["", f"### Risk-motif detections (`sh:Info`, not counted as errors or warnings): {len(detections)}", ""]
+    L += ["", f"### Risk-pattern detections (`sh:Info`, not counted as errors or warnings): {len(detections)}", ""]
     if detections:
-        L += ["| Workflow | Motif | Message |", "|---|---|---|"]
-        L += [f"| `{short(d['workflow'])}` | `{short(d['motif'])}` | {short(d['message'])} |" for d in detections]
+        L += ["| Workflow | Pattern | Message |", "|---|---|---|"]
+        L += [f"| `{short(d['workflow'])}` | `{short(d['pattern'])}` | {short(d['message'])} |" for d in detections]
     L.append("")
-    write_csv(REPORTS / "motif_detections.csv", ["workflow", "motif", "location", "message"], detections)
+    write_csv(REPORTS / "pattern_detections.csv", ["workflow", "pattern", "location", "message"], detections)
+    detected = {(d["pattern"], d["workflow"]) for d in detections}
+    evidence = [(str(p), str(w)) for p, w in g.subject_objects(PROV.wasDerivedFrom)
+                if (p, RDF.type, URIRef(ak + "RiskPattern")) in g and (p, OWL.deprecated, Literal(True)) not in g]
+    missed = sorted(e for e in evidence if e not in detected)
+    if missed:
+        errors.append(f"evidence: {len(missed)} of {len(evidence)} evidence workflows are not detected by their pattern")
+    L += [f"### Evidence workflows detected by their own pattern: {len(evidence) - len(missed)} of {len(evidence)}", ""]
+    L += [f"- `{short(p)}` does not match `{short(w)}`" for p, w in missed[:50]] + [""]
 
     # 4 competency queries
     expected_path = QUERIES / "expected.json"

@@ -17,7 +17,7 @@ CONTEXT_LABEL = {"Task": "Task", "AutonomyLevel": "Autonomy level", "Domain": "D
 PROPERTY_LABEL = {"hasTask": "Task", "hasDomain": "Domain", "hasLifecycleStage": "Lifecycle stage",
                   "hasDeploymentEnvironment": "Deployment environment", "hasAutonomyLevel": "Autonomy level",
                   "hasRegulatoryContext": "Regulatory context"}
-INVERSE = {"broadMatch": "narrowMatch", "narrowMatch": "broadMatch"}   # seen from the motif's risk
+INVERSE = {"broadMatch": "narrowMatch", "narrowMatch": "broadMatch"}   # seen from the pattern's risk
 HEAT_STEPS = 5    # validated blue ramp; step 0 = none
 
 
@@ -57,7 +57,7 @@ class Analysis:
         self.site, self.g = site, site.g
         self.AK = site.AK
         self.page = "index"                       # rel path of the page, for links
-        self.systems = {str(s) for s in self.g.subjects(RDF.type, self.AK.AISystem)}
+        self.workflows = {str(s) for s in self.g.subjects(RDF.type, self.AK.AIWorkflow)}
 
     def query(self, name: str) -> list[dict]:
         text = (QUERIES / name).read_text(encoding="utf-8")
@@ -66,43 +66,43 @@ class Analysis:
     def link(self, iri) -> dict:
         return self.site.value(self.page, URIRef(iri))
 
-    # risk motifs (cq01, cq04) and SHACL detections
-    def motifs(self) -> list[dict]:
+    # risk patterns (cq01, cq04) and SHACL detections
+    def patterns(self) -> list[dict]:
         ctx, words = defaultdict(list), defaultdict(list)
         for r in self.query("cq04_required_context.rq"):
             if r.get("context") is not None:
                 cls = CONTEXT_LABEL.get(local(r["contextClass"]), local(r["contextClass"]))
-                ctx[str(r["motif"])].append(f"{cls}: {r['contextName']}")
-                words[str(r["motif"])].append(f"{cls.lower()} is {r['contextName']}")
+                ctx[str(r["pattern"])].append(f"{cls}: {r['contextName']}")
+                words[str(r["pattern"])].append(f"{cls.lower()} is {r['contextName']}")
         out = []
-        for r in self.query("cq01_motif_risks.rq"):
-            m = str(r["motif"])
-            out.append({"iri": m, "id": str(r["identifier"]), "motif": self.link(m), "risk": self.link(r["risk"]),
+        for r in self.query("cq01_pattern_risks.rq"):
+            m = str(r["pattern"])
+            out.append({"iri": m, "id": str(r["identifier"]), "pattern": self.link(m), "risk": self.link(r["risk"]),
                         "risk_iri": str(r["risk"]), "catalogue": self.site.catalogue(URIRef(r["risk"])) or "",
                         "contexts": sorted(ctx.get(m, [])), "context_words": and_join(sorted(words.get(m, []))),
                         "sources": int(r["sources"])})
         return out
 
-    def detections(self, motif_iris: set[str]) -> tuple[dict[str, set], int]:
-        """Systems per motif; detections of motifs outside the KG (authored SHACL test motifs) are counted and dropped"""
-        by_motif: dict[str, set] = defaultdict(set)
-        self.located: dict[tuple, set] = defaultdict(set)       # (system, motif) -> element labels
+    def detections(self, pattern_iris: set[str]) -> tuple[dict[str, set], int]:
+        """Workflows per pattern; detections of patterns outside the KG (authored SHACL test patterns) are counted and dropped"""
+        by_pattern: dict[str, set] = defaultdict(set)
+        self.located: dict[tuple, set] = defaultdict(set)       # (workflow, pattern) -> element labels
         dropped = 0
-        for r in read_csv(REPORTS / "motif_detections.csv"):
-            if r["motif"] not in motif_iris:
+        for r in read_csv(REPORTS / "pattern_detections.csv"):
+            if r["pattern"] not in pattern_iris:
                 dropped += 1
                 continue
-            s = self.g.value(URIRef(r["workflow"]), self.AK.isWorkflowOf)
-            if s is not None:
-                by_motif[r["motif"]].add(str(s))
+            s = r["workflow"]
+            if s in self.workflows:
+                by_pattern[r["pattern"]].add(s)
                 lab = self.g.value(URIRef(r["location"]), RDFS.label) if r.get("location") else None
                 if lab is not None:
-                    self.located[(str(s), r["motif"])].add(str(lab))
-        return by_motif, dropped
+                    self.located[(s, r["pattern"])].add(str(lab))
+        return by_pattern, dropped
 
-    def reach(self, motifs: list[dict], detected: dict[str, set]) -> dict:
+    def reach(self, patterns: list[dict], detected: dict[str, set]) -> dict:
         rows = []
-        for m in motifs:
+        for m in patterns:
             src = {str(s) for s in self.g.objects(URIRef(m["iri"]), PROV.wasDerivedFrom)}
             d = detected.get(m["iri"], set())
             other = len(d - src)
@@ -117,23 +117,23 @@ class Analysis:
         arch = [r for r in rows if r["level"] == "architectural"]
         widest = max(arch, key=lambda r: r["total"], default=None)
         return {"rows": rows, "scale": scale, "widest": widest,
-                "widest_pct": round(100 * widest["total"] / len(self.systems)) if widest and self.systems else 0}
+                "widest_pct": round(100 * widest["total"] / len(self.workflows)) if widest and self.workflows else 0}
 
     # catalogue coverage (cq02)
     def coverage(self) -> dict:
         risks: dict[str, dict] = {}
         for r in self.query("cq02_risk_coverage.rq"):
-            x = risks.setdefault(str(r["risk"]), {"risk": self.link(r["risk"]), "motifs": set(), "via": set()})
-            if r.get("motif") is not None:
-                x["motifs"].add(local(r["motif"]))
+            x = risks.setdefault(str(r["risk"]), {"risk": self.link(r["risk"]), "patterns": set(), "via": set()})
+            if r.get("pattern") is not None:
+                x["patterns"].add(local(r["pattern"]))
                 x["via"].add(str(r["via"]))
         by_cat: dict[str, dict] = {}
         for iri, x in risks.items():
             cat = self.site.catalogue(URIRef(iri)) or "Other"
             c = by_cat.setdefault(cat, {"name": cat, "total": 0, "covered": []})
             c["total"] += 1
-            if x["motifs"]:
-                c["covered"].append({"risk": x["risk"], "motifs": sorted(x["motifs"]),
+            if x["patterns"]:
+                c["covered"].append({"risk": x["risk"], "patterns": sorted(x["patterns"]),
                                      "via": next(v for v in ("direct", "exact or close match", "narrower risk")
                                                  if v in x["via"])})
         cats = sorted(by_cat.values(), key=lambda c: -c["total"])
@@ -155,13 +155,13 @@ class Analysis:
         rows.sort(key=lambda r: (-r["n"], r["label"]))
         return bars(rows)
 
-    def context_changes(self, motifs: list[dict]) -> dict:
+    def context_changes(self, patterns: list[dict]) -> dict:
         classes: dict[str, frozenset] = defaultdict(frozenset)
-        for r in self.query("cq05_motif_architecture.rq"):
-            classes[str(r["motif"])] |= {local(r["class"])}
-        # motifs with the same element classes, kept when they indicate different risks
+        for r in self.query("cq05_pattern_architecture.rq"):
+            classes[str(r["pattern"])] |= {local(r["class"])}
+        # patterns with the same element classes, kept when they indicate different risks
         by_arch: dict[frozenset, list] = defaultdict(list)
-        for m in motifs:
+        for m in patterns:
             if classes.get(m["iri"]):
                 by_arch[classes[m["iri"]]].append(m)
         groups = []
@@ -172,31 +172,31 @@ class Analysis:
             groups.append({"classes": ", ".join(sorted(cls)), "risks": len({m["risk"]["text"] for m in ms}),
                            "rows": [{**m, "applies": "; ".join(m["contexts"]) or "Any context"} for m in ms]})
         groups.sort(key=lambda x: (-len(x["rows"]), x["classes"]))
-        return {"groups": groups, "motifs": sum(len(x["rows"]) for x in groups)}
+        return {"groups": groups, "patterns": sum(len(x["rows"]) for x in groups)}
 
     # detections per task or domain (cq07)
-    def heatmap(self, motifs: list[dict], detected: dict[str, set], prop: str) -> dict:
+    def heatmap(self, patterns: list[dict], detected: dict[str, set], prop: str) -> dict:
         values: dict[str, set] = defaultdict(set)
-        for r in self.query("cq07_system_context.rq"):
+        for r in self.query("cq07_workflow_context.rq"):
             if local(r["property"]) == prop:
-                values[str(r["system"])].add(str(r.get("valueName") or local(r["value"])))
+                values[str(r["workflow"])].add(str(r.get("valueName") or local(r["value"])))
         col_count = Counter(v for vs in values.values() for v in vs)
-        unset = len(self.systems - set(values))
+        unset = len(self.workflows - set(values))
         cols = sorted(col_count, key=lambda c: (-col_count[c], c)) + (["Not set"] if unset else [])
         rows, peak = [], 1
-        for m in sorted(motifs, key=lambda m: m["id"]):
+        for m in sorted(patterns, key=lambda m: m["id"]):
             c = Counter(v for s in detected.get(m["iri"], ()) for v in (values.get(s) or {"Not set"}))
-            rows.append({"motif": m, "cells": [c[col] for col in cols], "total": len(detected.get(m["iri"], ()))})
+            rows.append({"pattern": m, "cells": [c[col] for col in cols], "total": len(detected.get(m["iri"], ()))})
             peak = max([peak, *c.values()])
         for r in rows:
             r["cells"] = [{"n": n, "step": 0 if not n else 1 + min(HEAT_STEPS - 1, (n - 1) * HEAT_STEPS // peak),
-                           "tip": f"{r['motif']['id']} in {col}: {n} incident{'s' if n != 1 else ''}"}
+                           "tip": f"{r['pattern']['id']} in {col}: {n} incident{'s' if n != 1 else ''}"}
                           for n, col in zip(r["cells"], cols)]
         return {"cols": [{"name": c, "short": short_label(c)} for c in cols], "rows": rows, "label": PROPERTY_LABEL[prop]}
 
     @staticmethod
-    def codetection(motifs: list[dict], detected: dict[str, set], top: int = 5) -> list[dict]:
-        ids = {m["iri"]: m for m in motifs}
+    def codetection(patterns: list[dict], detected: dict[str, set], top: int = 5) -> list[dict]:
+        ids = {m["iri"]: m for m in patterns}
         out = []
         for a, b in combinations(sorted(detected), 2):
             shared = len(detected[a] & detected[b])
@@ -216,9 +216,9 @@ class Analysis:
     # context completeness (cq07)
     def completeness(self) -> dict:
         have: dict[str, set] = defaultdict(set)
-        for r in self.query("cq07_system_context.rq"):
-            have[PROPERTY_LABEL[local(r["property"])]].add(str(r["system"]))
-        total = len(self.systems)
+        for r in self.query("cq07_workflow_context.rq"):
+            have[PROPERTY_LABEL[local(r["property"])]].add(str(r["workflow"]))
+        total = len(self.workflows)
         rows = [{"label": lab, "n": len(have.get(lab, ())), "total": total,
                  "pct": 100 * len(have.get(lab, ())) / total if total else 0} for lab in PROPERTY_LABEL.values()]
         rows.sort(key=lambda r: -r["n"])
@@ -229,13 +229,13 @@ class Analysis:
         out: dict[str, list[str]] = defaultdict(list)
         for r in self.query("cq03_risk_location.rq"):
             lab = self.g.value(URIRef(r["element"]), RDFS.label)
-            out[str(r["motif"])].append(str(lab or local(r["element"])))
+            out[str(r["pattern"])].append(str(lab or local(r["element"])))
         return out
 
-    def chain(self, motif: str) -> list[str]:
-        """One sentence per process of the motif: what it uses and what it produces"""
+    def chain(self, pattern: str) -> list[str]:
+        """One sentence per process of the pattern: what it uses and what it produces"""
         g, AK = self.g, self.AK
-        arch = [o for o in g.objects(URIRef(motif), AK.requiresContext) if (o, RDF.type, AK.ArchitecturalContext) in g]
+        arch = [o for o in g.objects(URIRef(pattern), AK.requiresContext) if (o, RDF.type, AK.ArchitecturalContext) in g]
         els = {e for a in arch for e in g.objects(a, AK.hasElement)}
         lab = lambda e: str(g.value(e, RDFS.label) or local(e))
         out = []
@@ -264,72 +264,72 @@ class Analysis:
                                                       "catalogue": cat})
         return out
 
-    def example(self, motifs: list[dict], detected: dict[str, set]) -> dict:
-        info = {m["iri"]: m for m in motifs}
-        on_system: dict[str, set] = defaultdict(set)
+    def example(self, patterns: list[dict], detected: dict[str, set]) -> dict:
+        info = {m["iri"]: m for m in patterns}
+        on_workflow: dict[str, set] = defaultdict(set)
         for m, ss in detected.items():
             for s in ss:
-                on_system[s].add(m)
+                on_workflow[s].add(m)
         domains: dict[str, dict] = {}
         for r in self.query("cq08_domain_risks.rq"):
             d = domains.setdefault(str(r["domain"]), {"key": local(r["domain"]), "name": str(r["domainName"]),
-                                                     "systems": set(), "found": defaultdict(set)})
-            d["systems"].add(str(r["system"]))
-            if r.get("motif") is not None:
-                d["found"][str(r["motif"])].add(str(r["system"]))
+                                                     "workflows": set(), "found": defaultdict(set)})
+            d["workflows"].add(str(r["workflow"]))
+            if r.get("pattern") is not None:
+                d["found"][str(r["pattern"])].add(str(r["workflow"]))
         arises, walks, affects = self.arises_at(), self.crosswalks(), self.affects()
         query_text = shown("cq08_domain_risks.rq")
         out = []
         for d in domains.values():
-            for s in d["systems"]:
-                for m in on_system.get(s, ()):
+            for s in d["workflows"]:
+                for m in on_workflow.get(s, ()):
                     d["found"][m].add(s)
-            n = len(d["systems"])
+            n = len(d["workflows"])
             by_risk: dict[str, dict] = {}
             for m, ss in d["found"].items():
                 if m not in info:
                     continue
                 x = info[m]
                 r = by_risk.setdefault(x["risk_iri"], {
-                    "risk": x["risk"], "catalogue": x["catalogue"], "systems": set(), "motifs": [],
+                    "risk": x["risk"], "catalogue": x["catalogue"], "workflows": set(), "patterns": [],
                     "affects": sorted(affects.get(x["risk_iri"], [])),
                     "listed": walks.get(x["risk_iri"], {}).get("listed", []),
                     "related": walks.get(x["risk_iri"], {}).get("related", 0)})
-                r["systems"] |= ss
-                r["motifs"].append({**x, "found": len(ss), "chain": self.chain(m),
+                r["workflows"] |= ss
+                r["patterns"].append({**x, "found": len(ss), "chain": self.chain(m),
                                     "arises": and_join(sorted(set(arises.get(m, []))))})
             rows = list(by_risk.values())
             for r in rows:
-                r["found"] = len(r["systems"])
+                r["found"] = len(r["workflows"])
                 r["pct"], r["share"] = 100 * r["found"] / n, round(100 * r["found"] / n)
-                r["motifs"].sort(key=lambda x: (-x["found"], x["id"]))
+                r["patterns"].sort(key=lambda x: (-x["found"], x["id"]))
             rows.sort(key=lambda r: (-r["found"], r["risk"]["text"]))
-            incidents = sorted((self.link(s) for s in d["systems"]), key=lambda v: v["text"])
+            incidents = sorted((self.link(s) for s in d["workflows"]), key=lambda v: v["text"])
             out.append({"key": d["key"], "name": d["name"], "n": n, "rows": rows, "incidents": incidents,
-                        "motifs": sum(len(r["motifs"]) for r in rows)})
+                        "patterns": sum(len(r["patterns"]) for r in rows)})
         out.sort(key=lambda d: (-d["n"], d["name"]))
         default = next((d["key"] for d in out if d["key"] == DEFAULT_DOMAIN), out[0]["key"] if out else "")
         return {"domains": out, "default": default, "query": query_text}
 
     def why(self, m: dict) -> dict:
-        """A motif as the why and how of a risk: its processes and where the risk sits"""
+        """A pattern as the why and how of a risk: its processes and where the risk sits"""
         if not hasattr(self, "_arises"):
             self._arises = self.arises_at()
         return {**m, "chain": self.chain(m["iri"]), "arises": and_join(sorted(set(self._arises.get(m["iri"], []))))}
 
     # UC1 integrated risk hub (cq10, cq09, cq06)
-    def hub(self, motifs: list[dict], detected: dict[str, set]) -> dict:
+    def hub(self, patterns: list[dict], detected: dict[str, set]) -> dict:
         g, AK = self.g, self.AK
         walks, affects = self.crosswalks(), self.affects()
         out = []
         for r in self.query("cq10_risk_hub.rq"):
             iri = str(r["risk"])
-            ms = sorted((m for m in motifs if m["risk_iri"] == iri), key=lambda m: m["id"])
+            ms = sorted((m for m in patterns if m["risk_iri"] == iri), key=lambda m: m["id"])
             derived = {str(s) for m in ms for s in g.objects(URIRef(m["iri"]), PROV.wasDerivedFrom)}
             found = {s for m in ms for s in detected.get(m["iri"], ())}
             controls = sorted((self.link(c) for c in g.subjects(AK.mitigates, URIRef(iri))), key=lambda v: v["text"])
             out.append({"key": local(iri), "risk": self.link(iri), "catalogue": self.site.catalogue(URIRef(iri)) or "",
-                        "motifs": [self.why(m) for m in ms], "derived": int(r["incidents"]),
+                        "patterns": [self.why(m) for m in ms], "derived": int(r["incidents"]),
                         "other": len(found - derived), "mitigations": controls,
                         "incidents": sorted((self.link(s) for s in derived), key=lambda v: v["text"]),
                         "affects": sorted(affects.get(iri, [])),
@@ -339,41 +339,41 @@ class Analysis:
                        out[0]["key"] if out else "")
         return {"risks": out, "default": default, "query": shown("cq10_risk_hub.rq")}
 
-    # UC2 risk identification in a system (SHACL detections, cq07)
-    def identify(self, motifs: list[dict], detected: dict[str, set]) -> dict:
+    # UC2 risk identification in a workflow (SHACL detections, cq07)
+    def identify(self, patterns: list[dict], detected: dict[str, set]) -> dict:
         g = self.g
-        info = {m["iri"]: m for m in motifs}
-        derived_of, on_system = defaultdict(set), defaultdict(set)
-        for m in motifs:
+        info = {m["iri"]: m for m in patterns}
+        derived_of, on_workflow = defaultdict(set), defaultdict(set)
+        for m in patterns:
             for s in g.objects(URIRef(m["iri"]), PROV.wasDerivedFrom):
                 derived_of[str(s)].add(m["iri"])
         for m, ss in detected.items():
             for s in ss:
-                on_system[s].add(m)
+                on_workflow[s].add(m)
         context = defaultdict(list)
-        for r in self.query("cq07_system_context.rq"):
-            context[str(r["system"])].append((PROPERTY_LABEL[local(r["property"])],
+        for r in self.query("cq07_workflow_context.rq"):
+            context[str(r["workflow"])].append((PROPERTY_LABEL[local(r["property"])],
                                               str(r.get("valueName") or local(r["value"]))))
         affects = self.affects()
         out = []
-        for s in self.systems:
+        for s in self.workflows:
             by_risk: dict[str, dict] = {}
-            for m in sorted(on_system[s] | derived_of[s], key=lambda i: info[i]["id"] if i in info else i):
+            for m in sorted(on_workflow[s] | derived_of[s], key=lambda i: info[i]["id"] if i in info else i):
                 if m not in info:
                     continue
                 x = info[m]
-                r = by_risk.setdefault(x["risk_iri"], {"risk": x["risk"], "catalogue": x["catalogue"], "motifs": [],
+                r = by_risk.setdefault(x["risk_iri"], {"risk": x["risk"], "catalogue": x["catalogue"], "patterns": [],
                                                        "affects": sorted(affects.get(x["risk_iri"], []))})
-                r["motifs"].append({**self.why(x), "here": and_join(sorted(self.located.get((s, m), ()))),
-                                    "derived": m in derived_of[s], "detected": m in on_system[s]})
+                r["patterns"].append({**self.why(x), "here": and_join(sorted(self.located.get((s, m), ()))),
+                                    "derived": m in derived_of[s], "detected": m in on_workflow[s]})
             rows = sorted(by_risk.values(), key=lambda r: r["risk"]["text"].lower())
-            out.append({"key": local(s), "system": self.link(s), "rows": rows,
+            out.append({"key": local(s), "workflow": self.link(s), "rows": rows,
                         "source": str(g.value(URIRef(s), self.AK.source) or ""),
                         "context": sorted(set(context.get(s, [])))})
-        out.sort(key=lambda x: x["system"]["text"].lower())
+        out.sort(key=lambda x: x["workflow"]["text"].lower())
         default = next((x["key"] for x in out if x["key"].endswith("1137")),
                        max(out, key=lambda x: len(x["rows"]))["key"] if out else "")
-        return {"systems": out, "default": default}
+        return {"workflows": out, "default": default}
 
     # namespaces and licences per part (dataset.ttl)
     def resource(self) -> dict:
@@ -388,8 +388,8 @@ class Analysis:
                               "license_name": self.license_name(str(d.value(s, DCTERMS.license) or ""))})
             parts.sort(key=lambda p: -p["triples"])
         ns =[{"prefix": "ak", "iri": cfg["ak_namespace"], "what": "Ontology classes, properties and context values"},
-              {"prefix": "", "iri": cfg["base_iri"], "what": "Instances: risk/, motif/, system/, mitigation/"},
-              {"prefix": "prov", "iri": str(PROV), "what": "Evidence, motif derived from incident systems"},
+              {"prefix": "", "iri": cfg["base_iri"], "what": "Instances: risk/, pattern/, workflow/, system/, mitigation/"},
+              {"prefix": "prov", "iri": str(PROV), "what": "Evidence, pattern derived from incident workflows"},
               {"prefix": "skos", "iri": str(SKOS), "what": "Crosswalks between catalogue risks"},
               {"prefix": "dct", "iri": str(DCTERMS), "what": "Sources, licences, review dates"}]
         return {"parts": parts, "namespaces": ns, "files": self.files()}
@@ -398,7 +398,7 @@ class Analysis:
         o = self.site.cfg["ontology"]
         wanted = [("ontology", ROOT / o["core"], "Ontology: classes and properties"),
                   ("ontology", ROOT / o["contexts"], "Context values and imported vocabulary terms"),
-                  ("ontology", ROOT / o["shapes"], "SHACL shapes: validation and motif detection"),
+                  ("ontology", ROOT / o["shapes"], "SHACL shapes: validation and pattern detection"),
                   ("data", BUILD / "airkg-core-kg.ttl", "Knowledge graph (Turtle)"),
                   ("data", BUILD / "airkg-core-kg.nt", "Knowledge graph (N-Triples)"),
                   ("data", BUILD / "dataset.ttl", "Dataset description (VoID)")]
@@ -420,31 +420,31 @@ class Analysis:
         return url or "not stated"
 
     def build(self) -> dict:
-        motifs = self.motifs()
-        detected, dropped = self.detections({m["iri"] for m in motifs})
-        reach = self.reach(motifs, detected)
+        patterns = self.patterns()
+        detected, dropped = self.detections({m["iri"] for m in patterns})
+        reach = self.reach(patterns, detected)
         cov = self.coverage()
         hit = len({s for v in detected.values() for s in v})
         g = self.g
         facts = [("Triples", f"{len(g):,}"),
-                 ("Risk motifs", str(len(motifs))),
+                 ("Risk patterns", str(len(patterns))),
                  ("Catalogue risks", f"{cov['total']} from {len(cov['catalogues'])} catalogues"),
-                 ("Incidents", f"{len(self.systems)} from AIID and AVID"),
+                 ("Incidents", f"{len(self.workflows)} from AIID and AVID"),
                  ("Mitigations", f"{len({s for c in ('Mitigation', 'TechnicalMitigation', 'OrganisationalMitigation') for s in g.subjects(RDF.type, self.AK[c])}):,}")]
         return {"facts": facts, "levels": Counter(r["level"] for r in reach["rows"]),
                 "reach": reach, "coverage": cov, "contexts": self.contexts(),
-                "changes": self.context_changes(motifs), "heat_task": self.heatmap(motifs, detected, "hasTask"),
-                "heat_domain": self.heatmap(motifs, detected, "hasDomain"),
-                "codetect": self.codetection(motifs, detected),
-                "detected_systems": hit, "detected_pct": round(100 * hit / len(self.systems)) if self.systems else 0,
+                "changes": self.context_changes(patterns), "heat_task": self.heatmap(patterns, detected, "hasTask"),
+                "heat_domain": self.heatmap(patterns, detected, "hasDomain"),
+                "codetect": self.codetection(patterns, detected),
+                "detected_workflows": hit, "detected_pct": round(100 * hit / len(self.workflows)) if self.workflows else 0,
                 "completeness": self.completeness(), "dropped": dropped,
-                "example": self.example(motifs, detected), "hub": self.hub(motifs, detected),
-                "identify": self.identify(motifs, detected), "resource": self.resource()}
+                "example": self.example(patterns, detected), "hub": self.hub(patterns, detected),
+                "identify": self.identify(patterns, detected), "resource": self.resource()}
 
 
 def write_home(site, env, provenance: str) -> None:
     data = Analysis(site).build()
     write_text(SITE / "index.html", env.get_template("home.html.j2").render(
         a=data, root="", provenance=provenance, base=site.cfg["base_iri"], ak=site.cfg["ak_namespace"]))
-    log(f"  site: index.html ({len(data['reach']['rows'])} motifs, {len(data['example']['domains'])} domains in the example; "
-        f"{data['dropped']} detection rows of motifs outside the KG left out)")
+    log(f"  site: index.html ({len(data['reach']['rows'])} patterns, {len(data['example']['domains'])} domains in the example; "
+        f"{data['dropped']} detection rows of patterns outside the KG left out)")

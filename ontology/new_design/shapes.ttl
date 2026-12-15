@@ -13,8 +13,8 @@
         sh:class :Stakeholder
     ] .
 
-:RiskMotifShape a sh:NodeShape ;
-    sh:targetClass :RiskMotif ;
+:RiskPatternShape a sh:NodeShape ;
+    sh:targetClass :RiskPattern ;
     sh:property [
         sh:path :indicatesRisk ;
         sh:minCount 1 ;
@@ -31,7 +31,7 @@
         sh:class :Context ;
     ] ;
     sh:sparql [
-        sh:message " Location {?value} is not an element of this motif's context {$this}." ;
+        sh:message " Location {?value} is not an element of this pattern's context {$this}." ;
         sh:prefixes :airkgPrefixes ;
         sh:select """
             SELECT $this ?value
@@ -99,18 +99,18 @@
     sh:property [ sh:path :isWorkflowOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class :AISystem ] .
 
 
-:MotifDetectionShape a sh:NodeShape ;
+:PatternDetectionShape a sh:NodeShape ;
     sh:targetClass :AIWorkflow ;
     sh:severity sh:Info ;
     sh:sparql[
-        sh:message "Workflow matches risk motif {?value}, which indicates risk \"{?riskName}\" ({?risk}); it manifests at {?location}." ;
+        sh:message "Workflow matches risk pattern {?value}, which indicates risk \"{?riskName}\" ({?risk}); it manifests at {?location}." ;
         sh:prefixes :airkgPrefixes;
         sh:select """
             SELECT $this ?value ?risk ?riskName ?location
             WHERE {
-                ?value a :RiskMotif ;
+                ?value a :RiskPattern ;
                        :indicatesRisk ?risk .
-                FILTER NOT EXISTS { ?value owl:deprecated true }      # skip deprecated motifs
+                FILTER NOT EXISTS { ?value owl:deprecated true }      # skip deprecated patterns
                 OPTIONAL { ?risk :name ?rn }
                 BIND (COALESCE(?rn, STR(?risk)) AS ?riskName)
 

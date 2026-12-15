@@ -19,25 +19,26 @@ PKG_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PKG_ROOT / "config.yaml"
 
 OUTPUT_GROUPS = {
-    "profiles": ["profiles.jsonl", "invalid_profiles.jsonl", "profile_log.csv", "shortlists.csv"],
+    "workflows": ["workflows.jsonl", "incident_workflows.ttl", "invalid_workflows.jsonl", "extraction_log.csv", "shortlists.csv"],
     "groups": ["groups.csv"],
-    "motifs": ["motifs.jsonl", "invalid_motifs.jsonl", "motif_log.csv"],
-    "check": ["check.csv", "extensions.csv", "accepted_motif_flags.csv"],
+    "patterns": ["patterns.jsonl", "invalid_patterns.jsonl", "pattern_log.csv"],
+    "check": ["check.csv", "extensions.csv", "accepted_pattern_flags.csv"],
+    "rules": ["pattern_rules.csv", "part_effects.csv"],
     "review": ["adjudication.csv", "review_status.csv", "new_stakeholder_proposals.csv"],
-    "systems": ["incident_systems.ttl"],
-    "judge": ["system_judgements.jsonl", "system_judgements.csv", "judged_systems.jsonl", "system_judge_log.csv",
-              "invalid_system_judgements.jsonl", "motif_judgements.jsonl", "motif_judgements.csv",
-              "motif_judge_log.csv", "invalid_motif_judgements.jsonl"],
-    "audit": ["audit_systems_sample.csv", "audit_motifs_sample.csv", "audit_systems_summary.json",
-              "audit_motifs_summary.json", "audit_systems_disagreements.csv", "audit_motifs_disagreements.csv"],
-    "evaluation": ["evaluation_motifs.csv", "evaluation_detections.csv", "evaluation_summary.json",
+    "judge": ["workflow_judgements.jsonl", "workflow_judgements.csv", "judged_workflows.jsonl", "workflow_judge_log.csv",
+              "invalid_workflow_judgements.jsonl", "pattern_judgements.jsonl", "pattern_judgements.csv",
+              "pattern_judge_log.csv", "invalid_pattern_judgements.jsonl"],
+    "audit": ["audit_workflows_sample.csv", "audit_patterns_sample.csv", "audit_workflows_summary.json",
+              "audit_patterns_summary.json", "audit_workflows_disagreements.csv", "audit_patterns_disagreements.csv",
+              "audit_workflows_decisions.csv"],
+    "evaluation": ["evaluation_patterns.csv", "evaluation_detections.csv", "evaluation_summary.json",
                    "test_incidents.csv"],
 }
 _GROUP_OF = {name: group for group, names in OUTPUT_GROUPS.items() for name in names}
 
 
 def out_file(cfg: Config, name: str) -> Path:
-    group = ("review" if name.startswith("review_sheet") else "audit" if name.startswith("audit_sheet")
+    group = ("review" if name.startswith("review_sheet") else "audit" if name.startswith(("audit_sheet", "audit_pilot"))
              else _GROUP_OF.get(name))
     if group is None:
         raise KeyError(f"out_file: no output folder defined for {name!r} (add it to OUTPUT_GROUPS)")
@@ -51,8 +52,8 @@ def load_cfg(path: str | Path | None = None, overrides: dict | None = None) -> C
 
 
 def stage_cfg(cfg: Config, stage: str) -> Config:
-    """Settings of one stage; judge_systems (J1) falls back to judge (J2)"""
-    base = "judge" if stage == "judge_systems" else stage
+    """Settings of one stage; judge_workflows (J1) falls back to judge (J2)"""
+    base = "judge" if stage == "judge_workflows" else stage
     c = Config(copy.deepcopy(dict(cfg)), cfg.base)
     c["effort"] = cfg["effort"].get(stage) or cfg["effort"].get(base, "medium")
     if isinstance(cfg["model"], dict):
@@ -62,7 +63,7 @@ def stage_cfg(cfg: Config, stage: str) -> Config:
         c["model"] = model
     if base == "judge":
         jc = cfg.get("judge") or {}
-        own = jc.get("systems_provider") if stage == "judge_systems" else None
+        own = jc.get("workflows_provider") if stage == "judge_workflows" else None
         c["provider"] = own or jc.get("provider") or cfg["provider"]
         c["max_tokens"] = jc.get("max_tokens") or cfg["max_tokens"]
         if jc.get("openai"):
@@ -71,8 +72,9 @@ def stage_cfg(cfg: Config, stage: str) -> Config:
 
 
 def judge_cfg(cfg: Config) -> dict:
-    return {"systems": False, "audit_seed": "airkg-2026", "system_audit_count": 50, "motif_audit_fraction": 0.25,
-            "motif_audit_min": 40, "motif_audit_all_up_to": 60, "max_evidence_systems": 5, **(cfg.get("judge") or {})}
+    return {"workflows": False, "audit_seed": "airkg-2026", "workflow_audit_count": 30, "workflow_audit_pilot": 5, "workflow_audit_pilot_calibrates": False,
+            "pattern_audit_fraction": 0.25,
+            "pattern_audit_min": 40, "pattern_audit_all_up_to": 60, "max_evidence_workflows": 5, **(cfg.get("judge") or {})}
 
 
 def slug(text: str) -> str:
@@ -256,7 +258,7 @@ class Vocab:
         lines = []
         def show(i, n):
             up = self.parents.get(i)
-            note = "; grouping node, only as `broader`" if i in self.grouping else ""
+            note = "; grouping node: not a value of a workflow, a pattern may require it" if i in self.grouping else ""
             return f"`{i}`" + (f" ({n}" if n else " (") + (f"; under {', '.join(up)}" if up else "") + note + ")"
         for c in self.context_classes:
             vals = self.existing[c]
@@ -337,7 +339,7 @@ def drop_unlisted_chains(data: dict) -> dict:
     return data
 
 
-def tidy_profile(data: dict, vocab: Vocab) -> dict:
+def tidy_workflow(data: dict, vocab: Vocab) -> dict:
     return drop_unlisted_chains(drop_superclasses(data, vocab))
 
 
@@ -427,19 +429,15 @@ def check_structure(data: dict, vocab: Vocab, manifest_key: str) -> list[str]:
                 errors.append(f"context {c['existing']!r} is not an existing {c['class']} value")
         elif "broader" in c and c["broader"] not in valid:
             errors.append(f"new {c['class']} value {c['value']!r} needs `broader`: an existing {c['class']} value it is a kind of")
-        if c["existing"] in vocab.grouping:
+        if c["existing"] in vocab.grouping and manifest_key == "failure_point":
             errors.append(f"{c['existing']} is a grouping node, not a value: choose a value under it")
     if manifest_key == "failure_point":
-        errors += profile_context_errors(data, vocab)
+        errors += workflow_context_errors(data, vocab)
     return errors
 
 
-def profile_context_errors(data: dict, vocab: Vocab) -> list[str]:
+def workflow_context_errors(data: dict, vocab: Vocab) -> list[str]:
     errors = []
-    tasks = [c["existing"] if c["existing"] != "new" else c["value"] for c in data["contexts"] if c["class"] == "Task"]
-    if len(tasks) > 1:
-        errors.append(f"{len(tasks)} Task values ({', '.join(tasks)}): give at most one, the task of the workflow "
-                      f"in which the failure shows up")
     domains = [c["existing"] for c in data["contexts"] if c["class"] == "Domain"]
     if len(domains) > 1:
         errors.append(f"{len(domains)} Domain values ({', '.join(domains)}): give at most one, the sector the "

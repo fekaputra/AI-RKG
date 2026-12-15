@@ -4,7 +4,7 @@ This page explains the few terms you need to read the graph. The formal definiti
 
 ## The main idea
 
-A **risk motif** says: *when a system is built like this and used like this, this risk has been observed.*
+A **risk pattern** says: *when a system is built like this and used like this, this risk has been observed.*
 
 It has three parts:
 
@@ -13,7 +13,7 @@ It has three parts:
 3. the **risk** it indicates, taken from a catalogue.
 
 ```
-RiskMotif ── requiresContext ──> ArchitecturalContext ── hasElement ──> Element
+RiskPattern ── requiresContext ──> ArchitecturalContext ── hasElement ──> Element
     │                                                                    (Data, Model, Process, Agent)
     ├── requiresContext ──> ApplicationContext   (Task, Domain, ...)
     ├── indicatesRisk ────> Risk                 (catalogue entry)
@@ -27,7 +27,7 @@ Every component of a system is an element of one of four kinds.
 
 | Kind | Meaning | More specific classes |
 | --- | --- | --- |
-| Data | Anything a process reads or writes | InputData, Output, PredictionResult, TrainingData, Text, Image, Audio, Video, PersonalData, NonPersonalData |
+| Data | Anything a process reads or writes | InputData, Output, PredictionResult, TrainingData, Text, ImageData, AudioData, VideoData, StructuredData, TimeSeriesData, GraphData, Multimedia, PersonalData, NonPersonalData |
 | Model | A model used by a process | LLM, NeuralNetwork, StatisticalModel, SemanticModel, TrainedModel |
 | Process | A step that uses and produces elements | Infer, Transform, Generate (Train, Engineer) |
 | Agent | A person or organisation taking part in a process | |
@@ -51,7 +51,7 @@ The values are listed in `ontology/new_design/contexts.ttl`. Each vocabulary com
 
 ## Systems and workflows
 
-An **AI system** has one or more **workflows**. A workflow has an architectural context (its elements) and its contexts. This is the shape you use to describe your own system, and the shape of the 180 systems extracted from incidents.
+An **AI system** has one or more **workflows**. A workflow has an architectural context (its elements) and its contexts. This is the shape you use to describe your own system, and the shape of the 1,082 workflows extracted from incident reports. Each of these workflows carries the link to its report (`ak:source`) and the date of the reported incident (`dct:date`), so that the evidence of a pattern can be ordered in time.
 
 ## Risks and their links
 
@@ -65,8 +65,8 @@ All links start from the IBM AI Risk Atlas: IBM to MIT and IBM to OWASP. There a
 | --- | --- |
 | Classes, properties, context values | `https://w3id.org/airism#Name` (prefix `ak:`) |
 | Risks | `https://w3id.org/airism/risk/<id>` |
-| Risk motifs | `https://w3id.org/airism/motif/M-0000` |
+| Risk patterns | `https://w3id.org/airism/pattern/P-0000` |
 | AI systems | `https://w3id.org/airism/system/<incident id>` |
 | Mitigations | `https://w3id.org/airism/mitigation/<id>` |
 
-Motif identifiers are never reused. A motif that is replaced is marked `owl:deprecated`, not deleted.
+Pattern identifiers are never reused. A pattern that is replaced is marked `owl:deprecated`, not deleted.

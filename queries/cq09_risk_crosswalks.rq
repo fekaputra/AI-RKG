@@ -1,13 +1,13 @@
-# CQ: Under which names do other catalogues list the risk a motif indicates?
+# CQ: Under which names do other catalogues list the risk a pattern indicates?
 PREFIX ak: <https://w3id.org/airism#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?risk ?mapping ?inverse ?other ?otherName
 WHERE {
-  ?motif a ak:RiskMotif ;
+  ?pattern a ak:RiskPattern ;
          ak:indicatesRisk ?risk .
-  FILTER NOT EXISTS { ?motif owl:deprecated true }
+  FILTER NOT EXISTS { ?pattern owl:deprecated true }
   { ?risk ?mapping ?other BIND(false AS ?inverse) } UNION { ?other ?mapping ?risk BIND(true AS ?inverse) }
   VALUES ?mapping { skos:exactMatch skos:closeMatch skos:broadMatch skos:narrowMatch skos:relatedMatch }
   ?other a ak:Risk ;

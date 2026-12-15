@@ -24,7 +24,7 @@ HTML page  or  Turtle description
 python -m scripts.run site
 ```
 
-This writes `site/`: a home page with the analysis, one HTML page and one Turtle file per risk, motif, system and mitigation, the ontology files under `site/ontology/` and the graph under `site/data/`.
+This writes `site/`: a home page with the analysis, one HTML page and one Turtle file per risk, pattern, system and mitigation, the ontology files under `site/ontology/` and the graph under `site/data/`.
 
 To look at it locally: `python -m http.server 8000 --directory site`, then open <http://localhost:8000>.
 
@@ -40,8 +40,8 @@ The container holds the site as it was when the image was built. After the graph
 | Request | Answer |
 | --- | --- |
 | `/` | the home page; the ontology if the client asks for Turtle |
-| `/risk/<id>`, `/motif/<id>`, `/system/<id>`, `/mitigation/<id>` | the page of the entry; its Turtle description if the client asks for Turtle |
-| `/motif/<id>/<part>`, `/system/<id>/<part>` | forwards to the entry the part belongs to |
+| `/risk/<id>`, `/pattern/<id>`, `/system/<id>`, `/mitigation/<id>` | the page of the entry; its Turtle description if the client asks for Turtle |
+| `/pattern/<id>/<part>`, `/system/<id>/<part>` | forwards to the entry the part belongs to |
 | `/ontology/*.ttl`, `/data/*` | the files |
 
 A client asks for Turtle by sending the header `Accept: text/turtle`:

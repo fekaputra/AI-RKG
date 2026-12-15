@@ -1,6 +1,6 @@
 # AIRISM-KG
 
-A knowledge graph of AI risk motifs: recurring arrangements of system components and usage contexts in which a catalogued AI risk has been reported. It connects 133 risks from the IBM AI Risk Atlas, the MIT AI Risk Repository and the OWASP Top 10 for LLM Applications to 27 risk motifs derived from incident reports.
+A knowledge graph of AI risk patterns: recurring arrangements of system components and usage contexts in which a catalogued AI risk has been reported. It connects 133 risks from the IBM AI Risk Atlas, the MIT AI Risk Repository and the OWASP Top 10 for LLM Applications to 27 risk patterns derived from incident reports.
 
 Documentation: [docs/](docs/README.md).
 
@@ -25,7 +25,7 @@ Open <http://localhost:8000>. The graph itself is `build/airkg-core-kg.ttl`.
 | `scripts/` | the pipeline: fetch, stage, map, merge, validate, coverage, report, site |
 | `config/pipeline.yaml` | pinned sources, licences, paths |
 | `mappings/` | RML mappings from tables to RDF |
-| `staging/` | tables made from the sources, and the accepted risk motifs |
+| `staging/` | tables made from the sources, and the accepted risk patterns |
 | `extractor/` | language-model tools with human review (`llm_motif`, `llm_mitigation`) |
 | `deploy/` | container for the website and the draft for the w3id.org identifiers |
 | `docs/` | documentation |

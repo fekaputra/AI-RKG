@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/airkg/llm_motif/judge_motif.schema.json",
-  "title": "Judgement of one candidate motif against the acceptance criteria",
+  "$id": "https://w3id.org/airism/llm_motif/judge_pattern.schema.json",
+  "title": "Judgement of one candidate pattern against the acceptance criteria",
   "type": "object",
   "properties": {
     "C1_evidence": {
