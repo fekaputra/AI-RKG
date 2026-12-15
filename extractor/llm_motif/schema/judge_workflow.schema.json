@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://w3id.org/airism/llm_motif/judge_workflow.schema.json",
+  "$id": "https://w3id.org/airisp/llm_motif/judge_workflow.schema.json",
   "title": "Judgement of one extracted AI workflow against its incident record",
   "type": "object",
   "properties": {

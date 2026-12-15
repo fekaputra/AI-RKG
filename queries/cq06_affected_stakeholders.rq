@@ -1,15 +1,15 @@
 # CQ: Who is potentially affected by a manifested risk?
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 
 SELECT ?stakeholder ?stakeholderName ?risk ?riskName ?pattern ?identifier
 WHERE {
-  ?risk ak:affects ?stakeholder ;
-        ak:name ?riskName .
-  ?stakeholder ak:name ?stakeholderName .
+  ?risk airisp:affects ?stakeholder ;
+        airisp:name ?riskName .
+  ?stakeholder airisp:name ?stakeholderName .
   OPTIONAL {
-    ?pattern ak:indicatesRisk ?risk ;
-           ak:identifier ?identifier .
+    ?pattern airisp:indicatesRisk ?risk ;
+           airisp:identifier ?identifier .
     FILTER NOT EXISTS { ?pattern owl:deprecated true }
   }
 }

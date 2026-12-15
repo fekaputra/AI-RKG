@@ -2,7 +2,7 @@
 
 Computed from sources fetched 2026-11-30, Nexus commit `54fcc4e935150004dfec483d32387a58225e09ba`.
 
-Nothing here is asserted in the graph. *Pattern* = at least one `ak:RiskPattern` indicates the risk, or a risk linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `ak:mitigates` link. Machine-readable: `build/reports/coverage.csv`.
+Nothing here is asserted in the graph. *Pattern* = at least one `airisp:RiskPattern` indicates the risk, or a risk linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `airisp:mitigates` link. Machine-readable: `build/reports/coverage.csv`.
 
 ## Summary per catalogue
 

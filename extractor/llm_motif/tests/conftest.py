@@ -28,7 +28,7 @@ def cfg(tmp_path):
         shutil.copytree(PKG_ROOT / sub, tmp_path / sub)
     data = tmp_path / "data"
     data.mkdir()
-    B = "https://w3id.org/airism/"
+    B = "https://w3id.org/airisp/"
     _w(data / "risks.csv", ["nexus_id", "catalogue", "name", "catalogue_identifier", "description", "iri"], [
         {"nexus_id": "r-toxic", "catalogue": "mit", "name": "Exposure to toxic content", "catalogue_identifier": "1.2",
          "description": "AI exposing users to harmful, abusive or inappropriate content.", "iri": B + "risk/r-toxic"},

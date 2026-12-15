@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://w3id.org/airism/llm_motif/judge_pattern.schema.json",
+  "$id": "https://w3id.org/airisp/llm_motif/judge_pattern.schema.json",
   "title": "Judgement of one candidate pattern against the acceptance criteria",
   "type": "object",
   "properties": {

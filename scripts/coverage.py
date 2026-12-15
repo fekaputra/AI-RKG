@@ -8,14 +8,14 @@ from scripts.common import STG_RISKS, BUILD, REPORTS, STAGING, load_config, log,
 
 def main() -> None:
     cfg = load_config()
-    kg = BUILD / "airkg-core-kg.ttl"
+    kg = BUILD / "airisp-core-kg.ttl"
     if not kg.exists():
-        log("coverage: build/airkg-core-kg.ttl missing")
+        log("coverage: build/airisp-core-kg.ttl missing")
         return
     ak, base = cfg["ak_namespace"], cfg["base_iri"]
     AK = Namespace(ak)
     g = Graph().parse(kg)
-    short = lambda s: "ak:" + str(s)[len(ak):] if str(s).startswith(ak) else str(s)[len(base):]
+    short = lambda s: "airisp:" + str(s)[len(ak):] if str(s).startswith(ak) else str(s)[len(base):]
     name = lambda s: str(g.value(s, AK.name) or short(s))
 
     catalogue = {URIRef(r["iri"]): r["catalogue"] for r in read_csv(STG_RISKS / "risks.csv")}
@@ -51,8 +51,8 @@ def main() -> None:
     with_mit = Counter(x["catalogue"] for x in rows if x["mitigations"])
     cats = [c for c in ["authored", "ibm", "mit", "owasp"] if total[c]] + sorted(set(total) - {"authored", "ibm", "mit", "owasp"})
     L = ["# Risk coverage: risk patterns and mitigations", "", provenance_line(), "",
-         "Nothing here is asserted in the graph. *Pattern* = at least one `ak:RiskPattern` indicates the risk, or a risk "
-         "linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `ak:mitigates` link. "
+         "Nothing here is asserted in the graph. *Pattern* = at least one `airisp:RiskPattern` indicates the risk, or a risk "
+         "linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `airisp:mitigates` link. "
          "Machine-readable: `build/reports/coverage.csv`.", "",
          "## Summary per catalogue", "", "| Catalogue | Risks | With a risk pattern | With a mitigation |", "|---|---|---|---|"]
     L += [f"| {c} | {total[c]} | {with_pattern[c]} | {with_mit[c]} |" for c in cats]

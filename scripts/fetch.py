@@ -89,7 +89,7 @@ def fetch_beam(cfg: dict, prev: dict) -> dict:
     status = "manual"
     if not target.exists():
         try:
-            req = urllib.request.Request(b["url"], headers={"User-Agent": "airkg-pipeline"})
+            req = urllib.request.Request(b["url"], headers={"User-Agent": "airisp-pipeline"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 data = r.read()
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -121,7 +121,7 @@ def fetch_aiid(cfg: dict, prev: dict) -> dict:
     if not archive.exists() or sha256_file(archive) != a["sha256"]:
         url = a["url"].format(snapshot=a["snapshot"])
         log(f"aiid: downloading {a['snapshot']}")
-        req = urllib.request.Request(url, headers={"User-Agent": "airkg-pipeline"})
+        req = urllib.request.Request(url, headers={"User-Agent": "airisp-pipeline"})
         tmp = archive.with_suffix(archive.suffix + ".part")
         with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as fh:
             shutil.copyfileobj(r, fh, length=1 << 20)

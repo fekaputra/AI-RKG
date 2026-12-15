@@ -1,9 +1,9 @@
 # Website and identifiers
 
-Every identifier in AIRISM-KG starts with `https://w3id.org/airism`. The aim is that each of them can be opened in a browser, and read by a program, for a long time. Three pieces work together:
+Every identifier in AIRISP-KG starts with `https://w3id.org/airisp`. The aim is that each of them can be opened in a browser, and read by a program, for a long time. Three pieces work together:
 
 ```
-https://w3id.org/airism/risk/atlas-jailbreaking
+https://w3id.org/airisp/risk/atlas-jailbreaking
         │
         │  w3id.org forwards the request
         ▼
@@ -31,8 +31,8 @@ To look at it locally: `python -m http.server 8000 --directory site`, then open 
 ## Build and run the container
 
 ```sh
-docker build -f deploy/Dockerfile -t airism-kg-site .
-docker run -d -p 8080:8080 airism-kg-site
+docker build -f deploy/Dockerfile -t airisp-kg-site .
+docker run -d -p 8080:8080 airisp-kg-site
 ```
 
 The container holds the site as it was when the image was built. After the graph changes, build the site and the image again.
@@ -47,7 +47,7 @@ The container holds the site as it was when the image was built. After the graph
 A client asks for Turtle by sending the header `Accept: text/turtle`:
 
 ```sh
-curl -L -H "Accept: text/turtle" https://w3id.org/airism/risk/atlas-jailbreaking
+curl -L -H "Accept: text/turtle" https://w3id.org/airisp/risk/atlas-jailbreaking
 ```
 
 The instructions for the people who run the server are in [`deploy/README.md`](../deploy/README.md).

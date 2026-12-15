@@ -1,16 +1,16 @@
 # CQ: What risks are known for each risk pattern? From how many AI workflows was each pattern derived?
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT ?pattern ?identifier ?name ?risk ?riskName (COUNT(DISTINCT ?workflow) AS ?sources)
 WHERE {
-  ?pattern a ak:RiskPattern ;
-         ak:identifier ?identifier ;
-         ak:name ?name ;
-         ak:indicatesRisk ?risk .
-  ?risk ak:name ?riskName .
-  OPTIONAL { ?pattern prov:wasDerivedFrom ?workflow . ?workflow a ak:AIWorkflow . }
+  ?pattern a airisp:RiskPattern ;
+         airisp:identifier ?identifier ;
+         airisp:name ?name ;
+         airisp:indicatesRisk ?risk .
+  ?risk airisp:name ?riskName .
+  OPTIONAL { ?pattern prov:wasDerivedFrom ?workflow . ?workflow a airisp:AIWorkflow . }
   FILTER NOT EXISTS { ?pattern owl:deprecated true }
 }
 GROUP BY ?pattern ?identifier ?name ?risk ?riskName

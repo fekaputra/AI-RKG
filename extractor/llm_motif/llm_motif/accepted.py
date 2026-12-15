@@ -347,7 +347,7 @@ def to_graph(s: dict, vocab) -> "Graph":
     from rdflib.namespace import DCTERMS, OWL, PROV, RDF, RDFS, SKOS, XSD
     AK, base, ns = Namespace(vocab.ns), vocab.base, vocab.ns
     g = Graph()
-    for p, n in (("ak", vocab.ns), ("dct", str(DCTERMS)), ("prov", str(PROV)), ("skos", str(SKOS))):
+    for p, n in (("airisp", vocab.ns), ("dct", str(DCTERMS)), ("prov", str(PROV)), ("skos", str(SKOS))):
         g.bind(p, Namespace(n))
     U, L = URIRef, lambda v, **k: Literal(v, **k)
     for m in s["patterns"]:

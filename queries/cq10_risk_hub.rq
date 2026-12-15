@@ -1,16 +1,16 @@
 # CQ: For a catalogue risk, which patterns indicate it, from how many incidents, and how many mitigations exist?
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT ?risk ?riskName (COUNT(DISTINCT ?pattern) AS ?patterns)
        (COUNT(DISTINCT ?incident) AS ?incidents) (COUNT(DISTINCT ?control) AS ?mitigations)
 WHERE {
-  ?pattern ak:indicatesRisk ?risk .
+  ?pattern airisp:indicatesRisk ?risk .
   FILTER NOT EXISTS { ?pattern owl:deprecated true }
-  ?risk ak:name ?riskName .
+  ?risk airisp:name ?riskName .
   OPTIONAL { ?pattern prov:wasDerivedFrom ?incident }
-  OPTIONAL { ?control ak:mitigates ?risk }
+  OPTIONAL { ?control airisp:mitigates ?risk }
 }
 GROUP BY ?risk ?riskName
 ORDER BY ?riskName

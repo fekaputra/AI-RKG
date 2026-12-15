@@ -221,7 +221,7 @@ def stage_mitigations(cfg: dict, issues: list) -> dict:
         })
     if unknown_docs:
         issues.append("MIT controls cite documentation ids without a url in `mit_ai_risk_mitigation_data.yaml` "
-                      f"(taxonomy url used as `ak:source`): {dict(sorted(unknown_docs.items()))}.")
+                      f"(taxonomy url used as `airisp:source`): {dict(sorted(unknown_docs.items()))}.")
     controls.sort(key=lambda r: r["nexus_id"])
     categorisation.sort(key=lambda r: (r["control_id"], r["group_id"]))
     return {"controls": controls, "groups": sorted(groups.values(), key=lambda g: g["group_id"]),

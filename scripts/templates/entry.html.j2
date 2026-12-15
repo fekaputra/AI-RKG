@@ -18,7 +18,7 @@
 {% if e.description %}<h2>Description</h2>
 <p>{{ e.description }}</p>{% endif %}
 {% if e.provenance %}<p class="note">{{ e.provenance }}</p>{% endif %}
-{% if e.workflow_note %}<p class="note">Incident. The title is the title of the incident report; this page shows the AI workflow extracted from it (<code>ak:AIWorkflow</code>).</p>
+{% if e.workflow_note %}<p class="note">Incident. The title is the title of the incident report; this page shows the AI workflow extracted from it (<code>airisp:AIWorkflow</code>).</p>
 <p class="warn">The workflow below is how the LLM read the incident report; it was checked only as part of reviewing the patterns derived from it.</p>{% endif %}
 {% if e.deprecated %}<p class="warn"><b>Deprecated</b>{% if e.deprecated.date %} on {{ e.deprecated.date }}{% endif %}{% if e.deprecated.replaced_by %}; replaced by {% if e.deprecated.replaced_by.href %}<a href="{{ e.deprecated.replaced_by.href }}">{{ e.deprecated.replaced_by.text }}</a>{% else %}{{ e.deprecated.replaced_by.text }}{% endif %}{% endif %}. Kept for reference; it is no longer used to detect risks.</p>{% endif %}
 

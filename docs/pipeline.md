@@ -28,7 +28,7 @@ python -m scripts.run merge site   # only the named steps
 | `fetch` | Downloads the sources at the versions pinned in `config/pipeline.yaml` and records their checksums | `sources/`, `sources/manifest.json` |
 | `stage` | Turns the sources into plain tables | `staging/` (risks, crosswalks, mitigations, incidents) |
 | `map` | Turns the tables into RDF with RML mappings (`mappings/`) and adds the accepted risk patterns | `build/parts/*.nt` |
-| `merge` | Joins the parts with the ontology's context values into one graph | `build/airkg-core-kg.ttl`, `.nt`, `build/dataset.ttl` |
+| `merge` | Joins the parts with the ontology's context values into one graph | `build/airisp-core-kg.ttl`, `.nt`, `build/dataset.ttl` |
 | `validate` | Checks the graph: it parses, it is logically consistent (HermiT), it passes the SHACL shapes, and the example queries run. Also detects patterns in the systems | `build/reports/validation.md`, `pattern_detections.csv` |
 | `coverage` | Counts which catalogue risks have a pattern or a mitigation | `build/reports/coverage.md`, `.csv` |
 | `report` | Counts individuals per class and other statistics, and copies the rule tables of the risk patterns | `build/reports/stats.md`, `pattern_rules.csv`, `part_effects.csv` |

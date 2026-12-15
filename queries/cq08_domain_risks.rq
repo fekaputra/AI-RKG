@@ -1,16 +1,16 @@
 # CQ: Which risks are known for AI workflows in a domain, how do they arise, and which risk patterns occur most often?
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT ?domain ?domainName ?workflow ?pattern ?risk
 WHERE {
-  ?workflow a ak:AIWorkflow ;
-            ak:isWorkflowOf/ak:hasDomain ?domain .
-  ?domain ak:name ?domainName .
+  ?workflow a airisp:AIWorkflow ;
+            airisp:isWorkflowOf/airisp:hasDomain ?domain .
+  ?domain airisp:name ?domainName .
   OPTIONAL {
     ?pattern prov:wasDerivedFrom ?workflow ;
-           ak:indicatesRisk ?risk .
+           airisp:indicatesRisk ?risk .
     FILTER NOT EXISTS { ?pattern owl:deprecated true }
   }
 }

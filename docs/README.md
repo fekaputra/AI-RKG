@@ -1,8 +1,8 @@
-# AIRISM-KG documentation
+# AIRISP-KG documentation
 
-AIRISM-KG is a knowledge graph about how risks arise in AI systems. It links the risks listed in three public catalogues to **risk patterns**: recurring arrangements of system components and usage contexts in which a risk has actually been reported.
+AIRISP-KG is a knowledge graph about how risks arise in AI systems. It links the risks listed in three public catalogues to **risk patterns**: recurring arrangements of system components and usage contexts in which a risk has actually been reported.
 
-A catalogue tells you that "hallucination" or "jailbreaking" is a risk. AIRISM-KG adds where in a system the risk appears, in which context, and which reported incidents show it.
+A catalogue tells you that "hallucination" or "jailbreaking" is a risk. AIRISP-KG adds where in a system the risk appears, in which context, and which reported incidents show it.
 
 ## What is in the graph
 
@@ -31,10 +31,10 @@ The AI systems are descriptions that a language model extracted from incident re
 
 | File | Content |
 | --- | --- |
-| `ontology/new_design/airkg.ttl` | The ontology: classes and properties |
+| `ontology/new_design/airisp.ttl` | The ontology: classes and properties |
 | `ontology/new_design/contexts.ttl` | Context values (tasks, domains, and so on) and terms reused from other vocabularies |
 | `ontology/new_design/shapes.ttl` | SHACL shapes: validation rules and the rule that detects patterns in a system |
-| `build/airkg-core-kg.ttl` | The knowledge graph (also as `.nt`) |
+| `build/airisp-core-kg.ttl` | The knowledge graph (also as `.nt`) |
 | `build/dataset.ttl` | Description of the parts of the graph, with their licences |
 | `queries/` | Ten example questions as SPARQL |
 

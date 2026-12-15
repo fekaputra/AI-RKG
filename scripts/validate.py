@@ -14,7 +14,7 @@ from rdflib.namespace import PROV, SH
 
 from scripts.common import TEST_DIR, BUILD, QUERIES, REPORTS, ROOT, load_config, log, provenance_line, write_csv, write_text
 
-KG = BUILD / "airkg-core-kg.ttl"
+KG = BUILD / "airisp-core-kg.ttl"
 
 
 def hermit(owl_file: Path, option: str) -> subprocess.CompletedProcess:
@@ -117,7 +117,7 @@ def main() -> None:
     # 1 parse
     try:
         g = Graph().parse(KG, format="turtle")
-        L += [f"## 1. Parse\n\nPASS: `build/airkg-core-kg.ttl` parses, {len(g)} triples.", ""]
+        L += [f"## 1. Parse\n\nPASS: `build/airisp-core-kg.ttl` parses, {len(g)} triples.", ""]
     except Exception as e: 
         raise SystemExit(f"validate: merged graph does not parse: {e}")
 
@@ -132,7 +132,7 @@ def main() -> None:
         errors.append("OWL self-test: a planted contradiction was NOT detected - the OWL check is not trustworthy")
     L += ["## 2. OWL consistency (HermiT, bundled with owlready2 0.51)", "",
           f"{'PASS' if consistent and not unsat else 'FAIL'}: consistent={consistent}, unsatisfiable classes={unsat or 'none'} ({note}).",
-          f"Self-test (planted contradiction: a second `ak:level` on an `ak:AutonomyLevel`): "
+          f"Self-test (planted contradiction: a second `airisp:level` on an `airisp:AutonomyLevel`): "
           f"{'detected - check is effective' if self_test else '**NOT detected**'}.", ""]
 
     # SHACL integrity and pattern detection
@@ -165,7 +165,7 @@ def main() -> None:
           f"{by_sev.get('Warning', 0)} warnings.", "", "| Severity | Message | Count |", "|---|---|---|"]
     L += [f"| {s} | {m} | {n} |" for (s, m), n in sorted(by_msg.items())] or ["| — | none | 0 |"]
     detections.sort(key=lambda d: (d["workflow"], d["pattern"], d["message"]))
-    short = lambda s: s.replace(ak, "ak:").replace(base, "")
+    short = lambda s: s.replace(ak, "airisp:").replace(base, "")
     L += ["", f"### Risk-pattern detections (`sh:Info`, not counted as errors or warnings): {len(detections)}", ""]
     if detections:
         L += ["| Workflow | Pattern | Message |", "|---|---|---|"]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://w3id.org/airism/llm_motif/workflow.schema.json",
+  "$id": "https://w3id.org/airisp/llm_motif/workflow.schema.json",
   "title": "Extracted AI workflow of one incident record (enums are filled in per call)",
   "type": "object",
   "properties": {

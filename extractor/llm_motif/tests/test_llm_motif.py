@@ -12,7 +12,7 @@ from llm_motif import check, judge, pattern_rules, review, stages
 from llm_motif.core import Vocab, check_structure, evidence_report, out_file
 from llm_motif.fake import FakePatternProvider
 
-AK = Namespace("https://w3id.org/airism#")
+AK = Namespace("https://w3id.org/airisp#")
 
 
 @pytest.fixture(scope="module")
@@ -434,7 +434,7 @@ def test_check_graph_writes_contexts_with_specific_properties(vocab):
 def test_personal_data_pattern_matches_subclass_and_system_context(vocab):
     from pyshacl import validate
     from rdflib.namespace import SH
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     pattern = _pattern("mp", risk, ["PersonalData", "Model", "Infer", "Data"], ["Domain=healthcare"])
     special, plain = _profile("sp", "r-a", ["Domain=healthcare"]), _profile("pl", "r-a", ["Domain=healthcare"])
     special["answer"]["elements"][0]["class"] = "SpecialCategoryPersonalData"
@@ -449,7 +449,7 @@ def test_personal_data_pattern_matches_subclass_and_system_context(vocab):
 def test_prefiltered_detection_equals_validating_everything_at_once(vocab):
     from pyshacl import validate
     from rdflib.namespace import SH
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     patterns = [_pattern("m-pd", risk, ["PersonalData", "Model", "Infer", "Data"], ["Domain=healthcare"]),
               _pattern("m-any", risk, ["Data", "Model", "Infer", "Data"], []),
               _pattern("m-llm", risk, ["Data", "LLM", "Infer", "Data"], ["Task=interaction_and_dialogue"])]
@@ -495,7 +495,7 @@ def test_extra_classes_same_kind_other_branch_only(vocab):
 def test_pattern_with_extra_classes_needs_one_element_with_all_of_them(vocab):
     from pyshacl import validate
     from rdflib.namespace import SH
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     pattern = _pattern("m-img", risk, ["ImageData", "Model", "Infer", "Data"])
     pattern["answer"]["elements"][0]["extra_classes"] = ["PersonalData"]
     both, split, plain = (_profile(i, "r-a", []) for i in ("both", "split", "plain"))
@@ -741,7 +741,7 @@ def test_shacl_ignores_deprecated_patterns(vocab):
     from pyshacl import validate
     from rdflib import Literal
     from rdflib.namespace import OWL, SH, XSD
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     patterns = [_pattern("live", risk, ["Data", "Model", "Infer", "Data"]), _pattern("gone", risk, ["Data", "Model", "Infer", "Data"])]
     g = check.build_graph(vocab, [_profile("w1", "r-a", [])], patterns, {})
     g.add((URIRef(vocab.base + "check/pattern/gone"), OWL.deprecated, Literal(True, datatype=XSD.boolean)))
@@ -754,7 +754,7 @@ def test_shacl_ignores_deprecated_patterns(vocab):
 
 def test_required_task_is_met_by_a_narrower_task(vocab):
     assert "generation_creation" in vocab.ancestors["generation_creation_static_2d_image"]
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     patterns = [_pattern("perceive", risk, ["Data", "Model", "Infer", "Data"], ["Task=generation_creation"])]
     assert not check_structure(patterns[0]["answer"], vocab, "manifests_at")
     wfs = [_profile("car", "r-a", ["Task=generation_creation_static_2d_image"]), _profile("bot", "r-a", ["Task=retrieval"])]
@@ -1203,15 +1203,15 @@ def test_agent_participates_in_process(vocab):
 def test_pattern_with_agent_detected_only_when_agent_takes_part():
     from pyshacl import validate
     onto = REPO_ROOT / "ontology" / "new_design"
-    base = Graph().parse(onto / "airkg.ttl")
+    base = Graph().parse(onto / "airisp.ttl")
     shapes = Graph().parse(onto / "shapes.ttl")
-    ttl = """@prefix : <https://w3id.org/airism#> .
-    :r a :Risk . :m a :RiskPattern ; :indicatesRisk :r ; :requiresContext :ma ; :manifestsAt :md .
-    :ma a :ArchitecturalContext ; :hasElement :mrec , :mhum , :mapp , :md .
-    :mrec a :Data . :mhum a :Agent . :mapp a :Infer ; :uses :mrec ; :produces :md . :md a :Data . :mhum :participatedIn :mapp .
-    :sys a :AISystem ; :hasWorkflow :wf . :wf a :AIWorkflow ; :isWorkflowOf :sys ; :hasArchitecturalContext :wa .
-    :wa a :ArchitecturalContext ; :hasElement :rec , :doc , :app , :dec .
-    :rec a :Data . :doc a :Agent . :app a :Infer ; :uses :rec ; :produces :dec . :dec a :Data .
+    ttl = """@prefix airisp: <https://w3id.org/airisp#> .
+    airisp:r a airisp:Risk . airisp:m a airisp:RiskPattern ; airisp:indicatesRisk airisp:r ; airisp:requiresContext airisp:ma ; airisp:manifestsAt airisp:md .
+    airisp:ma a airisp:ArchitecturalContext ; airisp:hasElement airisp:mrec , airisp:mhum , airisp:mapp , airisp:md .
+    airisp:mrec a airisp:Data . airisp:mhum a airisp:Agent . airisp:mapp a airisp:Infer ; airisp:uses airisp:mrec ; airisp:produces airisp:md . airisp:md a airisp:Data . airisp:mhum airisp:participatedIn airisp:mapp .
+    airisp:sys a airisp:AISystem ; airisp:hasWorkflow airisp:wf . airisp:wf a airisp:AIWorkflow ; airisp:isWorkflowOf airisp:sys ; airisp:hasArchitecturalContext airisp:wa .
+    airisp:wa a airisp:ArchitecturalContext ; airisp:hasElement airisp:rec , airisp:doc , airisp:app , airisp:dec .
+    airisp:rec a airisp:Data . airisp:doc a airisp:Agent . airisp:app a airisp:Infer ; airisp:uses airisp:rec ; airisp:produces airisp:dec . airisp:dec a airisp:Data .
     """
 
     def matches(extra: str) -> bool:
@@ -1223,7 +1223,7 @@ def test_pattern_with_agent_detected_only_when_agent_takes_part():
         return (None, URIRef("http://www.w3.org/ns/shacl#focusNode"), AK.wf) in res
 
     assert not matches("")
-    assert matches(":doc :participatedIn :app .")
+    assert matches("airisp:doc airisp:participatedIn airisp:app .")
 
 
 def test_split_holds_out_labelled_aiid_incidents_only(cfg, monkeypatch):
@@ -1284,7 +1284,7 @@ def test_evaluate_scores_detections_on_test_incidents(cfg, vocab, monkeypatch):
 def test_detect_stops_after_enough_matches(vocab, monkeypatch):
     monkeypatch.setattr(check, "CHUNK", 1)
     monkeypatch.setattr(check, "_structure_key", lambda v, a: id(a))
-    risk = "https://w3id.org/airism/risk/r-a"
+    risk = "https://w3id.org/airisp/risk/r-a"
     wfs = [_profile(f"nn{i}", "r-a", []) for i in range(10)]
     pattern = _pattern("M-1", risk, ["Data", "Model", "Infer", "Data"])
     assert len(check.detect(vocab, wfs, [pattern], {})["M-1"]) == 10

@@ -21,15 +21,15 @@ def table(header: list[str], rows: list[list]) -> list[str]:
 
 def main() -> None:
     cfg = load_config()
-    kg = BUILD / "airkg-core-kg.ttl"
+    kg = BUILD / "airisp-core-kg.ttl"
     if not kg.exists():
-        log("report: build/airkg-core-kg.ttl missing")
+        log("report: build/airisp-core-kg.ttl missing")
         return
     base, ak = cfg["base_iri"], cfg["ak_namespace"]
     AK = Namespace(ak)
     g = Graph().parse(kg)
-    L =["# AIRISM-KG: statistics", "", provenance_line(),
-         f"Merged graph: `build/airkg-core-kg.ttl`, {len(g)} triples.", ""]
+    L =["# AIRISP-KG: statistics", "", provenance_line(),
+         f"Merged graph: `build/airisp-core-kg.ttl`, {len(g)} triples.", ""]
 
     onto = Graph().parse(ROOT / cfg["ontology"]["core"])
     classes = sorted(str(c)[len(ak):] for c in onto.subjects(RDF.type, OWL.Class)
@@ -39,9 +39,9 @@ def main() -> None:
         inst = {s for s in g.subjects(RDF.type, AK[c]) if isinstance(s, (URIRef,))}
         blank = sum(1 for s in g.subjects(RDF.type, AK[c]) if not isinstance(s, URIRef))
         a = sum(1 for s in inst if str(s).startswith(ak))
-        rows.append([f"`ak:{c}`", a, len(inst) - a, blank, len(inst) + blank])
+        rows.append([f"`airisp:{c}`", a, len(inst) - a, blank, len(inst) + blank])
     L += ["## Individuals per class (asserted `rdf:type`)", "",
-          "Authored = in `ak:` (ontology file); pipeline = minted from `base_iri` (imported); "
+          "Authored = in `airisp:` (ontology file); pipeline = minted from `base_iri` (imported); "
           "blank = blank nodes (e.g. architectural contexts written inline).", ""]
     L += table(["Class", "Authored", "Pipeline", "Blank", "Total"], rows) + [""]
 
@@ -72,27 +72,27 @@ def main() -> None:
     ctl = read_csv(STG_MITIGATIONS / "mit_controls.csv")
     L += ["## Mitigations", ""]
     L += table(["Type rule result (MIT top category)", "Controls"],
-               [[f"`ak:{k}`", v] for k, v in sorted(Counter(c["mitigation_class"] for c in ctl).items())]
+               [[f"`airisp:{k}`", v] for k, v in sorted(Counter(c["mitigation_class"] for c in ctl).items())]
                + [["**Total MIT controls**", len(ctl)]]) + [""]
     proposed = read_csv(LLM_OUT / "candidates.csv") if (LLM_OUT / "candidates.csv").exists() else []
     accepted = read_csv(STG_MITIGATIONS / "accepted_mitigation_links.csv") if (STG_MITIGATIONS / "accepted_mitigation_links.csv").exists() else []
     manual = read_csv(STG_MITIGATIONS / "manual_mitigation_links.csv") if (STG_MITIGATIONS / "manual_mitigation_links.csv").exists() else []
     mitigates = list(g.triples((None, AK.mitigates, None)))
-    L += ["Mitigation→risk links (`ak:mitigates`):", "",
+    L += ["Mitigation→risk links (`airisp:mitigates`):", "",
           f"- curated and reviewed by the authors: {len(manual)} "
           f"({', '.join(f'{k}: {v}' for k, v in sorted(Counter(r['via'] for r in manual).items())) or 'none'}), "
           f"covering {len({r['risk_id'] for r in manual})} risks and {len({r['mitigation_id'] for r in manual})} controls",
           f"- proposed by the LLM (`extractor/llm_mitigation/`): {len(proposed)}" + (" (LLM run not done yet)" if not proposed else
                                                                             f" for {len({r['risk_id'] for r in proposed})} risks"),
           f"- LLM proposals accepted by review: {len(accepted)}",
-          f"- `ak:mitigates` triples in the graph: {len(mitigates)} "
+          f"- `airisp:mitigates` triples in the graph: {len(mitigates)} "
           f"({sum(1 for s, _, _ in mitigates if str(s).startswith(ak))} authored in the ontology file, "
           f"{sum(1 for s, _, _ in mitigates if str(s).startswith(base))} on imported controls)", ""]
 
     # risk patterns
     patterns = sorted(set(g.subjects(RDF.type, AK.RiskPattern)), key=str)
     det = REPORTS / "pattern_detections.csv"
-    L += ["## Risk patterns", "", f"- `ak:RiskPattern` individuals: {len(patterns)}",
+    L += ["## Risk patterns", "", f"- `airisp:RiskPattern` individuals: {len(patterns)}",
           f"- risks indicated by a pattern: {len(set(g.objects(None, AK.indicatesRisk)))}",
           f"- detections in the last validation run: {len(read_csv(det)) if det.exists() else 'not run yet'} "
           "(`build/reports/pattern_detections.csv`)", ""]

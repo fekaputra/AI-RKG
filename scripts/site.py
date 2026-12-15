@@ -61,7 +61,7 @@ class Site:
         s = str(iri)
         if s.startswith(self.base):
             return s[len(self.base):]
-        return "ak/" + s[len(self.ak):]
+        return "airisp/" + s[len(self.ak):]
 
     def href(self, from_rel: str, target: URIRef) -> str:
         return posixpath.relpath(self.rel(target) + ".html", posixpath.dirname(from_rel) or ".")
@@ -97,7 +97,7 @@ class Site:
         return any(isinstance(x, URIRef) for x in self.g.subjects(self.AK.hasElement, e))
 
     def element_text(self, e: URIRef) -> str:
-        cls = ", ".join(sorted(self.qname(t).replace("ak:", "") for t in self.g.objects(e, RDF.type)
+        cls = ", ".join(sorted(self.qname(t).replace("airisp:", "") for t in self.g.objects(e, RDF.type)
                                if t != OWL.NamedIndividual))
         lab = self.g.value(e, RDFS.label)
         return f"{lab} ({cls})" if lab else cls
@@ -163,7 +163,7 @@ class Site:
         return sorted(out, key=lambda v: v["text"])
 
     def element_class(self, e: URIRef) -> str:
-        return ", ".join(sorted(self.qname(t).replace("ak:", "") for t in self.g.objects(e, RDF.type)
+        return ", ".join(sorted(self.qname(t).replace("airisp:", "") for t in self.g.objects(e, RDF.type)
                                 if t != OWL.NamedIndividual))
 
     def kind(self, e: URIRef, procs) -> str:
@@ -324,7 +324,7 @@ class Site:
                 "props": self.grouped(rel, props), "incoming": self.grouped(rel, incoming),
                 "license": str(lic) if lic else "", "attribution": self.attribution.get(str(lic), "") if lic else "",
                 "ttl_name": posixpath.basename(rel) + ".ttl",
-                "candidate_note": "Some ak:mitigates links of this entry were proposed by an LLM and accepted by a human reviewer "
+                "candidate_note": "Some airisp:mitigates links of this entry were proposed by an LLM and accepted by a human reviewer "
                                   "(staging/mitigations/accepted_mitigation_links.csv)." if cand else ""}
 
     def turtle(self, s: URIRef) -> str:
@@ -338,9 +338,9 @@ class Site:
 
 def main() -> None:
     cfg = load_config()
-    kg = BUILD / "airkg-core-kg.ttl"
+    kg = BUILD / "airisp-core-kg.ttl"
     if not kg.exists():
-        log("site: build/airkg-core-kg.ttl missing - run merge first; skipped")
+        log("site: build/airisp-core-kg.ttl missing - run merge first; skipped")
         return
     g = Graph().parse(kg)
     site = Site(cfg, g)
@@ -363,7 +363,7 @@ def main() -> None:
         ident = g.value(s, site.AK.identifier) or (posixpath.basename(rel) if site.is_workflow(s) else None)  # incident id
         rows_by_section[site.entries[s]].append(
             {"href": rel + ".html", "title": e["title"] + (" (deprecated)" if e["deprecated"] else ""),
-             "type": ", ".join(t.replace("ak:", "") for t in e["types"]),
+             "type": ", ".join(t.replace("airisp:", "") for t in e["types"]),
              "identifier": str(ident) if ident else "", "catalogue": site.catalogue(s),
              "source": site.vocab_source(s) if site.entries[s] in SOURCE_SECTIONS else []})
     sections = [{"id": sid, "title": title, "rows": sorted(rows_by_section[sid], key=lambda r: (r["title"].lower(), r["href"])),

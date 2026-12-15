@@ -229,7 +229,7 @@ def workflows_graph(vocab: Vocab, profiles: list[dict]) -> Graph:
     ns, base = vocab.ns, vocab.base
     AK = Namespace(ns)
     g = Graph()
-    g.bind("ak", AK)
+    g.bind("airisp", AK)
     for p in profiles:
         a, iid = p["answer"], p["incident_id"]
         wf, sys_iri = URIRef(f"{base}workflow/{iid}"), URIRef(f"{base}system/{iid}")

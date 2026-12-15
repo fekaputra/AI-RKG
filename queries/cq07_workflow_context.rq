@@ -1,12 +1,12 @@
 # CQ: In which context does an AI workflow run: task, domain, environment, autonomy?
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 
 SELECT ?workflow ?property ?value ?valueName
 WHERE {
-  ?workflow a ak:AIWorkflow .
-  { ?workflow ?property ?value } UNION { ?workflow ak:isWorkflowOf ?system . ?system ?property ?value }
-  VALUES ?property { ak:hasDomain ak:hasTask ak:hasDeploymentEnvironment ak:hasAutonomyLevel
-                     ak:hasLifecycleStage ak:hasRegulatoryContext }
-  OPTIONAL { ?value ak:name ?valueName }
+  ?workflow a airisp:AIWorkflow .
+  { ?workflow ?property ?value } UNION { ?workflow airisp:isWorkflowOf ?system . ?system ?property ?value }
+  VALUES ?property { airisp:hasDomain airisp:hasTask airisp:hasDeploymentEnvironment airisp:hasAutonomyLevel
+                     airisp:hasLifecycleStage airisp:hasRegulatoryContext }
+  OPTIONAL { ?value airisp:name ?valueName }
 }
 ORDER BY ?workflow ?property ?value

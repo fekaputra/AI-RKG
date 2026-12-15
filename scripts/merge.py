@@ -27,7 +27,7 @@ def declarations() -> Graph:
 
 def bind_prefixes(g: Graph, cfg: dict) -> None:
     base = cfg["base_iri"]
-    for prefix, ns in [("ak", cfg["ak_namespace"]), ("risk", base + "risk/"), ("mitigation", base + "mitigation/"),
+    for prefix, ns in [("airisp", cfg["ak_namespace"]), ("risk", base + "risk/"), ("mitigation", base + "mitigation/"),
                        ("nexus", "https://w3id.org/ai-atlas-nexus/"), ("skos", str(SKOS)), ("dct", str(DCTERMS)),
                        ("owl", str(OWL)), ("beam", "http://w3id.org/beam/core#"), ("dpv", "https://w3id.org/dpv#"),
                        ("airo", "https://w3id.org/airo#")]:
@@ -114,11 +114,11 @@ def main() -> None:
     for t in to_canonical_graph(g):
         canon.add(t)
     bind_prefixes(canon, cfg)
-    write_text(BUILD / "airkg-core-kg.ttl", canon.serialize(format="turtle"))
+    write_text(BUILD / "airisp-core-kg.ttl", canon.serialize(format="turtle"))
     
     from scripts.map import to_nt  
-    write_text(BUILD / "airkg-core-kg.nt", to_nt(canon))
-    log(f"  merged graph: {len(canon)} triples -> build/airkg-core-kg.ttl (+ .nt)")
+    write_text(BUILD / "airisp-core-kg.nt", to_nt(canon))
+    log(f"  merged graph: {len(canon)} triples -> build/airisp-core-kg.ttl (+ .nt)")
 
 
 if __name__ == "__main__":

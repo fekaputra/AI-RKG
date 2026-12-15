@@ -1,6 +1,6 @@
-# AIRISM-KG
+# AIRISP-KG
 #
-# https://w3id.org/airism/ redirects to SERVER_URL
+# https://w3id.org/airisp/ redirects to https://airism.ai.wu.ac.at
 #
 # ## Contact
 # This space is administered by:
@@ -11,5 +11,5 @@
 
 Options +FollowSymLinks
 RewriteEngine on
-RewriteRule ^$ SERVER_URL/ [R=302,L]
-RewriteRule ^(.*)$ SERVER_URL/$1 [R=302,L]
+RewriteRule ^$ https://airism.ai.wu.ac.at/ [R=302,L]
+RewriteRule ^(.*)$ https://airism.ai.wu.ac.at/$1 [R=302,L]

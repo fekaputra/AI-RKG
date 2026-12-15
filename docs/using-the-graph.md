@@ -2,11 +2,11 @@
 
 ## Load
 
-Load `build/airkg-core-kg.ttl` (or `.nt`) into any triple store, or read it with a library:
+Load `build/airisp-core-kg.ttl` (or `.nt`) into any triple store, or read it with a library:
 
 ```python
 from rdflib import Graph
-g = Graph().parse("build/airkg-core-kg.nt")
+g = Graph().parse("build/airisp-core-kg.nt")
 ```
 
 The file already contains the class hierarchy, so the example queries give the same result with and without RDFS inference.
@@ -32,14 +32,14 @@ The folder `queries/` holds ten questions as SPARQL. Each file starts with the q
 A short example, the patterns with their risk and the number of systems behind them:
 
 ```sparql
-PREFIX ak: <https://w3id.org/airism#>
+PREFIX airisp: <https://w3id.org/airisp#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 
 SELECT ?patternName ?riskName (COUNT(DISTINCT ?system) AS ?evidenceWorkflows)
 WHERE {
-  ?pattern a ak:RiskPattern ; ak:name ?patternName ;
-         ak:indicatesRisk ?risk ; prov:wasDerivedFrom ?system .
-  ?risk ak:name ?riskName .
+  ?pattern a airisp:RiskPattern ; airisp:name ?patternName ;
+         airisp:indicatesRisk ?risk ; prov:wasDerivedFrom ?system .
+  ?risk airisp:name ?riskName .
 }
 GROUP BY ?patternName ?riskName
 ORDER BY DESC(?evidenceWorkflows)
@@ -52,26 +52,26 @@ You describe your system with the terms of the [data model](data-model.md), and 
 **1. Describe the system.** One system, one workflow, and the elements with their connections:
 
 ```turtle
-@prefix ak: <https://w3id.org/airism#> .
+@prefix airisp: <https://w3id.org/airisp#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix s: <https://example.com/my-system/> .
 
-s:system a ak:AISystem ; ak:name "Support chatbot" ; ak:hasWorkflow s:workflow .
+s:system a airisp:AISystem ; airisp:name "Support chatbot" ; airisp:hasWorkflow s:workflow .
 
-s:workflow a ak:AIWorkflow ;
-    ak:isWorkflowOf s:system ;
-    ak:hasTask ak:generation_creation_unstructured_text ;
-    ak:hasArchitecturalContext s:architecture .
+s:workflow a airisp:AIWorkflow ;
+    airisp:isWorkflowOf s:system ;
+    airisp:hasTask airisp:generation_creation_unstructured_text ;
+    airisp:hasArchitecturalContext s:architecture .
 
-s:architecture a ak:ArchitecturalContext ;
-    ak:hasElement s:prompt, s:llm, s:generation, s:answer, s:user .
+s:architecture a airisp:ArchitecturalContext ;
+    airisp:hasElement s:prompt, s:llm, s:generation, s:answer, s:user .
 
-s:prompt a ak:InputData, ak:Text ; rdfs:label "user question"@en .
-s:llm a ak:LLM ; rdfs:label "language model"@en .
-s:generation a ak:Infer ; rdfs:label "answer generation"@en ;
-    ak:uses s:prompt, s:llm ; ak:produces s:answer .
-s:answer a ak:Output, ak:Text ; rdfs:label "generated answer"@en .
-s:user a ak:Agent ; rdfs:label "end user"@en ; ak:participatedIn s:generation .
+s:prompt a airisp:InputData, airisp:Text ; rdfs:label "user question"@en .
+s:llm a airisp:LLM ; rdfs:label "language model"@en .
+s:generation a airisp:Infer ; rdfs:label "answer generation"@en ;
+    airisp:uses s:prompt, s:llm ; airisp:produces s:answer .
+s:answer a airisp:Output, airisp:Text ; rdfs:label "generated answer"@en .
+s:user a airisp:Agent ; rdfs:label "end user"@en ; airisp:participatedIn s:generation .
 ```
 
 More examples are in `ontology/new_design/example.ttl`.
@@ -84,10 +84,10 @@ from scripts.validate import run_shacl
 
 if __name__ == "__main__":
     data = Graph()
-    data.parse("build/airkg-core-kg.nt")
+    data.parse("build/airisp-core-kg.nt")
     data.parse("my_system.ttl")
     shapes = Graph().parse("ontology/new_design/shapes.ttl")
-    for severity, message, focus, pattern in run_shacl(data, shapes, "https://w3id.org/airism#"):
+    for severity, message, focus, pattern in run_shacl(data, shapes, "https://w3id.org/airisp#"):
         if "my-system" in focus:
             print(message)
 ```

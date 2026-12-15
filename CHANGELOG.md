@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - 2026-12-15
+
+Rename from AIRISM to AIRISP (AI Risk Pattern).
+
+- Ontology AIRISP, knowledge graph AIRISP-KG. Namespace of classes and properties `https://w3id.org/airisp#` with prefix `airisp:` (before: `https://w3id.org/airism#`, prefix `ak:` or the empty prefix). Data under `https://w3id.org/airisp/`.
+- Files renamed: `ontology/new_design/airisp.ttl`, `build/airisp-core-kg.ttl`, `build/airisp-core-kg.nt`.
+- Local names of classes, properties, shapes and identifiers are unchanged.
+- The files in `build/` and `staging/` were renamed by text replacement, not by a new build. The prompt files and the answer cache of the run of 2026-12-13 are unchanged, so the prompts still say AIRISM.
+- The entries below keep the names that were in use at their time.
+
 ## 0.3.0 - 2026-12-11
 
 Risk motifs from a full run, persistent identifiers, and a deployable website.

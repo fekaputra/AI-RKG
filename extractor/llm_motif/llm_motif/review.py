@@ -329,7 +329,7 @@ def _affects_rows(cfg: Config, vocab: Vocab, profiles: dict, risks: dict, log: l
             "review_item": AFFECTS, "risk_id": risk, "risk_name": risks[risk].get("name", ""), "linked_to": sh,
             "name": f"{risks[risk].get('name', risk)} affects {labels[sh] or sh}",
             "description": f"{len(ids)} incidents whose top risk is {risk} name {labels[sh] or sh} as affected. "
-                           f"Accept to add: risk ak:affects stakeholder.",
+                           f"Accept to add: risk airisp:affects stakeholder.",
             "based_on_incidents": " ".join(ids), "number_of_incidents": len(ids),
             "few_incidents": "yes" if len(ids) < cfg["group"]["min_support_flag"] else "",
             "previously_rejected": accepted_mod.rejection_text(st), "llm_notes": " | ".join(quotes),
@@ -357,7 +357,7 @@ def _leads_rows(cfg: Config, profiles: dict, risks: dict, log: list[dict], revie
             "review_item": LEADS, "risk_id": cause, "risk_name": name(cause), "linked_to": effect,
             "name": f"{name(cause)} leads to {name(effect)}",
             "description": f"{len(ids)} incident reports state that {cause} led to {effect}. "
-                           f"Accept to add: risk ak:leadsTo risk.",
+                           f"Accept to add: risk airisp:leadsTo risk.",
             "based_on_incidents": " ".join(ids), "number_of_incidents": len(ids),
             "few_incidents": "yes" if len(ids) < cfg["group"]["min_support_flag"] else "",
             "previously_rejected": accepted_mod.rejection_text(st),

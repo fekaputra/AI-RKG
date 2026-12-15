@@ -1,15 +1,15 @@
 
-base_iri: "https://w3id.org/airism/"
-ak_namespace: "https://w3id.org/airism#"
+base_iri: "https://w3id.org/airisp/"
+ak_namespace: "https://w3id.org/airisp#"
 ontology:
-  core: ontology/new_design/airkg.ttl
-  core_iri: "https://w3id.org/airism"
+  core: ontology/new_design/airisp.ttl
+  core_iri: "https://w3id.org/airisp"
   contexts: ontology/new_design/contexts.ttl
   shapes: ontology/new_design/shapes.ttl
   examples: ontology/new_design/example.ttl
-  core_sha256: "f4183553dcb8eaab6db86d2e55c9f2ce7c2579c7f82ad1a012f7a8673f71899f"
-  contexts_sha256: "6d952f69b76d995306f6f57946a9c4dc95e31ba9783af896d92e31f27573aac8"
-  shapes_sha256: "8f186ec9484bee8d0e164a1da5f8911267673d5179ba5cf78a2db25e6803c6cb"
+  core_sha256: "600ed0f2c55a3fb3970b249c4aac93ccbd8f208d54c2e7f1d4a35d0483ebc07e"
+  contexts_sha256: "e75fe4e83f65b687634f4c471e32a7f75128621c3d0e7fb5320eb733395e397f"
+  shapes_sha256: "1923af52193c2cff9c098c3cf7cf8ebfcb6443ebca0bc208dc1d9abe841375a8"
 
 authored_instances:
   keep: [context_values, stakeholders, mitigation_links, risk_patterns]
@@ -106,7 +106,7 @@ mit_mitigations:
   categorisation_file: mappings/mit_ai_risk_mitigation_mappings.tsv
   source_url: "https://airisk.mit.edu/"
   license: "https://creativecommons.org/licenses/by/4.0/"
-  # Deterministic typing rule: this top category -> ak:TechnicalMitigation, others -> ak:OrganisationalMitigation
+  # Deterministic typing rule: this top category -> airisp:TechnicalMitigation, others -> airisp:OrganisationalMitigation
   technical_category_name: "Technical & Security Controls"
 
 # set true to import them anyway.

@@ -12,7 +12,7 @@
   <div class="hero-main">
     <h1 class="display">AI Risk Pattern Knowledge Graph</h1>
     <p class="subhead">Risk patterns link AI system architectures and contexts to catalogue risks, with incident reports as evidence</p>
-    <pre class="prefix">@prefix ak: &lt;{{ ak }}&gt; .
+    <pre class="prefix">@prefix airisp: &lt;{{ ak }}&gt; .
 @base &lt;{{ base }}&gt; .</pre>
   </div>
   <dl class="facts">
@@ -94,7 +94,7 @@
       </table>
       {% else %}<p class="caption">No patterns share an architecture with different risks</p>{% endif %}
       <h4 class="tight">Application context</h4>
-      <p class="caption rel"><code>ak:requiresContext</code> with a subclass of <code>ak:ApplicationContext</code></p>
+      <p class="caption rel"><code>airisp:requiresContext</code> with a subclass of <code>airisp:ApplicationContext</code></p>
       <div class="bars">
       {% for r in a.contexts.rows %}
         <div class="row"><div class="lab">{{ r.label }}</div>
@@ -170,9 +170,9 @@
         <table class="kv">
           {% for l in x.listed %}<tr><th><code>{{ l.rel }}</code></th><td>{{ risk_link(l.risk) }}{% if l.catalogue %}<span class="sub">{{ l.catalogue }}</span>{% endif %}</td></tr>{% endfor %}
           {% if x.related %}<tr><th><code>skos:relatedMatch</code></th><td>{{ x.related }} risk{{ "s" if x.related != 1 }}</td></tr>{% endif %}
-          <tr><th><code>ak:RiskPattern</code></th><td>{% for m in x.patterns %}{{ why(m) }}{% endfor %}</td></tr>
-          <tr><th><code>ak:affects</code></th><td>{{ x.affects|join(", ") or "–" }}</td></tr>
-          <tr><th><code>ak:mitigates</code></th><td>{% if x.mitigations %}<details class="tv flat"><summary>{{ x.mitigations|length }} controls</summary>{{ items(x.mitigations) }}</details>{% else %}–{% endif %}</td></tr>
+          <tr><th><code>airisp:RiskPattern</code></th><td>{% for m in x.patterns %}{{ why(m) }}{% endfor %}</td></tr>
+          <tr><th><code>airisp:affects</code></th><td>{{ x.affects|join(", ") or "–" }}</td></tr>
+          <tr><th><code>airisp:mitigates</code></th><td>{% if x.mitigations %}<details class="tv flat"><summary>{{ x.mitigations|length }} controls</summary>{{ items(x.mitigations) }}</details>{% else %}–{% endif %}</td></tr>
           <tr><th><code>prov:wasDerivedFrom</code></th><td><details class="tv flat"><summary>{{ x.incidents|length }} incidents</summary>{{ items(x.incidents) }}</details></td></tr>
         </table>
       </div>
@@ -183,13 +183,13 @@
   <div class="example" id="uc2" role="tabpanel" hidden>
     <div class="example-query">
       <h4>SHACL shape (excerpt)</h4>
-      <pre class="code">ak:PatternDetectionShape a sh:NodeShape ;
-  sh:targetClass ak:AIWorkflow ;
+      <pre class="code">airisp:PatternDetectionShape a sh:NodeShape ;
+  sh:targetClass airisp:AIWorkflow ;
   sh:sparql [ sh:select """
     SELECT $this ?value ?risk ?location
     WHERE {
-      ?value a ak:RiskPattern ;
-             ak:indicatesRisk ?risk .
+      ?value a airisp:RiskPattern ;
+             airisp:indicatesRisk ?risk .
       ...
     }""" ] .</pre>
       <p class="caption">A pattern is detected when the workflow has its required context, elements and flows. Shown on the incidents the patterns were built from; each has one AI workflow extracted from its report</p>

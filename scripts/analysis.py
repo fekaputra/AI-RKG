@@ -387,7 +387,7 @@ class Analysis:
                               "license": str(d.value(s, DCTERMS.license) or ""),
                               "license_name": self.license_name(str(d.value(s, DCTERMS.license) or ""))})
             parts.sort(key=lambda p: -p["triples"])
-        ns =[{"prefix": "ak", "iri": cfg["ak_namespace"], "what": "Ontology classes, properties and context values"},
+        ns =[{"prefix": "airisp", "iri": cfg["ak_namespace"], "what": "Ontology classes, properties and context values"},
               {"prefix": "", "iri": cfg["base_iri"], "what": "Instances: risk/, pattern/, workflow/, system/, mitigation/"},
               {"prefix": "prov", "iri": str(PROV), "what": "Evidence, pattern derived from incident workflows"},
               {"prefix": "skos", "iri": str(SKOS), "what": "Crosswalks between catalogue risks"},
@@ -396,19 +396,21 @@ class Analysis:
 
     def files(self) -> list[dict]:
         o = self.site.cfg["ontology"]
-        wanted = [("ontology", ROOT / o["core"], "Ontology: classes and properties"),
-                  ("ontology", ROOT / o["contexts"], "Context values and imported vocabulary terms"),
-                  ("ontology", ROOT / o["shapes"], "SHACL shapes: validation and pattern detection"),
-                  ("data", BUILD / "airkg-core-kg.ttl", "Knowledge graph (Turtle)"),
-                  ("data", BUILD / "airkg-core-kg.nt", "Knowledge graph (N-Triples)"),
-                  ("data", BUILD / "dataset.ttl", "Dataset description (VoID)")]
+        # the ontology is published as airkg.ttl: the deploy pipeline checks for this file name
+        wanted = [("ontology", ROOT / o["core"], "Ontology: classes and properties", "airkg.ttl"),
+                  ("ontology", ROOT / o["contexts"], "Context values and imported vocabulary terms", None),
+                  ("ontology", ROOT / o["shapes"], "SHACL shapes: validation and pattern detection", None),
+                  ("data", BUILD / "airisp-core-kg.ttl", "Knowledge graph (Turtle)", None),
+                  ("data", BUILD / "airisp-core-kg.nt", "Knowledge graph (N-Triples)", None),
+                  ("data", BUILD / "dataset.ttl", "Dataset description (VoID)", None)]
         out = []
-        for folder, src, what in wanted:
+        for folder, src, what, name in wanted:
             if not src.exists():
                 continue
+            name = name or src.name
             (SITE / folder).mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, SITE / folder / src.name)
-            out.append({"href": f"{folder}/{src.name}", "name": src.name, "what": what,
+            shutil.copyfile(src, SITE / folder / name)
+            out.append({"href": f"{folder}/{name}", "name": name, "what": what,
                         "size": f"{src.stat().st_size / 1024:,.0f} kB"})
         return out
 
