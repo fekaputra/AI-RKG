@@ -1,0 +1,111 @@
+{
+  "commit": "173ffd78683d61bec469d4d88ba7bd73a057b84a",
+  "built": "2026-12-16",
+  "listings": [
+    {
+      "id": "shape",
+      "source": "ontology/new_design/shapes.ttl",
+      "file_sha256": "1923af52193c2cff9c098c3cf7cf8ebfcb6443ebca0bc208dc1d9abe841375a8",
+      "file_lines": 206,
+      "first_line": 102,
+      "last_line": 198,
+      "lines": 97,
+      "text_sha256": "6d68341533eea7749d3646822801655116e48a2e5022df4af14b9b2ffcddc56c",
+      "crlf_in_file": true,
+      "tracked": true
+    },
+    {
+      "id": "uc3",
+      "source": "doc_local/paper_analysis/queries/usecases/uc3_patterns_missing_context.rq",
+      "file_sha256": "6cf558507610beac2eb2fd5370d0fd7afbc1b4b6d0e6f2bb1b46e61bd231e770",
+      "file_lines": 36,
+      "first_line": 1,
+      "last_line": 36,
+      "lines": 36,
+      "text_sha256": "1f80390d2b47ca180390788caa9c7c49aefb615f5dba744bf22d508cc499a209",
+      "crlf_in_file": true,
+      "tracked": false
+    },
+    {
+      "id": "prompt-extraction",
+      "source": "extractor/llm_motif/prompts/extract_workflow.md",
+      "file_sha256": "ee048d026f7d6cd45e65c4d8d288825b9abaeaa7ae4fe3941a7ff895aebbaebc",
+      "file_lines": 88,
+      "first_line": 1,
+      "last_line": 88,
+      "lines": 88,
+      "text_sha256": "db7143e10156f57d6a243da2a7af664e6a38acc754c59cbf77ea191c9b213445",
+      "crlf_in_file": true,
+      "tracked": true
+    },
+    {
+      "id": "prompt-judge",
+      "source": "extractor/llm_motif/prompts/judge_workflow.md",
+      "file_sha256": "f6efdd02933ee05ac2a777ec8f649a060108f80f05d7ec4ff9f4729e06b8b731",
+      "file_lines": 48,
+      "first_line": 1,
+      "last_line": 48,
+      "lines": 48,
+      "text_sha256": "f6efdd02933ee05ac2a777ec8f649a060108f80f05d7ec4ff9f4729e06b8b731",
+      "crlf_in_file": false,
+      "tracked": true
+    },
+    {
+      "id": "prompt-abstraction",
+      "source": "extractor/llm_motif/prompts/abstract_pattern.md",
+      "file_sha256": "6f72726ea11d5a0f86157a28ac3a1f8c502747c2ae0973c9b56c6d5bc0eed91e",
+      "file_lines": 73,
+      "first_line": 1,
+      "last_line": 73,
+      "lines": 73,
+      "text_sha256": "6f72726ea11d5a0f86157a28ac3a1f8c502747c2ae0973c9b56c6d5bc0eed91e",
+      "crlf_in_file": false,
+      "tracked": true
+    },
+    {
+      "id": "uc1",
+      "source": "doc_local/paper_analysis/queries/usecases/uc1_detected_patterns.rq",
+      "file_sha256": "d4ba7ecdbc2e8879fad04736837415e160809b43a456b8e1a58ff3d437f6fb2a",
+      "file_lines": 20,
+      "first_line": 1,
+      "last_line": 20,
+      "lines": 20,
+      "text_sha256": "48761bd8d6777960c1a5547f3da071148b483af9be5cc0c1f23e3060b8569829",
+      "crlf_in_file": true,
+      "tracked": false
+    },
+    {
+      "id": "uc2-knowledge",
+      "source": "doc_local/paper_analysis/queries/usecases/uc2_risk_knowledge.rq",
+      "file_sha256": "2f5e3014a6721e535d47f7d20b944c4b9b76a607faeffc71d7e28353bb462ccf",
+      "file_lines": 18,
+      "first_line": 1,
+      "last_line": 18,
+      "lines": 18,
+      "text_sha256": "2f5e3014a6721e535d47f7d20b944c4b9b76a607faeffc71d7e28353bb462ccf",
+      "crlf_in_file": false,
+      "tracked": false
+    },
+    {
+      "id": "uc2-evidence",
+      "source": "doc_local/paper_analysis/queries/usecases/uc2_closest_evidence.rq",
+      "file_sha256": "a3d9abb9e3b8ba30e0117c1c5b60ce62b530b7e8687a8370c3f32fed5583e26e",
+      "file_lines": 16,
+      "first_line": 1,
+      "last_line": 16,
+      "lines": 16,
+      "text_sha256": "a3d9abb9e3b8ba30e0117c1c5b60ce62b530b7e8687a8370c3f32fed5583e26e",
+      "crlf_in_file": false,
+      "tracked": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "kg-summary",
+      "source": "doc_local/paper_analysis/output/kg_summary_layout_B.png",
+      "target": "kg_summary.png",
+      "sha256": "ae4c90c5168c55a661a50a73baf36d1966d6039244215b3239a4dcc18b8c036e",
+      "tracked": false
+    }
+  ]
+}
