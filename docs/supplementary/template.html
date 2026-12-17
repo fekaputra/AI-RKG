@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIRISP and AIRISP-KG: supplementary material</title>
-<meta name="description" content="Supplementary material of the paper on AIRISP (AI Risk Pattern) and AIRISP-KG: detection shape, queries, prompts, and additional tables.">
+<title>AIRISP and AIRISP-KG: appendix</title>
+<meta name="description" content="Appendix of the paper on AIRISP (AI Risk Pattern) and AIRISP-KG: detection shape, queries, prompts, an example of a pattern detection, and additional tables.">
 <style>
 :root {
   color-scheme: light dark;
@@ -156,13 +156,15 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 <div class="layout">
 
 <header>
-<h1>AIRISP and AIRISP-KG: supplementary material</h1>
-<p>This page holds the supplementary material (appendix) of the paper on AIRISP (AI Risk Pattern) and the knowledge graph AIRISP-KG.</p>
+<h1>AIRISP and AIRISP-KG: appendix</h1>
+<p>This page holds the appendix of the paper on AIRISP (AI Risk Pattern) and the knowledge graph AIRISP-KG. Part A follows the appendix of the paper section by section; part B holds further material referred to in the paper.</p>
 <ul class="facts">
-<li><span class="label">Paper:</span> <span class="placeholder" data-placeholder="Title of the paper">TITLE OF THE PAPER (FROM IKHSAN)</span></li>
+<li><span class="label">Paper:</span> AIRISP: A Knowledge Graph Aligning AI Incidents with Risks through Risk Patterns</li>
 <li><span class="label">DOI:</span> <span class="placeholder" data-placeholder="DOI">DOI (PLACEHOLDER)</span></li>
 <li><span class="label">Resource:</span> <a href="https://w3id.org/airisp/">https://w3id.org/airisp/</a> (prefix <code>airisp:</code>)</li>
+<li><span class="label">SPARQL endpoint:</span> <span class="placeholder" data-placeholder="SPARQL endpoint">URL OF THE SPARQL ENDPOINT (PLACEHOLDER)</span></li>
 <li><span class="label">Repository:</span> <a href="https://github.com/mhdikhsan/AI-RKG">https://github.com/mhdikhsan/AI-RKG</a></li>
+<li><span class="label">License:</span> ontology and knowledge graph <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; code MIT; imported risk entries keep the license of their catalog</li>
 </ul>
 </header>
 
@@ -170,12 +172,13 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 <h2>Contents</h2>
 <ol>
 <li class="part">Appendix</li>
-<li><a href="#shape">A1. SHACL shape for pattern detection</a></li>
-<li><a href="#uc3-query">A2. Query of UC3</a></li>
-<li><a href="#prompts">A3. Prompts of the three LLM stages</a></li>
-<li><a href="#detection-example">A4. Example of a pattern detection</a></li>
+<li><a href="#shape">A1. Full SHACL shape for pattern detection</a></li>
+<li><a href="#uc2-query">A2. Query of UC2</a></li>
+<li><a href="#uc3-query">A3. Query of UC3</a></li>
+<li><a href="#prompts">A4. Prompts of the LLM stages</a></li>
+<li><a href="#detection-example">A5. Example of pattern detection</a></li>
 <li class="part">Further material</li>
-<li><a href="#uc-queries">B1. Queries of UC1 and UC2</a></li>
+<li><a href="#uc1-query">B1. Query of UC1</a></li>
 <li><a href="#content">B2. Content of AIRISP-KG</a></li>
 <li><a href="#parameters">B3. Parameter analysis</a></li>
 <li><a href="#test-split">B4. Detections on the test split</a></li>
@@ -191,14 +194,21 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 <!--listing:shape-->
 </section>
 
+<section id="uc2-query">
+<h2><span class="secno">A2</span>Query of UC2</h2>
+<p>The first query collects the knowledge about one risk entry across the catalogs: mapped entries, the risk patterns that indicate each entry, and their evidence workflows. The second query lists the evidence workflows closest to the chatbot workflow.</p>
+<!--listing:uc2-knowledge-->
+<!--listing:uc2-evidence-->
+</section>
+
 <section id="uc3-query">
-<h2><span class="secno">A2</span>Query of UC3</h2>
+<h2><span class="secno">A3</span>Query of UC3</h2>
 <p>Risk patterns that the chatbot workflow meets except for one required application context.</p>
 <!--listing:uc3-->
 </section>
 
 <section id="prompts">
-<h2><span class="secno">A3</span>Prompts of the three LLM stages</h2>
+<h2><span class="secno">A4</span>Prompts of the LLM stages</h2>
 <p>The prompts use the former name of the resource, AIRISM.</p>
 <p>The full prompt files of the run of 13 December 2026 are shown without changes. In each file the line <code>## System</code> starts the system prompt and the line <code>## User</code> starts the user template; placeholders are in curly brackets.</p>
 <!--listing:prompt-extraction-->
@@ -221,9 +231,12 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 </section>
 
 <section id="detection-example">
-<h2><span class="secno">A4</span>Example of a pattern detection</h2>
+<h2><span class="secno">A5</span>Example of pattern detection</h2>
 <p>Risk pattern P-0126, &ldquo;Binary content flagging with a shared classifier&rdquo;, in the AI workflow of AIID incident 282, &ldquo;Facebook&rsquo;s Algorithm Mistook an Advertisement of Onions as Sexual Suggestive Content&rdquo;. The pattern indicates the risk entry &ldquo;Lack of capability or robustness&rdquo; (MIT 7.3).</p>
-<div class="placeholder" data-placeholder="A4: figure of the detection example">FIGURE FROM IKHSAN: detection of P-0126 in the workflow of AIID incident 282 (no figure file in the repository)</div>
+<figure class="image">
+<img class="figure-image" src="detection_example.png" width="1920" height="1867" alt="The risk pattern with its architectural context of four elements above, the AI workflow of AIID incident 282 with seven elements below; the tables below list the elements, flows, and risk locations.">
+<figcaption>Detection of the risk pattern in the workflow of AIID incident 282. The pattern requires the task Labelling: Binary and its architectural context; the dashed workflow elements are not covered by any pattern element.</figcaption>
+</figure>
 
 <h3>Application context</h3>
 <p>The pattern requires the task <code>airisp:labelling_binary</code> (&ldquo;Labelling: Binary&rdquo;). The workflow has this task itself.</p>
@@ -297,21 +310,17 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 <p class="note">e7 covers m4 but is not a location, because no element that covers m3 produces it.</p>
 </section>
 
-<section id="uc-queries">
-<h2><span class="secno">B1</span>Queries of UC1 and UC2</h2>
-<h3>UC1</h3>
+<section id="uc1-query">
+<h2><span class="secno">B1</span>Query of UC1</h2>
 <p>The query runs over the validation report of the detection shape and the knowledge graph.</p>
 <!--listing:uc1-->
-<h3>UC2</h3>
-<!--listing:uc2-knowledge-->
-<!--listing:uc2-evidence-->
 </section>
 
 <section id="content">
 <h2><span class="secno">B2</span>Content of AIRISP-KG</h2>
 <figure class="image">
 <img class="figure-image" src="kg_summary.png" width="1920" height="1102" alt="Four bar charts, panels a to d; the numbers are in the tables below.">
-<figcaption><div class="placeholder" data-placeholder="B2: caption of the summary figure">TEXT FROM IKHSAN: caption of the figure</div></figcaption>
+<figcaption>Content of AIRISP-KG: (a) risk entries with a risk pattern per catalog, (b) risk patterns by context type, (c) risk patterns that require a value of each application-context vocabulary, (d) the five risk entries with the most evidence workflows. The tables below give the numbers.</figcaption>
 </figure>
 
 <div class="table-wrap">
@@ -413,7 +422,8 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 
 <section id="test-split">
 <h2><span class="secno">B4</span>Detections on the test split</h2>
-<div class="placeholder" data-placeholder="B4: text on the detections on the test split">TEXT FROM IKHSAN</div>
+<p>The test split holds the AIID incidents with a MIT label whose hash of seed and incident id falls into the lowest 20% (seed <code>airkg-2026</code>). Of the 325 such incidents, 254 have a kept workflow; these workflows take no part in grouping, abstraction, or the pattern rules. For each test workflow the detected patterns are compared with the MIT label of the incident. A detection counts at the strict level when the risk entry of the pattern is the labelled MIT subdomain or maps to it by an exact or close match, and at the domain level when it falls into the same MIT domain, also through broad and related matches.</p>
+<p>The frequency baselines rank risk entries by how often they are the label of the 906 labelled AIID workflows outside the test split; the random baseline draws risk entries at random in 1,000 repetitions.</p>
 
 <div class="table-wrap">
 <table>
@@ -449,7 +459,7 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 
 <section id="judge-audit">
 <h2><span class="secno">B5</span>Audit of the judge</h2>
-<div class="placeholder" data-placeholder="B5: text on the audit of the judge">TEXT FROM IKHSAN</div>
+<p>Twenty judged workflows were drawn with seed <code>airkg-2026</code>, ten kept and ten left out by the judge. The first five served as a pilot; the tables below cover the other fifteen (six kept, nine left out). Reviewer R1 rated every part of these workflows on the judge&rsquo;s scale, using the judge&rsquo;s written rules and without seeing the judge&rsquo;s ratings.</p>
 
 <div class="table-wrap">
 <table>
@@ -484,7 +494,7 @@ footer p { margin: 0.35rem 0; overflow-wrap: anywhere; }
 </main>
 
 <footer>
-<p>Run of the pipeline: 13 December 2026. Date of the release: <span class="placeholder" data-placeholder="Date of the release">DATE OF THE RELEASE (FROM IKHSAN)</span>.</p>
+<p>Run of the pipeline: 13 December 2026.</p>
 <p>The listings are copied by script from their source files at commit <code>{{commit}}</code> of the repository. Page built on {{built}}.</p>
 <p>This page sets no cookies, uses no tracking, and loads no external fonts or scripts.</p>
 </footer>

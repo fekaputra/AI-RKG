@@ -36,6 +36,8 @@ LISTINGS = [
 FIGURES = [
     {"id": "kg-summary", "source": "doc_local/paper_analysis/output/kg_summary_layout_B.png",
      "target": "kg_summary.png"},
+    {"id": "detection-example", "source": "doc_local/Appendix/detection_example.png",
+     "target": "detection_example.png"},
 ]
 
 SPARQL_KEYWORDS = (
