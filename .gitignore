@@ -24,3 +24,14 @@ doc_local/
 
 # secrets
 .env
+
+# llm_motif run caches and working outputs (back up the caches: they hold every model answer)
+extractor/llm_motif/cache_*/
+extractor/llm_motif/output_*/
+extractor/llm_motif/*.log
+# generated grouping pages and data (frozen copies live in staging/profiles/)
+docs/experiments/group_whole_system*/
+docs/experiments/group_graph/
+docs/experiments/rerun_20261217_examples/
+# editor session
+.strixonomy/
