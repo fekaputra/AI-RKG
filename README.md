@@ -31,3 +31,16 @@ Open <http://localhost:8000>. The graph itself is `build/airisp-core-kg.ttl`.
 | `docs/` | documentation |
 
 Identifiers use `https://w3id.org/airisp`. Licences: [LICENSES.md](LICENSES.md). Changes: [CHANGELOG.md](CHANGELOG.md).
+
+## License and third-party sources
+
+AIRISP and AIRISP-KG are licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The source code of the construction pipeline is licensed under MIT.
+
+AIRISP-KG reuses the following sources with attribution:
+
+- Risk entries and mappings: IBM AI Risk Atlas, MIT AI Risk Repository, and OWASP Top 10 for LLM Applications, taken from a pinned snapshot of AI Atlas Nexus (commit 54fcc4e935150004dfec483d32387a58225e09ba).
+- Incident records: AI Incident Database (AIID) and AI Vulnerability Database (AVID).
+- Domain vocabulary: the sections of NACE Rev. 2 (Regulation (EC) No 1893/2006, © European Union, reused under CC BY 4.0), which are identical to the sections of ISIC Rev.4.
+- Deployment environment, autonomy level, lifecycle stage, and regulatory context: Data Privacy Vocabulary (DPV) 2.3.
+
+The task and data form vocabularies follow the TÜV AI System Taxonomy (TÜV AI.Lab, 2025). The taxonomy is third-party material, reused with attribution, and is not covered by the CC BY-SA 4.0 license of this resource.
