@@ -5,11 +5,13 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @base <https://w3id.org/airisp#> .
 
 <https://w3id.org/airisp> rdf:type owl:Ontology ;
                             rdfs:label "AIRISP Ontology"@en ;
                             rdfs:comment "AIRISP (AI Risk Pattern) is an ontology of AI risk patterns: recurring conditions in an AI workflow under which a catalogued AI risk arises."@en ;
+                            dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
                             owl:versionInfo "1.0"@en .
 
 #################################################################
@@ -18,6 +20,10 @@
 
 ###  https://w3id.org/airisp#forPattern
 airisp:forPattern rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
 
 
 #################################################################
