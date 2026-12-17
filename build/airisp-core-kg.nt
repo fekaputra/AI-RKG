@@ -62,7 +62,9 @@
 <https://w3id.org/airisp#DataPreparation> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv/ai#DataPreparation> .
 <https://w3id.org/airisp#DeploymentEnvironment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/airisp#DeploymentEnvironment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/airisp#ApplicationContext> .
+<https://w3id.org/airisp#Domain> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#Domain> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/airisp#Domain> <http://www.w3.org/2000/01/rdf-schema#comment> "The values follow the sections of NACE Rev. 2 (Regulation (EC) No 1893/2006), which are identical to the sections of ISIC Rev.4." .
 <https://w3id.org/airisp#Domain> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/airisp#ApplicationContext> .
 <https://w3id.org/airisp#Element> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
 <https://w3id.org/airisp#Engineer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -249,24 +251,24 @@
 <https://w3id.org/airisp#VideoData> <http://www.w3.org/2000/01/rdf-schema#label> "Video Data"@en .
 <https://w3id.org/airisp#VideoData> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/airisp#Data> .
 <https://w3id.org/airisp#VideoData> <http://www.w3.org/2004/02/skos/core#closeMatch> <https://w3id.org/dpv/tech#VideoContent> .
-<https://w3id.org/airisp#accommodation_and_food_services> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#accommodation_and_food_services> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#accommodation_and_food_services> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#accommodation_and_food_services> <https://w3id.org/airisp#description> "Providing accommodation, meals and drinks." .
-<https://w3id.org/airisp#accommodation_and_food_services> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section I (55-56)" .
+<https://w3id.org/airisp#accommodation_and_food_services> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section I (55-56)" .
 <https://w3id.org/airisp#accommodation_and_food_services> <https://w3id.org/airisp#name> "Accommodation and food service activities" .
-<https://w3id.org/airisp#activities_of_households> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#activities_of_households> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#activities_of_households> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#activities_of_households> <https://w3id.org/airisp#description> "Households as employers of domestic personnel, and households producing goods and services for their own use." .
-<https://w3id.org/airisp#activities_of_households> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section T (97-98)" .
+<https://w3id.org/airisp#activities_of_households> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section T (97-98)" .
 <https://w3id.org/airisp#activities_of_households> <https://w3id.org/airisp#name> "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use" .
 <https://w3id.org/airisp#adjudicatedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 <https://w3id.org/airisp#adjudicatedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "The person who decided on the resource when its reviewers disagreed" .
 <https://w3id.org/airisp#adjudicatedBy> <http://www.w3.org/2000/01/rdf-schema#label> "adjudicated by"@en .
 <https://w3id.org/airisp#adjudicatedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://w3id.org/airisp#reviewedBy> .
-<https://w3id.org/airisp#administrative_and_support_services> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#administrative_and_support_services> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#administrative_and_support_services> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#administrative_and_support_services> <https://w3id.org/airisp#description> "Rental and leasing, employment agencies, travel agencies, security, building services and office support." .
-<https://w3id.org/airisp#administrative_and_support_services> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section N (77-82)" .
+<https://w3id.org/airisp#administrative_and_support_services> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section N (77-82)" .
 <https://w3id.org/airisp#administrative_and_support_services> <https://w3id.org/airisp#name> "Administrative and support service activities" .
 <https://w3id.org/airisp#affected_group> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Stakeholder> .
 <https://w3id.org/airisp#affected_group> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#HumanSubject> .
@@ -275,10 +277,10 @@
 <https://w3id.org/airisp#affects> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/airisp#affects> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#Risk> .
 <https://w3id.org/airisp#affects> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/airisp#Stakeholder> .
-<https://w3id.org/airisp#agriculture_forestry_and_fishing> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#agriculture_forestry_and_fishing> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#agriculture_forestry_and_fishing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#agriculture_forestry_and_fishing> <https://w3id.org/airisp#description> "Growing crops, raising animals, forestry and logging, fishing and aquaculture." .
-<https://w3id.org/airisp#agriculture_forestry_and_fishing> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section A (01-03)" .
+<https://w3id.org/airisp#agriculture_forestry_and_fishing> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section A (01-03)" .
 <https://w3id.org/airisp#agriculture_forestry_and_fishing> <https://w3id.org/airisp#name> "Agriculture, forestry and fishing" .
 <https://w3id.org/airisp#ai_customer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Stakeholder> .
 <https://w3id.org/airisp#ai_customer> <http://www.w3.org/2004/02/skos/core#broader> <https://w3id.org/airisp#ai_role> .
@@ -309,10 +311,10 @@
 <https://w3id.org/airisp#ai_user> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv/tech#User> .
 <https://w3id.org/airisp#ai_user> <https://w3id.org/airisp#description> "Uses the system." .
 <https://w3id.org/airisp#ai_user> <https://w3id.org/airisp#name> "User" .
-<https://w3id.org/airisp#arts_and_entertainment> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#arts_and_entertainment> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#arts_and_entertainment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#arts_and_entertainment> <https://w3id.org/airisp#description> "Creative arts, cultural institutions, gambling, sports and recreation." .
-<https://w3id.org/airisp#arts_and_entertainment> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section R (90-93)" .
+<https://w3id.org/airisp#arts_and_entertainment> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section R (90-93)" .
 <https://w3id.org/airisp#arts_and_entertainment> <https://w3id.org/airisp#name> "Arts, entertainment and recreation" .
 <https://w3id.org/airisp#assistive> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#AutonomyLevel> .
 <https://w3id.org/airisp#assistive> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#AssistiveAutomation> .
@@ -348,10 +350,10 @@
 <https://w3id.org/airisp#conditional_automation> <https://w3id.org/airisp#description> "The system performs most of its tasks on its own; a person is present to take over where necessary." .
 <https://w3id.org/airisp#conditional_automation> <https://w3id.org/airisp#level> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/airisp#conditional_automation> <https://w3id.org/airisp#name> "Conditional Automation" .
-<https://w3id.org/airisp#construction> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#construction> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#construction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#construction> <https://w3id.org/airisp#description> "Building, civil engineering and specialised construction work." .
-<https://w3id.org/airisp#construction> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section F (41-43)" .
+<https://w3id.org/airisp#construction> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section F (41-43)" .
 <https://w3id.org/airisp#construction> <https://w3id.org/airisp#name> "Construction" .
 <https://w3id.org/airisp#consumer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Stakeholder> .
 <https://w3id.org/airisp#consumer> <http://www.w3.org/2004/02/skos/core#broader> <https://w3id.org/airisp#affected_group> .
@@ -377,15 +379,15 @@
 <https://w3id.org/airisp#development> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv/ai#DevelopmentStage> .
 <https://w3id.org/airisp#development> <https://w3id.org/airisp#description> "Building, training and testing the data, models and components of the system." .
 <https://w3id.org/airisp#development> <https://w3id.org/airisp#name> "Development" .
-<https://w3id.org/airisp#education> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#education> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#education> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#education> <https://w3id.org/airisp#description> "Teaching and training at any level." .
-<https://w3id.org/airisp#education> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section P (85)" .
+<https://w3id.org/airisp#education> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section P (85)" .
 <https://w3id.org/airisp#education> <https://w3id.org/airisp#name> "Education" .
-<https://w3id.org/airisp#electricity_and_gas_supply> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#electricity_and_gas_supply> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#electricity_and_gas_supply> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#electricity_and_gas_supply> <https://w3id.org/airisp#description> "Generating and distributing electric power, gas, steam and air conditioning." .
-<https://w3id.org/airisp#electricity_and_gas_supply> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section D (35)" .
+<https://w3id.org/airisp#electricity_and_gas_supply> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section D (35)" .
 <https://w3id.org/airisp#electricity_and_gas_supply> <https://w3id.org/airisp#name> "Electricity, gas, steam and air conditioning supply" .
 <https://w3id.org/airisp#employee> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Stakeholder> .
 <https://w3id.org/airisp#employee> <http://www.w3.org/2004/02/skos/core#broader> <https://w3id.org/airisp#affected_group> .
@@ -397,15 +399,15 @@
 <https://w3id.org/airisp#eu_ai_act> <https://w3id.org/airisp#description> "EU regulation laying down harmonised rules on artificial intelligence, including obligations for high-risk AI systems." .
 <https://w3id.org/airisp#eu_ai_act> <https://w3id.org/airisp#identifier> "Regulation (EU) 2024/1689" .
 <https://w3id.org/airisp#eu_ai_act> <https://w3id.org/airisp#name> "AI Act" .
-<https://w3id.org/airisp#extraterritorial_organisations> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#extraterritorial_organisations> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#extraterritorial_organisations> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#extraterritorial_organisations> <https://w3id.org/airisp#description> "International organisations and bodies, e.g. the United Nations and its agencies." .
-<https://w3id.org/airisp#extraterritorial_organisations> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section U (99)" .
+<https://w3id.org/airisp#extraterritorial_organisations> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section U (99)" .
 <https://w3id.org/airisp#extraterritorial_organisations> <https://w3id.org/airisp#name> "Activities of extraterritorial organizations and bodies" .
-<https://w3id.org/airisp#financial_services> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#financial_services> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#financial_services> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#financial_services> <https://w3id.org/airisp#description> "Banking, insurance, pension funding and other financial services." .
-<https://w3id.org/airisp#financial_services> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section K (64-66)" .
+<https://w3id.org/airisp#financial_services> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section K (64-66)" .
 <https://w3id.org/airisp#financial_services> <https://w3id.org/airisp#name> "Financial and insurance activities" .
 <https://w3id.org/airisp#forPattern> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 <https://w3id.org/airisp#full_automation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#AutonomyLevel> .
@@ -621,10 +623,10 @@
 <https://w3id.org/airisp#high_automation> <https://w3id.org/airisp#description> "The system performs all its tasks within specific controlled conditions without a person being involved." .
 <https://w3id.org/airisp#high_automation> <https://w3id.org/airisp#level> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <https://w3id.org/airisp#high_automation> <https://w3id.org/airisp#name> "High Automation" .
-<https://w3id.org/airisp#human_health_and_social_work> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#human_health_and_social_work> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#human_health_and_social_work> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#human_health_and_social_work> <https://w3id.org/airisp#description> "Hospitals, medical and dental practice, residential care and social work." .
-<https://w3id.org/airisp#human_health_and_social_work> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section Q (86-88)" .
+<https://w3id.org/airisp#human_health_and_social_work> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section Q (86-88)" .
 <https://w3id.org/airisp#human_health_and_social_work> <https://w3id.org/airisp#name> "Human health and social work activities" .
 <https://w3id.org/airisp#identification> <http://purl.org/dc/terms/source> "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 <https://w3id.org/airisp#identification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Task> .
@@ -642,10 +644,10 @@
 <https://w3id.org/airisp#indicatesRisk> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#RiskPattern> .
 <https://w3id.org/airisp#indicatesRisk> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/airisp#Risk> .
 <https://w3id.org/airisp#indicatesRisk> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
-<https://w3id.org/airisp#information_and_communication> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#information_and_communication> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#information_and_communication> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#information_and_communication> <https://w3id.org/airisp#description> "Publishing, film, broadcasting, telecommunications, software, IT services and information services." .
-<https://w3id.org/airisp#information_and_communication> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section J (58-63)" .
+<https://w3id.org/airisp#information_and_communication> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section J (58-63)" .
 <https://w3id.org/airisp#information_and_communication> <https://w3id.org/airisp#name> "Information and communication" .
 <https://w3id.org/airisp#isWorkflowOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/airisp#isWorkflowOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#AIWorkflow> .
@@ -683,15 +685,15 @@
 <https://w3id.org/airisp#manifestsAt> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/airisp#manifestsAt> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#RiskPattern> .
 <https://w3id.org/airisp#manifestsAt> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/airisp#Element> .
-<https://w3id.org/airisp#manufacturing> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#manufacturing> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#manufacturing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#manufacturing> <https://w3id.org/airisp#description> "Making physical products from materials or components, e.g. food, chemicals, electronics, machinery or vehicles." .
-<https://w3id.org/airisp#manufacturing> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section C (10-33)" .
+<https://w3id.org/airisp#manufacturing> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section C (10-33)" .
 <https://w3id.org/airisp#manufacturing> <https://w3id.org/airisp#name> "Manufacturing" .
-<https://w3id.org/airisp#mining_and_quarrying> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#mining_and_quarrying> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#mining_and_quarrying> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#mining_and_quarrying> <https://w3id.org/airisp#description> "Extracting minerals, coal, crude petroleum and natural gas." .
-<https://w3id.org/airisp#mining_and_quarrying> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section B (05-09)" .
+<https://w3id.org/airisp#mining_and_quarrying> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section B (05-09)" .
 <https://w3id.org/airisp#mining_and_quarrying> <https://w3id.org/airisp#name> "Mining and quarrying" .
 <https://w3id.org/airisp#mitigatedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/airisp#mitigatedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#Risk> .
@@ -714,10 +716,10 @@
 <https://w3id.org/airisp#operation> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv/ai#OperationStage> .
 <https://w3id.org/airisp#operation> <https://w3id.org/airisp#description> "Running the system in use, including monitoring, maintenance and updates." .
 <https://w3id.org/airisp#operation> <https://w3id.org/airisp#name> "Operation" .
-<https://w3id.org/airisp#other_service_activities> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#other_service_activities> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#other_service_activities> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#other_service_activities> <https://w3id.org/airisp#description> "Membership organisations, repair of computers and household goods, and other personal services." .
-<https://w3id.org/airisp#other_service_activities> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section S (94-96)" .
+<https://w3id.org/airisp#other_service_activities> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section S (94-96)" .
 <https://w3id.org/airisp#other_service_activities> <https://w3id.org/airisp#name> "Other service activities" .
 <https://w3id.org/airisp#partial_automation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#AutonomyLevel> .
 <https://w3id.org/airisp#partial_automation> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#PartialAutomation> .
@@ -746,15 +748,15 @@
 <https://w3id.org/airisp#produces> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/airisp#Process> .
 <https://w3id.org/airisp#produces> <http://www.w3.org/2000/01/rdf-schema#range> _:cb154ee749ea00e07b8d8e0e4b641855a36bdb33d52b7059c8b34fc7c56029afd55 .
 <https://w3id.org/airisp#produces> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2002/07/owl#topObjectProperty> .
-<https://w3id.org/airisp#professional_scientific_and_technical> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#professional_scientific_and_technical> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#professional_scientific_and_technical> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#professional_scientific_and_technical> <https://w3id.org/airisp#description> "Legal, accounting, consulting, architecture, engineering, research, advertising and other specialised professional services." .
-<https://w3id.org/airisp#professional_scientific_and_technical> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section M (69-75)" .
+<https://w3id.org/airisp#professional_scientific_and_technical> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section M (69-75)" .
 <https://w3id.org/airisp#professional_scientific_and_technical> <https://w3id.org/airisp#name> "Professional, scientific and technical activities" .
-<https://w3id.org/airisp#public_administration> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#public_administration> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#public_administration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#public_administration> <https://w3id.org/airisp#description> "Government administration, defence, justice, public order and safety, and compulsory social security." .
-<https://w3id.org/airisp#public_administration> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section O (84)" .
+<https://w3id.org/airisp#public_administration> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section O (84)" .
 <https://w3id.org/airisp#public_administration> <https://w3id.org/airisp#name> "Public administration and defence; compulsory social security" .
 <https://w3id.org/airisp#public_space> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#DeploymentEnvironment> .
 <https://w3id.org/airisp#public_space> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#PublicSpace> .
@@ -765,10 +767,10 @@
 <https://w3id.org/airisp#ranking> <https://w3id.org/airisp#description> "Arranging the input into an order according to relevance criteria." .
 <https://w3id.org/airisp#ranking> <https://w3id.org/airisp#identifier> "Task: Ranking" .
 <https://w3id.org/airisp#ranking> <https://w3id.org/airisp#name> "Ranking" .
-<https://w3id.org/airisp#real_estate> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#real_estate> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#real_estate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#real_estate> <https://w3id.org/airisp#description> "Buying, selling, renting and managing property." .
-<https://w3id.org/airisp#real_estate> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section L (68)" .
+<https://w3id.org/airisp#real_estate> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section L (68)" .
 <https://w3id.org/airisp#real_estate> <https://w3id.org/airisp#name> "Real estate activities" .
 <https://w3id.org/airisp#regression> <http://purl.org/dc/terms/source> "TÜV AI System Taxonomy, version 0.1 (TÜV AI.Lab, 2025)" .
 <https://w3id.org/airisp#regression> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Task> .
@@ -805,10 +807,10 @@
 <https://w3id.org/airisp#student> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#Student> .
 <https://w3id.org/airisp#student> <https://w3id.org/airisp#description> "People in education or training." .
 <https://w3id.org/airisp#student> <https://w3id.org/airisp#name> "Student" .
-<https://w3id.org/airisp#transportation_and_storage> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#transportation_and_storage> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#transportation_and_storage> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#transportation_and_storage> <https://w3id.org/airisp#description> "Moving people or goods by land, water or air, and warehousing and postal services." .
-<https://w3id.org/airisp#transportation_and_storage> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section H (49-53)" .
+<https://w3id.org/airisp#transportation_and_storage> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section H (49-53)" .
 <https://w3id.org/airisp#transportation_and_storage> <https://w3id.org/airisp#name> "Transportation and storage" .
 <https://w3id.org/airisp#usedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/airisp#usedBy> <http://www.w3.org/2000/01/rdf-schema#domain> _:cbe1815acac6456ebe4c322c2427cdc08d5d94d07eeaa057c9464f70d9329edee7 .
@@ -831,15 +833,15 @@
 <https://w3id.org/airisp#vulnerable_person> <http://www.w3.org/2004/02/skos/core#exactMatch> <https://w3id.org/dpv#VulnerableHuman> .
 <https://w3id.org/airisp#vulnerable_person> <https://w3id.org/airisp#description> "People who should be considered vulnerable in the context, e.g. children, elderly people or people with disabilities." .
 <https://w3id.org/airisp#vulnerable_person> <https://w3id.org/airisp#name> "Vulnerable Human" .
-<https://w3id.org/airisp#water_supply_and_waste_management> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#water_supply_and_waste_management> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#water_supply_and_waste_management> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#water_supply_and_waste_management> <https://w3id.org/airisp#description> "Collecting, treating and supplying water, sewerage, and collecting, treating and disposing of waste." .
-<https://w3id.org/airisp#water_supply_and_waste_management> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section E (36-39)" .
+<https://w3id.org/airisp#water_supply_and_waste_management> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section E (36-39)" .
 <https://w3id.org/airisp#water_supply_and_waste_management> <https://w3id.org/airisp#name> "Water supply; sewerage, waste management and remediation activities" .
-<https://w3id.org/airisp#wholesale_and_retail> <http://purl.org/dc/terms/source> "ISIC Rev.4" .
+<https://w3id.org/airisp#wholesale_and_retail> <http://purl.org/dc/terms/source> <http://data.europa.eu/eli/reg/2006/1893/oj> .
 <https://w3id.org/airisp#wholesale_and_retail> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/airisp#Domain> .
 <https://w3id.org/airisp#wholesale_and_retail> <https://w3id.org/airisp#description> "Selling goods to businesses or consumers, in shops or online, and repairing motor vehicles." .
-<https://w3id.org/airisp#wholesale_and_retail> <https://w3id.org/airisp#identifier> "ISIC Rev.4 section G (45-47)" .
+<https://w3id.org/airisp#wholesale_and_retail> <https://w3id.org/airisp#identifier> "NACE Rev. 2 section G (45-47)" .
 <https://w3id.org/airisp#wholesale_and_retail> <https://w3id.org/airisp#name> "Wholesale and retail trade; repair of motor vehicles and motorcycles" .
 <https://w3id.org/airisp/mitigation/A0001_Bengio2025> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
 <https://w3id.org/airisp/mitigation/A0001_Bengio2025> <http://purl.org/dc/terms/source> <https://airisk.mit.edu/> .

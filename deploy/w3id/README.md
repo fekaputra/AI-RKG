@@ -1,13 +1,10 @@
-# airisp
+# /airisp/
 
-Redirection of the airisp namespace to the AIRISP ontology and the AIRISP knowledge graph (AIRISP-KG) of AI risk patterns.
-
-https://w3id.org/airisp redirects to https://airism.ai.wu.ac.at.
+[`https://w3id.org/airisp/`](https://w3id.org/airisp/) redirects to [`https://airism.ai.wu.ac.at/`](https://airism.ai.wu.ac.at/).
 
 ## Contact
 
-This space is administered by: FIRSTNAME LASTNAME
+This space is administered by:
 
-GitHub: [mhdikhsan](https://github.com/mhdikhsan)
-
-Email: EMAIL
+- Email: muhammad.ikhsan(AT)wu.ac.at
+- GitHub: [mhdikhsan](https://github.com/mhdikhsan)

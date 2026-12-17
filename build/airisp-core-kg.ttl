@@ -87,9 +87,9 @@ airisp:Token a owl:Class ;
     rdfs:subClassOf airisp:Text .
 
 airisp:activities_of_households a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Households as employers of domestic personnel, and households producing goods and services for their own use." ;
-    airisp:identifier "ISIC Rev.4 section T (97-98)" ;
+    airisp:identifier "NACE Rev. 2 section T (97-98)" ;
     airisp:name "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use" .
 
 airisp:adjudicatedBy a owl:AnnotationProperty ;
@@ -102,9 +102,9 @@ airisp:affects a owl:ObjectProperty ;
     rdfs:range airisp:Stakeholder .
 
 airisp:agriculture_forestry_and_fishing a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Growing crops, raising animals, forestry and logging, fishing and aquaculture." ;
-    airisp:identifier "ISIC Rev.4 section A (01-03)" ;
+    airisp:identifier "NACE Rev. 2 section A (01-03)" ;
     airisp:name "Agriculture, forestry and fishing" .
 
 airisp:ai_deployer a airisp:Stakeholder ;
@@ -144,9 +144,9 @@ airisp:citizen a airisp:Stakeholder ;
     airisp:name "Citizen" .
 
 airisp:construction a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Building, civil engineering and specialised construction work." ;
-    airisp:identifier "ISIC Rev.4 section F (41-43)" ;
+    airisp:identifier "NACE Rev. 2 section F (41-43)" ;
     airisp:name "Construction" .
 
 airisp:consumer a airisp:Stakeholder ;
@@ -166,9 +166,9 @@ airisp:design a airisp:LifecycleStage ;
     airisp:name "Design" .
 
 airisp:electricity_and_gas_supply a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Generating and distributing electric power, gas, steam and air conditioning." ;
-    airisp:identifier "ISIC Rev.4 section D (35)" ;
+    airisp:identifier "NACE Rev. 2 section D (35)" ;
     airisp:name "Electricity, gas, steam and air conditioning supply" .
 
 airisp:employee a airisp:Stakeholder ;
@@ -184,9 +184,9 @@ airisp:eu_ai_act a airisp:RegulatoryContext ;
     airisp:name "AI Act" .
 
 airisp:extraterritorial_organisations a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "International organisations and bodies, e.g. the United Nations and its agencies." ;
-    airisp:identifier "ISIC Rev.4 section U (99)" ;
+    airisp:identifier "NACE Rev. 2 section U (99)" ;
     airisp:name "Activities of extraterritorial organizations and bodies" .
 
 airisp:forPattern a owl:AnnotationProperty .
@@ -312,9 +312,9 @@ airisp:leadsTo a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty .
 
 airisp:mining_and_quarrying a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Extracting minerals, coal, crude petroleum and natural gas." ;
-    airisp:identifier "ISIC Rev.4 section B (05-09)" ;
+    airisp:identifier "NACE Rev. 2 section B (05-09)" ;
     airisp:name "Mining and quarrying" .
 
 airisp:mitigatedBy a owl:ObjectProperty ;
@@ -330,9 +330,9 @@ airisp:not_automated a airisp:AutonomyLevel ;
     airisp:name "Not Automated" .
 
 airisp:other_service_activities a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Membership organisations, repair of computers and household goods, and other personal services." ;
-    airisp:identifier "ISIC Rev.4 section S (94-96)" ;
+    airisp:identifier "NACE Rev. 2 section S (94-96)" ;
     airisp:name "Other service activities" .
 
 airisp:participatedIn a owl:ObjectProperty ;
@@ -16836,9 +16836,9 @@ airisp:produces a owl:ObjectProperty ;
     rdfs:subPropertyOf owl:topObjectProperty .
 
 airisp:real_estate a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Buying, selling, renting and managing property." ;
-    airisp:identifier "ISIC Rev.4 section L (68)" ;
+    airisp:identifier "NACE Rev. 2 section L (68)" ;
     airisp:name "Real estate activities" .
 
 airisp:requiresContext a owl:ObjectProperty ;
@@ -16868,9 +16868,9 @@ airisp:vulnerable_person a airisp:Stakeholder ;
     airisp:name "Vulnerable Human" .
 
 airisp:water_supply_and_waste_management a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Collecting, treating and supplying water, sewerage, and collecting, treating and disposing of waste." ;
-    airisp:identifier "ISIC Rev.4 section E (36-39)" ;
+    airisp:identifier "NACE Rev. 2 section E (36-39)" ;
     airisp:name "Water supply; sewerage, waste management and remediation activities" .
 
 <https://w3id.org/airisp/pattern/P-0002/architecture> a owl:NamedIndividual,
@@ -42020,9 +42020,9 @@ airisp:labelling a airisp:Task ;
     airisp:name "Labelling" .
 
 airisp:manufacturing a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Making physical products from materials or components, e.g. food, chemicals, electronics, machinery or vehicles." ;
-    airisp:identifier "ISIC Rev.4 section C (10-33)" ;
+    airisp:identifier "NACE Rev. 2 section C (10-33)" ;
     airisp:name "Manufacturing" .
 
 airisp:mitigates a owl:ObjectProperty ;
@@ -79465,9 +79465,9 @@ airisp:Train a owl:Class ;
     skos:closeMatch <https://w3id.org/dpv/ai#ModelTraining> .
 
 airisp:accommodation_and_food_services a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Providing accommodation, meals and drinks." ;
-    airisp:identifier "ISIC Rev.4 section I (55-56)" ;
+    airisp:identifier "NACE Rev. 2 section I (55-56)" ;
     airisp:name "Accommodation and food service activities" .
 
 airisp:affected_group a airisp:Stakeholder ;
@@ -79867,9 +79867,9 @@ airisp:TrainingData a owl:Class ;
     skos:exactMatch <https://w3id.org/dpv/ai#TrainingData> .
 
 airisp:administrative_and_support_services a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Rental and leasing, employment agencies, travel agencies, security, building services and office support." ;
-    airisp:identifier "ISIC Rev.4 section N (77-82)" ;
+    airisp:identifier "NACE Rev. 2 section N (77-82)" ;
     airisp:name "Administrative and support service activities" .
 
 airisp:regression a airisp:Task ;
@@ -80619,12 +80619,14 @@ airisp:generation_transformation_video_data a airisp:Task ;
     airisp:name "Generation-Transformation-Video Data" .
 
 airisp:Domain a owl:Class ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
+    rdfs:comment "The values follow the sections of NACE Rev. 2 (Regulation (EC) No 1893/2006), which are identical to the sections of ISIC Rev.4." ;
     rdfs:subClassOf airisp:ApplicationContext .
 
 airisp:arts_and_entertainment a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Creative arts, cultural institutions, gambling, sports and recreation." ;
-    airisp:identifier "ISIC Rev.4 section R (90-93)" ;
+    airisp:identifier "NACE Rev. 2 section R (90-93)" ;
     airisp:name "Arts, entertainment and recreation" .
 
 airisp:retrieval a airisp:Task ;
@@ -80647,9 +80649,9 @@ airisp:ranking a airisp:Task ;
     airisp:name "Ranking" .
 
 airisp:wholesale_and_retail a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Selling goods to businesses or consumers, in shops or online, and repairing motor vehicles." ;
-    airisp:identifier "ISIC Rev.4 section G (45-47)" ;
+    airisp:identifier "NACE Rev. 2 section G (45-47)" ;
     airisp:name "Wholesale and retail trade; repair of motor vehicles and motorcycles" .
 
 airisp:generation_transformation_static_2d_image a airisp:Task ;
@@ -80711,15 +80713,15 @@ airisp:partial_automation a airisp:AutonomyLevel ;
     airisp:name "Partial Automation" .
 
 airisp:financial_services a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Banking, insurance, pension funding and other financial services." ;
-    airisp:identifier "ISIC Rev.4 section K (64-66)" ;
+    airisp:identifier "NACE Rev. 2 section K (64-66)" ;
     airisp:name "Financial and insurance activities" .
 
 airisp:human_health_and_social_work a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Hospitals, medical and dental practice, residential care and social work." ;
-    airisp:identifier "ISIC Rev.4 section Q (86-88)" ;
+    airisp:identifier "NACE Rev. 2 section Q (86-88)" ;
     airisp:name "Human health and social work activities" .
 
 airisp:generation_creation_audio_data a airisp:Task ;
@@ -80749,15 +80751,15 @@ airisp:public_space a airisp:DeploymentEnvironment ;
     airisp:name "Public Space" .
 
 airisp:education a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Teaching and training at any level." ;
-    airisp:identifier "ISIC Rev.4 section P (85)" ;
+    airisp:identifier "NACE Rev. 2 section P (85)" ;
     airisp:name "Education" .
 
 airisp:professional_scientific_and_technical a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Legal, accounting, consulting, architecture, engineering, research, advertising and other specialised professional services." ;
-    airisp:identifier "ISIC Rev.4 section M (69-75)" ;
+    airisp:identifier "NACE Rev. 2 section M (69-75)" ;
     airisp:name "Professional, scientific and technical activities" .
 
 airisp:StatisticalModel a owl:Class ;
@@ -80797,9 +80799,9 @@ airisp:labelling_binary a airisp:Task ;
     airisp:name "Labelling: Binary" .
 
 airisp:public_administration a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Government administration, defence, justice, public order and safety, and compulsory social security." ;
-    airisp:identifier "ISIC Rev.4 section O (84)" ;
+    airisp:identifier "NACE Rev. 2 section O (84)" ;
     airisp:name "Public administration and defence; compulsory social security" .
 
 airisp:AudioData a owl:Class ;
@@ -80817,9 +80819,9 @@ airisp:generation_creation_video_data a airisp:Task ;
     airisp:name "Generation-Creation-Video Data" .
 
 airisp:transportation_and_storage a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Moving people or goods by land, water or air, and warehousing and postal services." ;
-    airisp:identifier "ISIC Rev.4 section H (49-53)" ;
+    airisp:identifier "NACE Rev. 2 section H (49-53)" ;
     airisp:name "Transportation and storage" .
 
 airisp:RiskPattern a owl:Class ;
@@ -80923,9 +80925,9 @@ airisp:TrainedModel a owl:Class ;
     skos:exactMatch <https://w3id.org/dpv/ai#TrainedModel> .
 
 airisp:information_and_communication a airisp:Domain ;
-    dct:source "ISIC Rev.4" ;
+    dct:source <http://data.europa.eu/eli/reg/2006/1893/oj> ;
     airisp:description "Publishing, film, broadcasting, telecommunications, software, IT services and information services." ;
-    airisp:identifier "ISIC Rev.4 section J (58-63)" ;
+    airisp:identifier "NACE Rev. 2 section J (58-63)" ;
     airisp:name "Information and communication" .
 
 airisp:Model a owl:Class ;
