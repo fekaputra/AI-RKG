@@ -19,7 +19,7 @@ PKG_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PKG_ROOT / "config.yaml"
 
 OUTPUT_GROUPS = {
-    "profiles": ["profiles.jsonl", "invalid_profiles.jsonl", "profile_log.csv"],
+    "profiles": ["profiles.jsonl", "raw_profiles.jsonl", "invalid_profiles.jsonl", "profile_log.csv"],
     "groups": ["groups.csv"],
     "motifs": ["motifs.jsonl", "invalid_motifs.jsonl", "motif_log.csv"],
     "check": ["check.csv", "extensions.csv", "accepted_motif_flags.csv"],
@@ -302,6 +302,25 @@ def drop_superclasses(data: dict, vocab: Vocab) -> dict:
     return data
 
 
+def fill_value_names(data: dict, vocab: Vocab) -> dict:
+    """Give an existing context or stakeholder value with an empty `value` its vocabulary name. Part of
+    normalise_answer, so cached answers get the names too (check_structure runs on fresh answers only)."""
+    names = {i: n for vals in vocab.existing.values() for i, n in vals}
+    for c in data.get("contexts") or []:
+        if not c.get("value", "").strip() and c["existing"] != "new":
+            c["value"] = names.get(c["existing"]) or c["existing"]
+    st_names = dict(vocab.stakeholders)
+    for s in data.get("affected_stakeholders") or []:
+        if not s.get("value", "").strip() and s["existing"] != "new":
+            s["value"] = st_names.get(s["existing"]) or s["existing"]
+    return data
+
+
+def normalise_answer(data: dict, vocab: Vocab) -> dict:
+    """Applied to every answer, fresh or cached: most specific classes only, value names filled."""
+    return fill_value_names(drop_superclasses(data, vocab), vocab)
+
+
 #  ontology checks on an answer
 def check_structure(data: dict, vocab: Vocab, manifest_key: str) -> list[str]:
     errors = []
@@ -327,23 +346,15 @@ def check_structure(data: dict, vocab: Vocab, manifest_key: str) -> list[str]:
             for b in types:
                 if a != b and a in class_chain(b):
                     errors.append(f"{e['id']}: {a} is a superclass of {b}; give only the more specific class {b}")
-    # fill names of existing values
-    names = {i: n for vals in vocab.existing.values() for i, n in vals}
+    fill_value_names(data, vocab)
     for c in data.get("contexts") or []:
-        if not c.get("value", "").strip():
-            if c["existing"] == "new":
-                errors.append(f"new {c['class']} value needs a short name in `value`")
-            else:
-                c["value"] = names.get(c["existing"]) or c["existing"]
-    st_names = dict(vocab.stakeholders)
+        if not c.get("value", "").strip() and c["existing"] == "new":
+            errors.append(f"new {c['class']} value needs a short name in `value`")
     for s in data.get("affected_stakeholders") or []:
         if s["existing"] in vocab.stakeholder_grouping:
             errors.append(f"{s['existing']} is a grouping node, not a stakeholder value: choose a value under it")
-        if not s.get("value", "").strip():
-            if s["existing"] == "new":
-                errors.append("new stakeholder needs a short name in `value`")
-            else:
-                s["value"] = st_names.get(s["existing"]) or s["existing"]
+        if not s.get("value", "").strip() and s["existing"] == "new":
+            errors.append("new stakeholder needs a short name in `value`")
     cls = {e["id"]: e["class"] for e in data["elements"]}
     for f in data["flows"]:
         if f["from"] not in cls or f["to"] not in cls:
@@ -369,6 +380,14 @@ def check_structure(data: dict, vocab: Vocab, manifest_key: str) -> list[str]:
             if missing:
                 errors.append(f"process {eid} ({c}) has no {' and no '.join(missing)} relation: every process needs "
                               f"an input (uses) and an output (produces)")
+            if manifest_key == "failure_point" and "Infer" in class_chain(c):  # profiles: Infer applies a model to input data
+                used = {vocab.kind_of(cls[f["to"]]) for f in data["flows"]
+                        if f["from"] == eid and f["relation"] == "uses" and f["to"] in cls}
+                for kind in ("Data", "Model"):
+                    if kind not in used:
+                        errors.append(f"process {eid} ({c}) is an Infer but uses no {kind}: every Infer applies a Model to "
+                                      f"input Data; add an implied {kind} element labelled '{'input' if kind == 'Data' else 'model'} (unspecified)' "
+                                      f"with empty evidence, or use a Transform if no model is applied")
         elif c in things and "linked" not in roles[eid]:
             errors.append(f"{eid} ({c}) is not used or produced by any process: data and models connect only through a process")
         elif c in agents and "participatedIn" not in roles[eid]:
@@ -402,22 +421,21 @@ def check_structure(data: dict, vocab: Vocab, manifest_key: str) -> list[str]:
 def profile_context_errors(data: dict, vocab: Vocab) -> list[str]:
     errors = []
     tasks = [c["existing"] if c["existing"] != "new" else c["value"] for c in data["contexts"] if c["class"] == "Task"]
-    if not tasks:
-        errors.append("no Task value: give exactly one, the task of the workflow in which the failure shows up")
+    # Task is optional (shapes.ttl: :hasTask has no minCount); at most one, the task of the failing workflow
     if len(tasks) > 1:
-        errors.append(f"{len(tasks)} Task values ({', '.join(tasks)}): give exactly one, the task of the workflow "
+        errors.append(f"{len(tasks)} Task values ({', '.join(tasks)}): give at most one, the task of the workflow "
                       f"in which the failure shows up")
-    per_branch = defaultdict(list)
+    per_branch = defaultdict(set)  # a set: a value under two branches (e.g. education) may be listed once per branch
     for c in data["contexts"]:
         if c["class"] != "Domain":
             continue
         new = c["existing"] == "new"
         for b in vocab.branch_of(c.get("broader", "") if new else c["existing"]):
-            per_branch[b].append(c["value"] if new else c["existing"])
+            per_branch[b].add(c["value"] if new else c["existing"])
     for b, vals in sorted(per_branch.items()):
         if len(vals) > 1:
             errors.append(f"Domain: at most one value under {b}, the most specific one the text supports "
-                          f"(got {', '.join(vals)})")
+                          f"(got {', '.join(sorted(vals))})")
     return errors
 
 

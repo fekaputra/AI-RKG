@@ -18,7 +18,7 @@ from llm_mitigation.shortlist import TfIdf, tokens
 
 from . import accepted as accepted_mod
 from .evaluate import is_test, test_ids
-from .core import (out_file, Vocab, api_schema, check_structure, class_text, drop_superclasses, dumps, element_types, elements_text, evidence_report,
+from .core import (out_file, Vocab, api_schema, check_structure, class_text, normalise_answer, dumps, element_types, elements_text, evidence_report,
                    fill_schema, level_of, located_at, parse_answer, stage_cfg, structure_text, ARCH, APP)
 CONF_RANK = {"high": 0, "medium": 1, "low": 2}
 # inputs
@@ -86,7 +86,33 @@ def incident_text(inc: dict) -> str:
                                      "cset_sector", "cset_ai_task", "cset_data_inputs", "avid_artifacts") if inc.get(k))
 
 
-def incident_block(inc: dict) -> str:
+MIT_DOMAINS = {"1": "Discrimination & toxicity", "2": "Privacy & security", "3": "Misinformation",
+               "4": "Malicious actors & misuse", "5": "Human-computer interaction",
+               "6": "Socioeconomic & environmental", "7": "AI system safety, failures & limitations"}
+
+
+def mit_guided(cfg: Config, inc: dict) -> bool:
+    """True when the incident's MIT classification is shown and used as its MIT risk candidate
+    (shortlist.mit_guidance; test incidents only when shortlist.mit_hold_out_test is false)."""
+    sl = cfg["shortlist"]
+    if not sl.get("mit_guidance") or not inc.get("mit_risk_ids"):
+        return False
+    return not (sl.get("mit_hold_out_test", True) and is_test(cfg, inc))
+
+
+def mit_rows(inc: dict, risks: dict[str, dict]) -> list[tuple[str, str]]:
+    rows = []
+    for rid in inc["mit_risk_ids"].split():
+        r = risks.get(rid)
+        code = r["catalogue_identifier"] if r else rid.rsplit("-", 1)[-1]
+        rows.append(("MIT risk domain (MIT AI Risk Repository)", f"{code.split('.')[0]} {MIT_DOMAINS.get(code.split('.')[0], '')}".strip()))
+        rows.append(("MIT risk subdomain", f"{code} {r['name']}" if r else code))
+    rows += [("MIT causal entity", inc.get("mit_entity", "")), ("MIT causal intent", inc.get("mit_intent", "")),
+             ("MIT causal timing", inc.get("mit_timing", ""))]
+    return rows
+
+
+def incident_block(inc: dict, extra: list[tuple[str, str]] | None = None) -> str:
     rows = [("id", inc["incident_id"]), ("source", f"{inc['source']} ({inc['record_class']})"), ("title", inc["title"]),
             ("description", inc["description"]), ("date", inc["date"]), ("deployer", inc["deployer"]),
             ("developer", inc["developer"]), ("harmed or nearly harmed parties", inc["harmed_parties"]),
@@ -97,7 +123,7 @@ def incident_block(inc: dict) -> str:
             ("sector of deployment (CSET)", inc["cset_sector"]), ("autonomy level (CSET)", inc["cset_autonomy"]),
             ("AI task (CSET)", inc["cset_ai_task"]), ("data inputs (CSET)", inc["cset_data_inputs"]),
             ("affected artifacts (AVID)", inc["avid_artifacts"]), ("lifecycle stage (AVID)", inc["avid_lifecycle"]),
-            ("vulnerability type (AVID)", inc["avid_sep"])]
+            ("vulnerability type (AVID)", inc["avid_sep"])] + list(extra or [])
     return "\n".join(f"- {k}: {v}" for k, v in rows if v)
 
 
@@ -119,6 +145,16 @@ def build_risk_shortlist(cfg: Config, incidents: list[dict], risks: dict[str, di
     for inc in incidents:
         q = index.vector(tokens(incident_text(inc)))
         scored = sorted(((round(index.cosine(q, v), 6), rid) for rid, v in index.vecs.items()), key=lambda x: (-x[0], x[1]))
+        if cfg["shortlist"].get("mit_guidance"):
+            # per catalogue: k non-MIT risks; MIT = the incident's own classification, else the top mit_k
+            mit = [rid for s, rid in scored if s > 0 and risks[rid]["catalogue"] == "mit"]
+            ids = [rid for s, rid in scored if s > 0 and risks[rid]["catalogue"] != "mit"][:k]
+            if mit_guided(cfg, inc):
+                ids += [rid for rid in inc["mit_risk_ids"].split() if rid in risks]
+            else:
+                ids += mit[: int(cfg["shortlist"].get("mit_k", 4))]
+            out[inc["incident_id"]] = ids
+            continue
         ids = [rid for s, rid in scored if s > 0][:k]
         if cfg["shortlist"].get("always_include_aiid_mit") and not is_test(cfg, inc):  # no label leakage
             for rid in inc["mit_risk_ids"].split():
@@ -163,6 +199,7 @@ def call(cfg: Config, provider: Provider, cache: Cache, system: str, user: str, 
                         fh.write(dumps({"id": tag, "attempt": attempts, "error": err, "text": res.text}) + "\n")
                 continue
             entry = {"text": res.text, "model_version": res.model_version, "run_date": dt.date.today().isoformat(),
+                     "run_time": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
                      "usage": res.usage, "tag": tag, "settings": run_settings(cfg, api)}
             cache.put(key, entry)
             err = ""
@@ -211,7 +248,7 @@ def plan_profiles(cfg: Config, vocab: Vocab, limit: int | None = None):
         if limit is not None and n >= limit:
             break
         ids = shortlist[inc["incident_id"]]
-        system, user = render(cfg.path("prompt_profile"), {**common, "incident_block": incident_block(inc),
+        system, user = render(cfg.path("prompt_profile"), {**common, "incident_block": incident_block(inc, mit_rows(inc, risks) if mit_guided(cfg, inc) else None),
                                                            "risks_block": risks_block(ids, risks)})
         schema = fill_schema(base, element_classes=vocab.element_classes, context_classes=vocab.context_classes,
                              existing_ids=vocab.existing_ids(), value_ids=vocab.value_ids(), risk_ids=ids,
@@ -225,13 +262,13 @@ def plan_profiles(cfg: Config, vocab: Vocab, limit: int | None = None):
 def run_profiles(cfg: Config, provider: Provider, vocab: Vocab, limit: int | None = None, log=print) -> dict:
     scfg = stage_cfg(cfg, "profile")
     cache, psha, out = Cache(cfg.path("cache_dir")), prompt_sha(cfg), Path(cfg.path("output_dir"))
-    rows, logs, stats = [], [], defaultdict(int)
+    rows, raws, logs, stats = [], [], [], defaultdict(int)
     invalid = out_file(cfg, "invalid_profiles.jsonl")
     invalid.unlink(missing_ok=True)
     plan = list(plan_profiles(cfg, vocab, limit))
     one = lambda p: call(scfg, provider, cache, p[2], p[3], p[4],
                          lambda d: check_structure(d, vocab, "failure_point"), p[0]["incident_id"], log, invalid,
-                         normalise=lambda d: drop_superclasses(d, vocab))
+                         normalise=lambda d: normalise_answer(d, vocab))
     workers = max(1, int(cfg.get("concurrency") or 1))
     if workers == 1:
         results = [one(p) for p in plan]
@@ -245,6 +282,14 @@ def run_profiles(cfg: Config, provider: Provider, vocab: Vocab, limit: int | Non
         if data is None:
             stats["skipped"] += 1
             continue
+        try:  # the answer exactly as the model returned it, before normalise_answer and the risk filter below
+            raw = json.loads(entry["text"])
+        except (KeyError, json.JSONDecodeError):
+            raw = entry.get("text", "")
+        raws.append({"incident_id": inc["incident_id"], "answer_source": lrow["answer_source"],
+                     "model_version": entry.get("model_version", ""), "run_date": entry.get("run_date", ""),
+                     "run_time": entry.get("run_time", ""),
+                     "usage": entry.get("usage", {}), "prompt_sha256": psha, "raw_answer": raw})
         data["risks"] = [r for r in data["risks"] if r["risk_id"] in ids]
         kept = {r["risk_id"] for r in data["risks"]}
         data["risk_chain"] = [c for c in data.get("risk_chain") or [] if {c["cause"], c["effect"]} <= kept]
@@ -253,9 +298,11 @@ def run_profiles(cfg: Config, provider: Provider, vocab: Vocab, limit: int | Non
                      "source": inc["source"], "subset": subset_of(inc), "candidate_risks": ids, "answer": data,
                      "evidence_found": found, "evidence_total": total, "model": scfg["model"],
                      "model_version": entry.get("model_version", ""), "prompt_sha256": psha,
-                     "run_date": entry.get("run_date", ""), "settings": entry.get("settings", {})})
+                     "run_date": entry.get("run_date", ""), "run_time": entry.get("run_time", ""),
+                     "settings": entry.get("settings", {})})
     out.mkdir(parents=True, exist_ok=True)
     (out_file(cfg, "profiles.jsonl")).write_text("".join(dumps(r) + "\n" for r in rows), encoding="utf-8")
+    out_file(cfg, "raw_profiles.jsonl").write_text("".join(dumps(r) + "\n" for r in raws), encoding="utf-8")
     write_csv(out_file(cfg, "profile_log.csv"), list(logs[0].keys()) if logs else ["id"], logs)
     stats["profiles"] = len(rows)
     stats["profiled_first_time"] = accepted_mod.update_ledger(cfg, [r["incident_id"] for r in rows])
@@ -546,7 +593,7 @@ def run_motifs(cfg: Config, provider: Provider, vocab: Vocab, limit: int | None 
         data, entry, lrow = call(scfg, provider, cache, system, user, schema,
                                  lambda d: check_structure(d, vocab, "manifests_at") +
                                  ([] if d["manifests_at"] else ["manifests_at is empty"]) + extra(d),
-                                 g["motif_id"], log, invalid, normalise=lambda d: drop_superclasses(d, vocab))
+                                 g["motif_id"], log, invalid, normalise=lambda d: normalise_answer(d, vocab))
         logs.append(lrow)
         stats["cached" if lrow["answer_source"] == "cache" else "called"] += lrow["status"] == "ok"
         if data is None:
