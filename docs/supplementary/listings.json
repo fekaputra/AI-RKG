@@ -1,6 +1,6 @@
 {
   "commit": "173ffd78683d61bec469d4d88ba7bd73a057b84a",
-  "built": "2026-12-16",
+  "built": "2026-12-17",
   "listings": [
     {
       "id": "shape",
@@ -105,6 +105,13 @@
       "source": "doc_local/paper_analysis/output/kg_summary_layout_B.png",
       "target": "kg_summary.png",
       "sha256": "ae4c90c5168c55a661a50a73baf36d1966d6039244215b3239a4dcc18b8c036e",
+      "tracked": false
+    },
+    {
+      "id": "detection-example",
+      "source": "doc_local/Appendix/detection_example.png",
+      "target": "detection_example.png",
+      "sha256": "f127a3b18bf0940d3b3836619da237439be5ad2596525d92dc78b57a9cbf86ad",
       "tracked": false
     }
   ]

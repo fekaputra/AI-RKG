@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-ANCHORS = ["shape", "uc3-query", "prompts", "detection-example", "uc-queries", "content", "parameters",
+ANCHORS = ["shape", "uc2-query", "uc3-query", "prompts", "detection-example", "uc1-query", "content", "parameters",
            "test-split", "judge-audit"]
 PROMPTS = ROOT / "extractor/llm_motif/prompts"
 JOINT = {
