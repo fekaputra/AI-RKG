@@ -42,15 +42,15 @@ def test_shortlist_scores_sorted_and_positive(cfg):
 def test_load_env_sets_missing_and_keeps_existing(tmp_path, monkeypatch):
     from llm_mitigation.env import load_env
     f = tmp_path / ".env"
-    f.write_text('# comment\nAIRKG_TEST_A="from-file"\nexport AIRKG_TEST_B=file-b\nAIRKG_TEST_EMPTY=\nnot a line\n',
+    f.write_text('# comment\nAIRISP_TEST_A="from-file"\nexport AIRISP_TEST_B=file-b\nAIRISP_TEST_EMPTY=\nnot a line\n',
                  encoding="utf-8")
-    monkeypatch.delenv("AIRKG_TEST_A", raising=False)
-    monkeypatch.setenv("AIRKG_TEST_B", "from-shell")
-    assert load_env(f) == ["AIRKG_TEST_A"]
+    monkeypatch.delenv("AIRISP_TEST_A", raising=False)
+    monkeypatch.setenv("AIRISP_TEST_B", "from-shell")
+    assert load_env(f) == ["AIRISP_TEST_A"]
     import os
-    assert os.environ["AIRKG_TEST_A"] == "from-file" and os.environ["AIRKG_TEST_B"] == "from-shell"
-    assert "AIRKG_TEST_EMPTY" not in os.environ
-    monkeypatch.delenv("AIRKG_TEST_A")
+    assert os.environ["AIRISP_TEST_A"] == "from-file" and os.environ["AIRISP_TEST_B"] == "from-shell"
+    assert "AIRISP_TEST_EMPTY" not in os.environ
+    monkeypatch.delenv("AIRISP_TEST_A")
     assert load_env(tmp_path / "missing.env") == []
 
 
@@ -250,7 +250,7 @@ def test_apply_keeps_only_accepted(cfg):
     assert stats["accepted"] == 2 == len(out)
     assert {(o["risk_id"], o["mitigation_id"]) for o in out} == {(rows[0]["risk_id"], rows[0]["mitigation_id"]),
                                                                 (rows[3]["risk_id"], rows[3]["mitigation_id"])}
-    assert all(o["risk_iri"].startswith("https://w3id.org/airism/risk/") and o["mitigation_iri"] for o in out)
+    assert all(o["risk_iri"].startswith("https://w3id.org/airisp/risk/") and o["mitigation_iri"] for o in out)
 
 
 def test_apply_rejects_bad_sheet(cfg):

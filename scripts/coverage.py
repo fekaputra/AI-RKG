@@ -8,14 +8,14 @@ from scripts.common import STG_RISKS, BUILD, REPORTS, STAGING, load_config, log,
 
 def main() -> None:
     cfg = load_config()
-    kg = BUILD / "airkg-core-kg.ttl"
+    kg = BUILD / "airisp-core-kg.ttl"
     if not kg.exists():
-        log("coverage: build/airkg-core-kg.ttl missing")
+        log("coverage: build/airisp-core-kg.ttl missing")
         return
     ak, base = cfg["ak_namespace"], cfg["base_iri"]
     AK = Namespace(ak)
     g = Graph().parse(kg)
-    short = lambda s: "ak:" + str(s)[len(ak):] if str(s).startswith(ak) else str(s)[len(base):]
+    short = lambda s: "airisp:" + str(s)[len(ak):] if str(s).startswith(ak) else str(s)[len(base):]
     name = lambda s: str(g.value(s, AK.name) or short(s))
 
     catalogue = {URIRef(r["iri"]): r["catalogue"] for r in read_csv(STG_RISKS / "risks.csv")}
@@ -31,41 +31,41 @@ def main() -> None:
         narrower[o].add(s)
     for s, o in g.subject_objects(SKOS.narrowMatch):
         narrower[s].add(o)
-    motifs_of = lambda r: set(g.subjects(AK.indicatesRisk, r))
-    motifs_via = lambda rs: set().union(*(motifs_of(n) for n in rs)) if rs else set()
+    patterns_of = lambda r: set(g.subjects(AK.indicatesRisk, r))
+    patterns_via = lambda rs: set().union(*(patterns_of(n) for n in rs)) if rs else set()
 
     rows = []
     for r in risks:
-        direct = motifs_of(r)
-        via = motifs_via(near.get(r)) - direct
-        down = motifs_via(narrower.get(r)) - direct - via
+        direct = patterns_of(r)
+        via = patterns_via(near.get(r)) - direct
+        down = patterns_via(narrower.get(r)) - direct - via
         mitig = set(g.subjects(AK.mitigates, r))
         rows.append({"risk": short(r), "name": name(r), "catalogue": catalogue.get(r, "authored"),
-                     "motif_coverage": "direct" if direct else "via exact/close match" if via
+                     "pattern_coverage": "direct" if direct else "via exact/close match" if via
                      else "via narrower risk" if down else "none",
-                     "motifs": " ".join(sorted(short(m) for m in direct | via | down)),
+                     "patterns": " ".join(sorted(short(m) for m in direct | via | down)),
                      "mitigations": len(mitig)})
 
     total = Counter(x["catalogue"] for x in rows)
-    with_motif = Counter(x["catalogue"] for x in rows if x["motif_coverage"] != "none")
+    with_pattern = Counter(x["catalogue"] for x in rows if x["pattern_coverage"] != "none")
     with_mit = Counter(x["catalogue"] for x in rows if x["mitigations"])
     cats = [c for c in ["authored", "ibm", "mit", "owasp"] if total[c]] + sorted(set(total) - {"authored", "ibm", "mit", "owasp"})
-    L = ["# Risk coverage: risk motifs and mitigations", "", provenance_line(), "",
-         "Nothing here is asserted in the graph. *Motif* = at least one `ak:RiskMotif` indicates the risk, or a risk "
-         "linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `ak:mitigates` link. "
+    L = ["# Risk coverage: risk patterns and mitigations", "", provenance_line(), "",
+         "Nothing here is asserted in the graph. *Pattern* = at least one `airisp:RiskPattern` indicates the risk, or a risk "
+         "linked to it by `skos:exactMatch`/`skos:closeMatch`, or a narrower risk (`skos:broadMatch`). *Mitigation* = at least one `airisp:mitigates` link. "
          "Machine-readable: `build/reports/coverage.csv`.", "",
-         "## Summary per catalogue", "", "| Catalogue | Risks | With a risk motif | With a mitigation |", "|---|---|---|---|"]
-    L += [f"| {c} | {total[c]} | {with_motif[c]} | {with_mit[c]} |" for c in cats]
-    L += [f"| **all** | {sum(total.values())} | {sum(with_motif.values())} | {sum(with_mit.values())} |", "",
-          "## Risks with a motif or a mitigation", "",
-          "| Risk | Catalogue | Motif coverage | Motifs | Mitigations |", "|---|---|---|---|---|"]
-    L += [f"| {x['name']} (`{x['risk']}`) | {x['catalogue']} | {x['motif_coverage']} | {x['motifs'] or '—'} | {x['mitigations']} |"
-          for x in rows if x["motif_coverage"] != "none" or x["mitigations"]]
-    L += ["", f"Risks with neither: {sum(1 for x in rows if x['motif_coverage'] == 'none' and not x['mitigations'])} "
+         "## Summary per catalogue", "", "| Catalogue | Risks | With a risk pattern | With a mitigation |", "|---|---|---|---|"]
+    L += [f"| {c} | {total[c]} | {with_pattern[c]} | {with_mit[c]} |" for c in cats]
+    L += [f"| **all** | {sum(total.values())} | {sum(with_pattern.values())} | {sum(with_mit.values())} |", "",
+          "## Risks with a pattern or a mitigation", "",
+          "| Risk | Catalogue | Pattern coverage | Patterns | Mitigations |", "|---|---|---|---|---|"]
+    L += [f"| {x['name']} (`{x['risk']}`) | {x['catalogue']} | {x['pattern_coverage']} | {x['patterns'] or '—'} | {x['mitigations']} |"
+          for x in rows if x["pattern_coverage"] != "none" or x["mitigations"]]
+    L += ["", f"Risks with neither: {sum(1 for x in rows if x['pattern_coverage'] == 'none' and not x['mitigations'])} "
           "(listed in `coverage.csv`)."]
     write_text(REPORTS / "coverage.md", "\n".join(L) + "\n")
-    write_csv(REPORTS / "coverage.csv", ["risk", "name", "catalogue", "motif_coverage", "motifs", "mitigations"], rows)
-    log(f"  coverage: {sum(with_motif.values())} of {len(rows)} risks have a motif, {sum(with_mit.values())} a mitigation")
+    write_csv(REPORTS / "coverage.csv", ["risk", "name", "catalogue", "pattern_coverage", "patterns", "mitigations"], rows)
+    log(f"  coverage: {sum(with_pattern.values())} of {len(rows)} risks have a pattern, {sum(with_mit.values())} a mitigation")
 
 
 if __name__ == "__main__":

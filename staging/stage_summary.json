@@ -38,7 +38,7 @@
   },
   "issues": [
     "OWASP `llm042025-data-and-model-poisoning`: name token `LLM04:` has no year; identifier `LLM04:2025` derived from the id.",
-    "MIT controls cite documentation ids without a url in `mit_ai_risk_mitigation_data.yaml` (taxonomy url used as `ak:source`): {'NIST.AI.600-1': 203}."
+    "MIT controls cite documentation ids without a url in `mit_ai_risk_mitigation_data.yaml` (taxonomy url used as `airisp:source`): {'NIST.AI.600-1': 203}."
   ],
   "manual_mitigation_links": 156,
   "manual_mitigation_links_per_catalogue": {

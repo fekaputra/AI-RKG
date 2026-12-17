@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/airkg/llm_mitigation/response.schema.json",
+  "$id": "https://w3id.org/airisp/llm_mitigation/response.schema.json",
   "title": "Mitigation links proposed for one risk",
   "type": "object",
   "properties": {

@@ -1,8 +1,8 @@
-# airism
+# airisp
 
-Redirection of the airism namespace to the AIRISM ontology and the AIRISM knowledge graph (AIRISM-KG) of AI risk motifs.
+Redirection of the airisp namespace to the AIRISP ontology and the AIRISP knowledge graph (AIRISP-KG) of AI risk patterns.
 
-https://w3id.org/airism redirects to SERVER_URL.
+https://w3id.org/airisp redirects to https://airism.ai.wu.ac.at.
 
 ## Contact
 

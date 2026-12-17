@@ -1,6 +1,6 @@
 # llm-mitigation
 
-Proposes `ak:mitigates` links between MIT controls and catalogue risks. Only rows a reviewer accepts enter the KG. On hold.
+Proposes `airisp:mitigates` links between MIT controls and catalogue risks. Only rows a reviewer accepts enter the KG. On hold.
 
 Install: `.venv/Scripts/python -m pip install -e extractor/llm_mitigation`. Set the API key; `provider` and the `openai:` block work as in llm-motif.
 

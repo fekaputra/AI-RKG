@@ -1,0 +1,16 @@
+# CQ: Which change of context would make a new risk relevant?
+PREFIX airisp: <https://w3id.org/airisp#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?pattern ?identifier ?class
+WHERE {
+  ?pattern a airisp:RiskPattern ;
+         airisp:identifier ?identifier ;
+         airisp:requiresContext ?architecture .
+  FILTER NOT EXISTS { ?pattern owl:deprecated true }
+  ?architecture a airisp:ArchitecturalContext ;
+                airisp:hasElement ?element .
+  ?element a ?class .
+  FILTER(?class != owl:NamedIndividual)
+}
+ORDER BY ?identifier ?class

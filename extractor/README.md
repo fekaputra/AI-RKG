@@ -5,7 +5,7 @@ LLM proposals that people review; only accepted items enter the KG.
 | Tool | Proposes | Accepted output |
 |---|---|---|
 | [llm_mitigation](llm_mitigation/README.md) | `mitigates` links | `staging/mitigations/accepted_mitigation_links.csv` (RML) |
-| [llm_motif](llm_motif/README.md) | risk motifs from AIID and AVID | `staging/motifs/accepted_motifs.ttl` (merged directly) |
+| [llm_motif](llm_motif/README.md) | risk patterns from AIID and AVID | `staging/patterns/accepted_patterns.ttl` (merged directly) |
 
 - The ontology is given to the model as a fixed schema; answers are validated against a JSON schema.
 - Answers are cached by prompt, model and settings; `--dry-run`, `estimate` and `--replay` make no API calls.

@@ -1,9 +1,9 @@
 # Website and identifiers
 
-Every identifier in AIRISM-KG starts with `https://w3id.org/airism`. The aim is that each of them can be opened in a browser, and read by a program, for a long time. Three pieces work together:
+Every identifier in AIRISP-KG starts with `https://w3id.org/airisp`. The aim is that each of them can be opened in a browser, and read by a program, for a long time. Three pieces work together:
 
 ```
-https://w3id.org/airism/risk/atlas-jailbreaking
+https://w3id.org/airisp/risk/atlas-jailbreaking
         │
         │  w3id.org forwards the request
         ▼
@@ -24,15 +24,15 @@ HTML page  or  Turtle description
 python -m scripts.run site
 ```
 
-This writes `site/`: a home page with the analysis, one HTML page and one Turtle file per risk, motif, system and mitigation, the ontology files under `site/ontology/` and the graph under `site/data/`.
+This writes `site/`: a home page with the analysis, one HTML page and one Turtle file per risk, pattern, system and mitigation, the ontology files under `site/ontology/` and the graph under `site/data/`.
 
 To look at it locally: `python -m http.server 8000 --directory site`, then open <http://localhost:8000>.
 
 ## Build and run the container
 
 ```sh
-docker build -f deploy/Dockerfile -t airism-kg-site .
-docker run -d -p 8080:8080 airism-kg-site
+docker build -f deploy/Dockerfile -t airisp-kg-site .
+docker run -d -p 8080:8080 airisp-kg-site
 ```
 
 The container holds the site as it was when the image was built. After the graph changes, build the site and the image again.
@@ -40,14 +40,14 @@ The container holds the site as it was when the image was built. After the graph
 | Request | Answer |
 | --- | --- |
 | `/` | the home page; the ontology if the client asks for Turtle |
-| `/risk/<id>`, `/motif/<id>`, `/system/<id>`, `/mitigation/<id>` | the page of the entry; its Turtle description if the client asks for Turtle |
-| `/motif/<id>/<part>`, `/system/<id>/<part>` | forwards to the entry the part belongs to |
+| `/risk/<id>`, `/pattern/<id>`, `/system/<id>`, `/mitigation/<id>` | the page of the entry; its Turtle description if the client asks for Turtle |
+| `/pattern/<id>/<part>`, `/system/<id>/<part>` | forwards to the entry the part belongs to |
 | `/ontology/*.ttl`, `/data/*` | the files |
 
 A client asks for Turtle by sending the header `Accept: text/turtle`:
 
 ```sh
-curl -L -H "Accept: text/turtle" https://w3id.org/airism/risk/atlas-jailbreaking
+curl -L -H "Accept: text/turtle" https://w3id.org/airisp/risk/atlas-jailbreaking
 ```
 
 The instructions for the people who run the server are in [`deploy/README.md`](../deploy/README.md).

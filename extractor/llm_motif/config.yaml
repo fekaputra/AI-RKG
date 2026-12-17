@@ -1,8 +1,8 @@
-﻿provider: openai
+provider: openai
 model:
-  profile: deepseek-v4.1-flash-1017
+  extract: deepseek-v4.1-flash-1017
   abstract: deepseek-v4.1-flash-1017
-  judge_systems: claude-agent
+  judge_workflows: claude-agent
   judge: claude-sonnet-5-5
 max_tokens: 32000
 server_side_fallback: false
@@ -11,7 +11,7 @@ concurrency: 16
 abstract_concurrency: 4
 temperature: null
 effort:
-  profile: medium
+  extract: medium
   abstract: high
   judge: medium
 openai:
@@ -38,31 +38,31 @@ shortlist:
   description_catalogues: [ibm, mit]
   always_include_aiid_mit: true
 
-profile:
+extraction:
   max_elements: 8
   max_flows: 12
-  max_contexts: 6
+  max_contexts: 8
   max_stakeholders: 4
   max_risks: 3
   evidence_max_chars: 200
 
 group:
-  min_support: 8
+  architectural_group_threshold: 8
   min_support_flag: 8
-  application_min_support: 10
-  risks_per_system: 3
+  application_group_threshold: 10
+  risks_per_workflow: 3
   extra_risk_min_confidence: medium
   application_context_classes: [Domain, Task, DeploymentEnvironment, AutonomyLevel, RegulatoryContext]
-  max_profiles_per_call: 8
+  sample_size: 8
   sample_seed: airkg-2026
 
 affects:
   min_support: 5
 leads_to:
   min_support: 5
-motif_checks:
-  max_match_share: 0.3
-  min_group_matched: 0.5
+pattern_rule:
+  upper_bound: 0.3
+  lower_bound: 0.5
 evaluation:
   test_fraction: 0.2
   seed: airkg-2026
@@ -70,14 +70,16 @@ evaluation:
   lenient_predicates: [broadMatch, relatedMatch]
 judge:
   provider: anthropic
-  systems_provider: answers
-  systems: true
+  workflows_provider: answers
+  workflows: true
   max_tokens: 16000
   audit_seed: airkg-2026
-  system_audit_count: 50
-  motif_audit_fraction: 0.25
-  motif_audit_min: 40
-  motif_audit_all_up_to: 60
+  workflow_audit_count: 20
+  workflow_audit_pilot: 5
+  workflow_audit_pilot_calibrates: true
+  pattern_audit_fraction: 0.25
+  pattern_audit_min: 40
+  pattern_audit_all_up_to: 60
 review:
   min_reviewers: 1
   threshold: 2/3
@@ -86,17 +88,17 @@ paths:
   incidents: ../../staging/incidents/incidents.csv
   risks: ../../staging/risks/risks.csv
   crosswalks: ../../staging/crosswalks/crosswalks.csv
-  prompt_profile: prompts/extract_profile.md
-  prompt_abstract: prompts/abstract_motif.md
-  schema_profile: schema/profile.schema.json
-  schema_motif: schema/motif.schema.json
-  prompt_judge_system: prompts/judge_system.md
-  prompt_judge_motif: prompts/judge_motif.md
-  schema_judge_system: schema/judge_system.schema.json
-  schema_judge_motif: schema/judge_motif.schema.json
+  prompt_extract: prompts/extract_workflow.md
+  prompt_abstract: prompts/abstract_pattern.md
+  schema_workflow: schema/workflow.schema.json
+  schema_pattern: schema/pattern.schema.json
+  prompt_judge_workflow: prompts/judge_workflow.md
+  prompt_judge_pattern: prompts/judge_pattern.md
+  schema_judge_workflow: schema/judge_workflow.schema.json
+  schema_judge_pattern: schema/judge_pattern.schema.json
   output_dir: output
   cache_dir: cache
-  accepted_dir: ../../staging/motifs
+  accepted_dir: ../../staging/patterns
 
 pricing:
   deepseek-v4-flash: {input: 0.15, output: 0.60}
@@ -107,5 +109,5 @@ pricing:
 
 estimate:
   chars_per_token: 3.5
-  answer_tokens_per_call: {profile: 900, abstract: 1200, judge: 900}
+  answer_tokens_per_call: {extract: 900, abstract: 1200, judge: 900}
   thinking_tokens_per_call: {low: 300, medium: 1500, high: 3500, xhigh: 7000, max: 12000}

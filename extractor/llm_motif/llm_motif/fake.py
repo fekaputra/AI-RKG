@@ -5,7 +5,7 @@ import re
 from llm_mitigation.providers import Provider, ProviderResult, get_provider as _get_provider
 
 
-class FakeMotifProvider(Provider):
+class FakePatternProvider(Provider):
     name = "fake"
     def __init__(self, cfg: dict | None = None, responses: list[str] | None = None):
         self.responses, self.calls = list(responses or []), 0
@@ -30,8 +30,8 @@ class FakeMotifProvider(Provider):
             classes = p["elements"]["items"]["properties"]["class"]["enum"]
             data, model, proc = (self._pick(classes, ["Data"]), self._pick(classes, ["LLM", "Model"]),
                                  self._pick(classes, ["Infer", "Process"]))
-            motif = "support" in p
-            ids = ["m1", "m2", "m3", "m4"] if motif else ["e1", "e2", "e3", "e4"]
+            pattern = "support" in p
+            ids = ["m1", "m2", "m3", "m4"] if pattern else ["e1", "e2", "e3", "e4"]
             elements = [{"id": ids[0], "class": data, "extra_classes": []},
                         {"id": ids[1], "class": model, "extra_classes": []},
                         {"id": ids[2], "class": proc, "extra_classes": []},
@@ -39,10 +39,10 @@ class FakeMotifProvider(Provider):
             flows = [{"from": ids[2], "relation": "uses", "to": ids[0]}, {"from": ids[2], "relation": "uses", "to": ids[1]},
                      {"from": ids[2], "relation": "produces", "to": ids[3]}]
             if "Agent" in classes:
-                ids.append("m5" if motif else "e5")
+                ids.append("m5" if pattern else "e5")
                 elements.append({"id": ids[4], "class": "Agent", "extra_classes": []})
                 flows.append({"from": ids[4], "relation": "participatedIn", "to": ids[2]})
-            if motif:
+            if pattern:
                 for e, label in zip(elements, ["input data", "model", "inference", "output data", "human operator"]):
                     e.update({"label": label, "rationale": "Fake class reason."})
                 risks, contexts = p["risk_id"]["enum"], []
@@ -52,7 +52,7 @@ class FakeMotifProvider(Provider):
                                  "rationale": "Fake context reason."}]
                     used = re.search(r"- risk: (\S+) \(choose a different risk\)", user)
                     risks = [r for r in risks if not used or r != used[1]] or risks
-                ans = {"name": "Fake motif", "description": "Fake description.", "risk_id": risks[0],
+                ans = {"name": "Fake pattern", "description": "Fake description.", "risk_id": risks[0],
                        "elements": elements, "flows": flows, "contexts": contexts, "manifests_at": [ids[3]],
                        "support": list(p["support"]["items"]["enum"]), "confidence": "medium", "issues": [],
                        "generalisation_rationale": "Fake generalisation.", "manifests_rationale": "Fake location."}
@@ -85,5 +85,5 @@ def get_provider(cfg: dict) -> Provider:
         from .judge import AnswersProvider
         return AnswersProvider(cfg)
     if cfg["provider"] == "fake" and not cfg.get("replay"):
-        return FakeMotifProvider(cfg)
+        return FakePatternProvider(cfg)
     return _get_provider(cfg)   
