@@ -44,6 +44,11 @@ group:
   application_min_support: 8    
   application_context_classes: [Domain, Task, DeploymentEnvironment, AutonomyLevel, RegulatoryContext]
   max_profiles_per_call: 8
+  signature:                    # flow-signature grouping (llm_motif/signature.py), docs/grouping_redesign.md 6.6
+    anchors: [Train, Engineer, Generate, Infer, Transform, Process, Model, Agent, Data]   # BEAM, most specific first
+    markers: [PersonalData, ConfidentialData, GenerativeModel, PretrainedModel, AIAgent, ToolInvocation, Retrieval]
+    marker_aliases: {SystemPrompt: ConfidentialData, Credential: ConfidentialData, LLM: GenerativeModel}   # until ConfidentialData exists; LLM is under NeuralNetwork, not GenerativeModel
+    max_share: 0.3              # a structure shared by more than this share of profiles is too generic to send
 
 affects:
   min_support: 5            

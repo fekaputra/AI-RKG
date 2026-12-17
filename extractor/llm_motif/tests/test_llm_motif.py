@@ -58,7 +58,10 @@ def test_ontology_check_rejects_wrong_domain_and_range(vocab):
                       {"from": "e2", "relation": "produces", "to": "e4"}],
             "contexts": [TASK], "failure_point": "e2"}
     assert check_structure(good, vocab, "failure_point") == []
-    assert any("no Task value" in e for e in check_structure(dict(good, contexts=[]), vocab, "failure_point"))
+    assert check_structure(dict(good, contexts=[]), vocab, "failure_point") == []  # Task is optional
+    assert any("2 Task values" in e for e in check_structure(dict(good, contexts=[TASK, TASK]), vocab, "failure_point"))
+    edu = {"class": "Domain", "existing": "education", "value": "", "broader": "", "rationale": ""}
+    assert check_structure(dict(good, contexts=[TASK, edu, edu]), vocab, "failure_point") == []  # one value, two branches
 
 
 def test_structure_follows_boxology(vocab):
@@ -1241,3 +1244,61 @@ def test_stakeholder_grouping_nodes_are_not_values(vocab):
     assert any("grouping node" in e for e in check_structure(a, vocab, "failure_point"))
     a["affected_stakeholders"] = [{"existing": "consumer", "value": "", "evidence": "", "rationale": ""}]
     assert check_structure(a, vocab, "failure_point") == []
+
+
+def test_merge_twins_collapses_same_type_inputs():
+    from llm_motif.graph_pattern import Graph, canon, merge_twins
+    # Infer(2) uses two Data[PersonalData] inputs (0, 1) and a Model (3), produces Data (4)
+    two = Graph(["Data[PersonalData]", "Data[PersonalData]", "Infer", "Model", "Data"],
+                {(2, "uses", 0), (2, "uses", 1), (2, "uses", 3), (2, "produces", 4)})
+    one = Graph(["Data[PersonalData]", "Infer", "Model", "Data"], {(1, "uses", 0), (1, "uses", 2), (1, "produces", 3)})
+    m = merge_twins(two)
+    assert canon(m.labels, m.edges) == canon(one.labels, one.edges)
+    # different labels, or inputs of different steps, are not twins
+    mixed = Graph(["Data[PersonalData]", "Data", "Infer", "Model", "Data"],
+                  {(2, "uses", 0), (2, "uses", 1), (2, "uses", 3), (2, "produces", 4)})
+    assert len(merge_twins(mixed).labels) == 5
+
+
+def test_value_names_filled_for_cached_answers_too(vocab, tmp_path):
+    """check_structure runs on fresh answers only; the names must not depend on whether the answer
+    came from the API or the cache (aiid-238 lost "Profiling and Scoring of People" on replay)."""
+    import json as _json
+    from llm_mitigation.providers import Provider, ProviderResult
+    from llm_mitigation.run import Cache
+    from llm_motif.core import normalise_answer
+
+    answer = {"contexts": [{"class": "Task", "existing": "content_generation", "value": ""}],
+              "affected_stakeholders": [{"existing": "ai_customer", "value": ""}]}
+
+    class Once(Provider):
+        calls = 0
+
+        def complete(self, system, user, schema):
+            Once.calls += 1
+            return ProviderResult(text=_json.dumps(answer), model_version="m")
+
+    cfg = {"provider": "fake", "model": "m", "effort": None, "max_tokens": 10}
+    schema = {"type": "object"}
+    run = lambda: stages.call(cfg, Once(), Cache(tmp_path), "s", "u", schema, lambda d: [], "t", log=lambda *_: None,
+                              normalise=lambda d: normalise_answer(d, vocab))
+    fresh, _, r1 = run()
+    cached, _, r2 = run()
+    assert (r1["answer_source"], r2["answer_source"], Once.calls) == ("api", "cache", 1)
+    assert fresh == cached
+    assert cached["affected_stakeholders"][0]["value"] == "AI Customer"
+    assert cached["contexts"][0]["value"] not in ("", None)
+
+
+def test_raw_profiles_written_before_normalisation(cfg, vocab):
+    """raw_profiles.jsonl keeps each answer exactly as the model returned it, fresh or cached."""
+    import json as _json
+    for _ in range(2):  # first run calls the provider, second replays from the cache
+        stages.run_profiles(cfg, FakeMotifProvider(), vocab, log=lambda *_: None)
+        raws = [_json.loads(l) for l in out_file(cfg, "raw_profiles.jsonl").read_text(encoding="utf-8").splitlines()]
+        profs = [_json.loads(l) for l in out_file(cfg, "profiles.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert [r["incident_id"] for r in raws] == [p["incident_id"] for p in profs]
+        for r in raws:
+            assert isinstance(r["raw_answer"], dict) and "elements" in r["raw_answer"]
+    assert {r["answer_source"] for r in raws} == {"cache"}
+
