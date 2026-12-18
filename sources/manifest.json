@@ -15,8 +15,8 @@
   },
   "avid": {
     "commit": "8eda5f4e6f74a3738eb980b795c4f813c6e52ca8",
-    "fetched": "2026-11-30",
-    "files_sha256": "95aa320144940c4cf2f5345220f1157a492c87fdac2edff8f814051d29f8c645",
+    "fetched": "2026-12-16",
+    "files_sha256": "0f89ec97d9924aa00cb62263f85fc9e1ae9939e220de56ee1d207dafdf089111",
     "n_files": 1785,
     "paths": [
       "vulnerabilities",
@@ -36,13 +36,13 @@
   },
   "dpv": {
     "commit": "c85ffacc97041b90a7a3afb3b6417f0b4d9fafbc",
-    "fetched": "2026-12-02",
+    "fetched": "2026-12-16",
     "files": {
-      "2.3/ai/ai.ttl": "0bf0b50b074cd18da989410cfe6d1d7fd7fee8062ea1fb6829d76e78c422de92",
-      "2.3/dpv/dpv.ttl": "3c89b43a61da5021b9b53c4032f9cf7d2ebdfa4bc43c857574c869ca99d2db46",
-      "2.3/legal/eu/aiact/eu-aiact.ttl": "bd9b5534e313c72170b7a6bab4d74f0bd7a9aab135064cdc6e8a29d0dd038639",
-      "2.3/legal/eu/legal-eu.ttl": "5675c2917ae0a0ad374941186fd422b6419b41806cc469870e47e1fb90476701",
-      "2.3/tech/tech.ttl": "4d65efcd4780ecce70aa1af10b13cefe397adf4c8d6d4071c6b0fa6f861891b3"
+      "2.3/ai/ai.ttl": "796070d3570c5d00b14878fe9c2d728c4098500993b8bb4433db0568c484afff",
+      "2.3/dpv/dpv.ttl": "97bc7ce1a4544d39b9e480eeb7990693bee1155fb094f3dd50b9eb1d0c0d578f",
+      "2.3/legal/eu/aiact/eu-aiact.ttl": "be3dae8aa9ef297df5dca470785182ece3d0aac7c4d775581f51fd1af6eaaa76",
+      "2.3/legal/eu/legal-eu.ttl": "33d96abcba7724d1758863b5797b86866e3ac44ee80971e02b31777f333d6f72",
+      "2.3/tech/tech.ttl": "a9d09590fce70e859f744f86f2a903e34dc74dbeb79ed77e4b7fdcb80eeab356"
     },
     "local": "sources/_clones/dpv/",
     "url": "https://github.com/w3c/dpv.git",
@@ -63,17 +63,17 @@
   "nexus": {
     "commit": "54fcc4e935150004dfec483d32387a58225e09ba",
     "commit_date": "2026-11-16",
-    "fetched": "2026-11-30",
+    "fetched": "2026-12-16",
     "files": {
-      "knowledge_graph/mit_ai_risk_mitigation_data.yaml": "fcf05c50a4ed517d83fe6da5f358a6a392579cef0b4eee761cba7ceceb20d4d5",
-      "knowledge_graph/mit_ai_risk_repository_data.yaml": "03fdb44c3da8db8f3a7e845f85c9fff5db11a4eff9a47bdc6760ede5d9c5c054",
-      "knowledge_graph/mit_ai_risk_repository_data_controls.yaml": "215b4abeeb3b6f21478780b6d7c92be480adb5fad2dfbac389e23eccda8a8492",
-      "knowledge_graph/owasp_llm_2.0_data.yaml": "2fa5bea2e89833b4943d26730b4e5832301bf2e941e211cdd5d0d7c1f50f0963",
-      "knowledge_graph/risk_atlas_data.yaml": "ac22bdda29db726ebcd86fd26fb5ba30c7cfb3766ae82d22167b48c5822f31c7",
-      "mappings/ibm2ibm.tsv": "d79fadc05d2699ff0abd3b9fa91ab64cb0c10f0f061271fd8e9cec528448a743",
-      "mappings/ibm2owasp.tsv": "1550e96f69af4ce67bf3c948d65e6fe3decc52ae8c21360dbea901330c2323c8",
-      "mappings/mit-ai-risk-repository_ibm-risk-atlas.tsv": "0f87bf0fc85b244e18cd57c26fc826b776bebfa81bfc23fba1680144e6c0397f",
-      "mappings/mit_ai_risk_mitigation_mappings.tsv": "589b6a314c71c352f67966e4eee21091b5bc50b63c2f6590481a887f697b9577"
+      "knowledge_graph/mit_ai_risk_mitigation_data.yaml": "92bdb6e55bedb398861f3135c61be9aaf8efae9ed4960c9228095d7e02b75179",
+      "knowledge_graph/mit_ai_risk_repository_data.yaml": "4c42bcaa442f778747309d4ad676cc7d7144dc9b876244415e1f7f306584c3d4",
+      "knowledge_graph/mit_ai_risk_repository_data_controls.yaml": "ff4d6cbf4daa49d65226a4fb2668f63dd1a6312018c6e8344c70b822ed050621",
+      "knowledge_graph/owasp_llm_2.0_data.yaml": "72352eeeebc9f0706906b970272411496ff12e880077d24b23ac0e616b62cd78",
+      "knowledge_graph/risk_atlas_data.yaml": "0f32a3d661894660c375a18f117a9f1fbb1250ee8451f0da8a0dcc66e44caf40",
+      "mappings/ibm2ibm.tsv": "0ab842d8645a3ad1bf37b9f8ade8eb9f8b767c827d7138fbff870cbf43cea98a",
+      "mappings/ibm2owasp.tsv": "706498e0dfc033a133ad570d76512e940990126feeba180159f4f63a528e3b5c",
+      "mappings/mit-ai-risk-repository_ibm-risk-atlas.tsv": "c1fb67713e923d31327e85336684974d2cdaf8792a94dc2393e87a09d0e0320b",
+      "mappings/mit_ai_risk_mitigation_mappings.tsv": "963651a7efac7b1c8505020bd56084d76bcd284ce7f0f92210b8fd45af88baab"
     },
     "path": "src/ai_atlas_nexus/data/",
     "url": "https://github.com/IBM/ai-atlas-nexus.git"

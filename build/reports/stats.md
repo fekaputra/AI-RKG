@@ -1,6 +1,6 @@
 # AIRiMO-KG: statistics
 
-Computed from sources fetched 2026-11-30, Nexus commit `54fcc4e935150004dfec483d32387a58225e09ba`.
+Computed from sources fetched 2026-12-16, Nexus commit `54fcc4e935150004dfec483d32387a58225e09ba`.
 Merged graph: `build/airkg-core-kg.ttl`, 16038 triples.
 
 ## Individuals per class (asserted `rdf:type`)
@@ -96,4 +96,4 @@ Mitigation→risk links (`ak:mitigates`):
 
 ## Validation
 
-**PASS** — 0 errors, 1 warnings. (details: `build/reports/validation.md`).
+**PASS** — 0 errors, 0 warnings. (details: `build/reports/validation.md`).

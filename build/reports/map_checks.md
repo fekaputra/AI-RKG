@@ -1,6 +1,6 @@
 # Mapping checks
 
-Computed from sources fetched 2026-11-30, Nexus commit `54fcc4e935150004dfec483d32387a58225e09ba`.
+Computed from sources fetched 2026-12-16, Nexus commit `54fcc4e935150004dfec483d32387a58225e09ba`.
 
 | Mapping | Triples |
 |---|---|
