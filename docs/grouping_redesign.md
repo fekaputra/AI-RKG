@@ -831,6 +831,33 @@ Still open:
     Ikhsan's code. The prompt and validator changes of section 8.1 were made for this run and
     need his review.
 
+## 9a. Markers for AIRISP (design, 2026-12-17; not yet coded)
+
+The upstream ontology AIRISP (`profile_kg/ontology/airisp/`) removes several classes the markers used. The anchors stay
+the same (Train, Engineer, Generate, Infer, Transform, Process, Model, Agent, Data); the markers become:
+
+| Anchor | Marker | Source under AIRISP |
+|---|---|---|
+| Data | PersonalData > SensitivePersonalData > SpecialCategoryPersonalData | AIRISP classes; an element gets only its most specific one |
+| Data | ConfidentialData | derived from the old classes SystemPrompt and Credential (not in AIRISP) |
+| Model | GenerativeModel | derived: the model is an LLM, or the system has a generation Capability or `generation_*` Task and the model is used by an Infer that produces data |
+| Model | PretrainedModel | derived from the old class PretrainedModel (not in AIRISP; TrainedModel means "results from training", which fits almost every learned model) |
+| Transform | ToolInvocation, Retrieval | derived from the old classes (not in AIRISP) |
+| Agent | AIAgent | agent classification (not in AIRISP) |
+
+PretrainedModel stays (decided 2026-12-17), derived from the old class. AIRISP's Model classes are used as they
+are; no restructuring of the Model branch is proposed.
+
+**Subsumption (decided 2026-12-17).** A more specific marker also matches a broader one in containment:
+a workflow with `Data[SpecialCategoryPersonalData]` contains the patterns with `Data[SensitivePersonalData]`,
+`Data[PersonalData]` and `Data`. Code change: `signature._general` must also replace a marker by each of its
+broader markers (from a `marker_parents` setting), in addition to dropping markers.
+
+On the integrated profiles, with the old contexts as a stand-in for the AIRISP ones, 2,310 of 2,501 lifted workflows
+would stay identical with PretrainedModel dropped; with it kept, the remaining differences come from the derived
+GenerativeModel only. About 205
+profiles hold a sensitive or special-category element and form more specific patterns.
+
 ## 10. Files referred to
 
 | What | Where |

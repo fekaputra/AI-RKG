@@ -23,7 +23,7 @@ for g in G:
     dfn=len(s['defined_by'].split()); explicit=g.get('basis')=='defining'
     share=n/(dfn if explicit else m); base=named[g['risk_id']]/N
     rows.append(dict(b=g['branch'][:2].upper(),sys=g['system'],desc=s['description'],mem=m,defn=len(s['defined_by'].split()),
-        par=s['parents'],exids=g['explicit_incidents'].split(),allids=sorted(set(g['incidents'].split())|set(g['explicit_incidents'].split())),sup=int(g.get('members_naming_risk') or n),ex=explicit,risk=g['risk_id'],name=R[g['risk_id']]['name'],cat=R[g['risk_id']]['catalogue'],n=n,
+        par=s['parents'],exids=g['explicit_incidents'].split(),allids=sorted(set(g['incidents'].split())|set(g['explicit_incidents'].split())),sup=int(g.get('members_naming_risk') or n),ex=explicit,risk=g['risk_id'],name=R[g['risk_id']]['name'],url=R[g['risk_id']]['source_url'],unote=R[g['risk_id']]['source_url_note'],cat=R[g['risk_id']]['catalogue'],n=n,
         share=round(share,3),lift=round(share/base,2),inc=g['incidents']))
 for r in rows:
     r['exn'] = len(r['exids']); r['con'] = r['sup'] - r['exn']

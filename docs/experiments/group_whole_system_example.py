@@ -37,7 +37,8 @@ from llm_motif.whole_system import BRANCHES, describe, whole_system_groups  # no
 EXPLICIT = "--explicit" in sys.argv
 ALL_EXPLICIT_RISKS = "--all-explicit-risks" in sys.argv  # keep every risk an explicit incident names
 AGENT_KINDS = "--no-agent-kinds" not in sys.argv
-sys.argv = [a for a in sys.argv if a not in ("--explicit", "--all-explicit-risks", "--no-agent-kinds")]
+AIRISP = "--airisp" in sys.argv  # AIRISP-typed profiles: AIRISP vocabulary, markers and Capability (profile_kg/airisp_grouping.py)
+sys.argv = [a for a in sys.argv if a not in ("--explicit", "--all-explicit-risks", "--no-agent-kinds", "--airisp")]
 OUT = ROOT / (sys.argv[2] if len(sys.argv) > 2 else "docs/experiments/group_whole_system")
 MIN_SUPPORT = int(sys.argv[3]) if len(sys.argv) > 3 else 3  # optional third argument
 FOCUS = "aiid-1014"
@@ -67,7 +68,17 @@ else:
 no_ai = sorted(i for i, p in profiles.items() if (p["answer"].get("no_ai_system") or "").strip())
 if no_ai:  # empty workflows define no pattern (whole_system skips empty descriptions); listed, not lost
     print(f"no AI system described ({len(no_ai)}, left out of the patterns): {' '.join(no_ai)}")
-res = whole_system_groups(list(profiles.values()), Vocab(), cfg["group"].get("signature"), MIN_SUPPORT,
+if AIRISP:
+    sys.path.insert(0, str(ROOT / "profile_kg"))
+    import airisp_grouping as ag  # noqa: E402
+    vocab = ag.vocab()
+    model_classes = {c for c in vocab.element_classes if "Model" in vocab.class_chain(c)}
+    profiles = {i: ag.prepare(p, model_classes) for i, p in profiles.items()}
+    settings, dims = ag.SETTINGS, ag.DIMENSIONS
+    print(f"AIRISP: model classes {sorted(model_classes)}; dimensions {dims}")
+else:
+    vocab, settings, dims = Vocab(), cfg["group"].get("signature"), None
+res = whole_system_groups(list(profiles.values()), vocab, settings, MIN_SUPPORT, dimensions=dims,
                           explicit=EXPLICIT, risk_support=1 if ALL_EXPLICIT_RISKS else None)
 ctx = res["contextualiser"]
 
@@ -134,6 +145,10 @@ def provenance(profiles_path: Path, ids: set[str]) -> dict:
     import collections
     import datetime as dt
     raw_file = profiles_path.parent / "raw_profiles.jsonl"
+    manifest_file = profiles_path.parent / "MANIFEST.json"
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() else {}
+    if not raw_file.exists() and manifest.get("source_version"):  # a re-typed version: answers come from its source
+        raw_file = ROOT / manifest["source_version"].split()[0] / "raw_profiles.jsonl"
     raw = {}
     if raw_file.exists():
         for line in raw_file.read_text(encoding="utf-8").splitlines():
@@ -173,6 +188,9 @@ def provenance(profiles_path: Path, ids: set[str]) -> dict:
         "answers_by_hour": dict(sorted(hours.items())),
         "answers_without_cache_match": unmatched,
         "grouping_built": fmt(dt.datetime.now().astimezone()),
+        "ontology": manifest.get("ontology"),
+        "retype": ({k: manifest["retype"][k] for k in ("model", "effort", "cost_usd_config_prices")}
+                   if manifest.get("retype") else None),
         "integration": ({"runs": len(caches), "tiers": dict(collections.Counter(m["integration"]["tier"] for m in meta)),
                          "decided_by": dict(collections.Counter(m["integration"]["decided_by"] for m in meta))}
                         if meta and all("integration" in m for m in meta) else None),
