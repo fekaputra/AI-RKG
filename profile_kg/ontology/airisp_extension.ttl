@@ -1,7 +1,8 @@
 # Draft extension of AIRISP: cases (incidents, assessments, designs), risk findings, pattern statistics
 # and the classes behind the grouping markers. Proposed for AIRISP upstream; until then used by profile_kg.
 # Corrections to existing AIRISP terms are in airisp_patches.ttl (applied first).
-# Design discussion: 2026-12-17/18 (AISystem one per source, one AIWorkflow per system, findings with a status).
+# Design discussion: 2026-12-17/18 (AISystem one per source, one AIWorkflow per system). No finding status: how a
+# finding is known follows from its case type (incident: happened; assessment: shown; design: expected).
 
 @prefix airisp: <https://w3id.org/airisp#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -40,26 +41,12 @@ airisp:date a owl:DatatypeProperty ;
 
 airisp:RiskFinding a owl:Class ;
     rdfs:comment "One risk found in one case, with where it shows (manifestsAt) and whom it affects (affects)."@en ;
-    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty airisp:ofRisk ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
-                    [ a owl:Restriction ; owl:onProperty airisp:hasFindingStatus ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
-
-airisp:FindingStatus a owl:Class ;
-    rdfs:comment "How a risk finding is known."@en .
-airisp:materialised a airisp:FindingStatus ; airisp:name "Materialised" ;
-    airisp:description "The risk happened: harm or near-harm." .
-airisp:demonstrated a airisp:FindingStatus ; airisp:name "Demonstrated" ;
-    airisp:description "A test or evaluation showed the risk." .
-airisp:estimated a airisp:FindingStatus ; airisp:name "Estimated" ;
-    airisp:description "The risk is judged likely for an existing system, by an assessor or from a risk pattern." .
-airisp:anticipated a airisp:FindingStatus ; airisp:name "Anticipated" ;
-    airisp:description "The risk is expected for a planned system." .
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty airisp:ofRisk ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
 
 airisp:hasRiskFinding a owl:ObjectProperty ;
     rdfs:domain airisp:AISystemCase ; rdfs:range airisp:RiskFinding .
 airisp:ofRisk a owl:ObjectProperty ;
     rdfs:domain airisp:RiskFinding ; rdfs:range airisp:Risk .
-airisp:hasFindingStatus a owl:ObjectProperty ;
-    rdfs:domain airisp:RiskFinding ; rdfs:range airisp:FindingStatus .
 airisp:addressedBy a owl:ObjectProperty ;
     rdfs:domain airisp:RiskFinding ; rdfs:range airisp:Mitigation ;
     rdfs:comment "A mitigation that addresses this finding in this case: planned for a design, recommended or in place for an assessment or incident."@en .
@@ -72,7 +59,7 @@ airisp:manifestsAt rdfs:domain [ a owl:Class ; owl:unionOf ( airisp:RiskPattern 
 airisp:affects rdfs:domain [ a owl:Class ; owl:unionOf ( airisp:Risk airisp:RiskFinding ) ] .
 
 # Provenance uses PROV-O: a finding prov:wasDerivedFrom the RiskPattern that predicted it; a RiskPattern
-# prov:wasDerivedFrom the findings it was learned from (materialised or demonstrated only).
+# prov:wasDerivedFrom the findings it was learned from (of incidents and assessments only).
 
 # ---------------------------------------------------------------- risk pattern statistics
 

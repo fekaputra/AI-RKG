@@ -14,6 +14,7 @@ Numbers were checked against the data on 2026-12-18. Commands run from the repo 
 | 1d | Alignment to the AIRISP release | `profile_kg/retype.py` | Haiku 5.5 |
 | 2 | Pattern mining | `profile_kg/pattern_shapes.py` (`grouping`, `pattern_render.export_data`) | none |
 | 3 | RDF and shapes | `profile_kg/flatten.py`, `map.py`, `pattern_shapes.py --all` | none |
+| 3b | The KG: ontology layer + cases + patterns in one graph | `profile_kg/build_kg.py` | none |
 | 4 | Choosing shapes to run | `profile_kg/select_shapes.py`, `profile_kg/shapes_page/` | none |
 
 Only step 1 calls models (1b to 1d), and every answer is cached (see Reproducibility); steps 0 and 2 to 4 are
@@ -137,8 +138,8 @@ Inside `pattern_shapes.py` (step 3): `grouping()` and `pattern_render.export_dat
 ```
 
 - `flatten.py` makes every IRI (base `https://w3id.org/airisp/data/`, placeholder) and applies every rule;
-  `mappings/profiles.rml.ttl` says which column becomes which triple. AIID records become `AIIncident` with
-  findings `materialised`, AVID records `AISystemAssessment` with findings `demonstrated`. Profiles without
+  `mappings/profiles.rml.ttl` says which column becomes which triple. AIID records become `AIIncident`, AVID
+  records `AISystemAssessment`; a finding has no status of its own (the case type says how it is known). Profiles without
   elements are skipped (`tables/skipped.csv`: 4, e.g. false claims of using AI).
 - `map.py` validates the cases with AIRISP's shapes plus the extension shapes (`validation.txt`).
 - Result: 2,497 cases (1,831 incidents, 666 assessments), 6,443 findings of 123 risks, 185,961 triples, conforms.
@@ -149,6 +150,18 @@ Inside `pattern_shapes.py` (step 3): `grouping()` and `pattern_render.export_dat
 - Severity: `sh:Warning` for specific pairs, `sh:Info` for the rest (the paper's table shows only the warning).
 - One shape, with its check: `pattern_shapes.py --pattern=CO-265 --risk=atlas-nonconsensual-use --check`
   flags exactly its 8 member systems among the 2,497.
+
+### 3b. The KG
+
+```
+.venv/bin/python -I profile_kg/build_kg.py [--validate]   # -> data/kg/airisp-kg.nt, instances.nt, stats.md, MANIFEST.json
+```
+
+AIRISP-KG is built here, separately from the repository's main build (`scripts/`, `make`, `build/`), and uses
+none of its data: the ontology layer (AIRISP snapshot, patches, extension, BEAM alignment), `cases.nt` and
+`patterns.ttl` go into one sorted N-Triples file. `stats.md` lists triples per part, instances per class and
+dangling IRIs; `--validate` runs the integrity shapes (AIRISP's and the extension's) on the whole KG; AIRISP's
+`PatternDetectionShape` is left out, since it would match all 12,064 patterns against all 2,497 systems.
 
 ## 4. Choosing which shapes to run
 

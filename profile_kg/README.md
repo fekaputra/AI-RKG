@@ -20,7 +20,7 @@ Files: `profiles.jsonl`, `agent_kinds.csv`, `selection.csv` (why each incident i
 ## Open design decisions
 
 1. Incident node: decided (draft) — `AIIncident` ⊑ `AISystemCase`, see the AIRISP section below.
-2. Incident-risk link: decided (draft) — a `RiskFinding` per case and risk, with status and confidence.
+2. Incident-risk link: decided (draft) — a `RiskFinding` per case and risk, with confidence (no status: the case type says how it is known).
 3. Failure point and stakeholders: decided (draft) — `manifestsAt` and `affects` on the finding.
 4. AIAgent: decided (draft) — `AIAgent` ⊑ `Agent` in the extension.
 5. New context values: none in the re-typed profiles (existing values only); gaps listed for upstream.
@@ -45,12 +45,11 @@ The proposals are guesses from the definitions; upstream has no explicit mapping
   stakeholders), and the inference kinds ContentGeneration, Prediction, Planning, Ranking, Guardrail ⊑ Infer.
 - `ontology/airisp_extension.ttl` (+ `airisp_extension_shapes.ttl`): new terms, proposed upstream.
   Cases: `AISystemCase` with `AIIncident` (AIID), `AISystemAssessment` (AVID) and `AISystemDesign`, each
-  `concerns` one `AISystem` (the system as that case describes it). `RiskFinding` per case and risk, with a
-  `FindingStatus` (materialised for incidents, demonstrated or estimated for assessments, anticipated for
-  designs), `manifestsAt`, `affects`, `confidence`, `addressedBy` (a Mitigation). RiskPattern statistics
+  `concerns` one `AISystem` (the system as that case describes it). `RiskFinding` per case and risk, with
+  `manifestsAt`, `affects`, `confidence`, `addressedBy` (a Mitigation). RiskPattern statistics
   (`support`, `explicitSupport`, `share`, `lift`). The classes behind the grouping markers (GenerativeModel,
   PretrainedModel, ConfidentialData, ToolInvocation, Retrieval, AIAgent). Patterns are learned only from
-  materialised and demonstrated findings; provenance with PROV-O.
+  the findings of incidents and assessments; provenance with PROV-O.
 - `ontology/examples/cases_example.ttl`: aiid-1014 (incident), AVID-2026-R0622 (assessment), the pattern
   CO-271 and a design it is applied to. `validate_example.py` validates it with both shape sets and prints the
   patterns AIRISP's PatternDetectionShape finds (CO-271 matches the incident and the design).
