@@ -539,7 +539,7 @@ airisp:Generate rdf:type owl:Class ;
 ###  https://w3id.org/airisp#GenerativeModel
 airisp:GenerativeModel rdf:type owl:Class ;
                        rdfs:subClassOf airisp:Model ;
-                       rdfs:comment "A model that produces new content. An LLM used for generation is one."@en .
+                       rdfs:comment "A model that produces new content. Every LLM is one."@en .
 
 
 ###  https://w3id.org/airisp#Guardrail
@@ -555,7 +555,8 @@ airisp:Infer rdf:type owl:Class ;
 
 ###  https://w3id.org/airisp#LLM
 airisp:LLM rdf:type owl:Class ;
-     rdfs:subClassOf airisp:NeuralNetwork .
+     rdfs:subClassOf airisp:GenerativeModel ,
+                     airisp:NeuralNetwork .
 
 
 ###  https://w3id.org/airisp#LifecycleStage
