@@ -1,0 +1,111 @@
+# RML mapping: flattened profile tables (profile_kg/flatten.py) to AIRISP instances.
+# TABLES/ is replaced by the tables folder of a run (profile_kg/map.py). All IRIs are built by flatten.py,
+# so this mapping only states which column becomes which triple.
+
+@prefix rr:     <http://www.w3.org/ns/r2rml#> .
+@prefix rml:    <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql:     <http://semweb.mmlab.be/ns/ql#> .
+@prefix airisp: <https://w3id.org/airisp#> .
+@prefix beam:   <http://w3id.org/beam/core#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@base <https://w3id.org/airisp/mapping/profiles#> .
+
+<#Case>
+  rml:logicalSource [ rml:source "TABLES/cases.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "case" ; rr:termType rr:IRI ; rr:class airisp:AISystemCase ] ;
+  rr:predicateObjectMap
+    [ rr:predicate rdf:type ;          rr:objectMap [ rml:reference "class" ; rr:termType rr:IRI ] ] ,
+    [ rr:predicate airisp:identifier ; rr:objectMap [ rml:reference "identifier" ; rr:datatype xsd:string ] ] ,
+    [ rr:predicate airisp:name ;       rr:objectMap [ rml:reference "name" ; rr:datatype xsd:string ] ] ,
+    [ rr:predicate rdfs:label ;        rr:objectMap [ rml:reference "name" ; rr:language "en" ] ] ,
+    [ rr:predicate airisp:date ;       rr:objectMap [ rml:reference "date" ; rr:datatype xsd:date ] ] ,
+    [ rr:predicate airisp:source ;     rr:objectMap [ rml:reference "source" ; rr:datatype xsd:anyURI ] ] ,
+    [ rr:predicate dct:license ;       rr:objectMap [ rml:reference "license" ; rr:termType rr:IRI ] ] ,
+    [ rr:predicate airisp:concerns ;   rr:objectMap [ rml:reference "system" ; rr:termType rr:IRI ] ] .
+
+<#CaseActivity>
+  rml:logicalSource [ rml:source "TABLES/case_activities.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "case" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate prov:wasGeneratedBy ; rr:objectMap [ rml:reference "activity" ; rr:termType rr:IRI ] ] .
+
+<#Activity>
+  rml:logicalSource [ rml:source "TABLES/activities.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "activity" ; rr:termType rr:IRI ; rr:class prov:Activity ] ;
+  rr:predicateObjectMap [ rr:predicate rdfs:label ; rr:objectMap [ rml:reference "label" ; rr:language "en" ] ] .
+
+<#System>
+  rml:logicalSource [ rml:source "TABLES/systems.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "system" ; rr:termType rr:IRI ; rr:class airisp:AISystem ] ;
+  rr:predicateObjectMap [ rr:predicate airisp:hasWorkflow ; rr:objectMap [ rml:reference "workflow" ; rr:termType rr:IRI ] ] .
+
+<#Workflow>
+  rml:logicalSource [ rml:source "TABLES/systems.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "workflow" ; rr:termType rr:IRI ; rr:class airisp:AIWorkflow ] ;
+  rr:predicateObjectMap
+    [ rr:predicate airisp:isWorkflowOf ;             rr:objectMap [ rml:reference "system" ; rr:termType rr:IRI ] ] ,
+    [ rr:predicate airisp:hasArchitecturalContext ;  rr:objectMap [ rml:reference "architecture" ; rr:termType rr:IRI ] ] .
+
+<#Architecture>
+  rml:logicalSource [ rml:source "TABLES/systems.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "architecture" ; rr:termType rr:IRI ; rr:class airisp:ArchitecturalContext ] .
+
+<#SystemContext>
+  rml:logicalSource [ rml:source "TABLES/system_contexts.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "system" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicateMap [ rml:reference "property" ] ; rr:objectMap [ rml:reference "value" ; rr:termType rr:IRI ] ] .
+
+<#WorkflowContext>
+  rml:logicalSource [ rml:source "TABLES/workflow_contexts.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "workflow" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicateMap [ rml:reference "property" ] ; rr:objectMap [ rml:reference "value" ; rr:termType rr:IRI ] ] .
+
+<#Element>
+  rml:logicalSource [ rml:source "TABLES/elements.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "element" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap
+    [ rr:predicate airisp:name ;   rr:objectMap [ rml:reference "name" ; rr:datatype xsd:string ] ] ,
+    [ rr:predicate rdfs:label ;    rr:objectMap [ rml:reference "name" ; rr:language "en" ] ] ,
+    [ rr:predicate rdfs:comment ;  rr:objectMap [ rml:reference "evidence" ; rr:language "en" ] ] .
+
+<#ArchitectureElement>
+  rml:logicalSource [ rml:source "TABLES/elements.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "architecture" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate airisp:hasElement ; rr:objectMap [ rml:reference "element" ; rr:termType rr:IRI ] ] .
+
+<#ElementType>
+  rml:logicalSource [ rml:source "TABLES/element_types.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "element" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate rdf:type ; rr:objectMap [ rml:reference "class" ; rr:termType rr:IRI ] ] .
+
+<#Flow>
+  rml:logicalSource [ rml:source "TABLES/flows.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "source_element" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicateMap [ rml:reference "property" ] ; rr:objectMap [ rml:reference "target_element" ; rr:termType rr:IRI ] ] .
+
+<#Perform>
+  rml:logicalSource [ rml:source "TABLES/performs.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "element" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate beam:perform ; rr:objectMap [ rml:reference "task" ; rr:termType rr:IRI ] ] .
+
+<#Finding>
+  rml:logicalSource [ rml:source "TABLES/findings.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "finding" ; rr:termType rr:IRI ; rr:class airisp:RiskFinding ] ;
+  rr:predicateObjectMap
+    [ rr:predicate airisp:ofRisk ;           rr:objectMap [ rml:reference "risk" ; rr:termType rr:IRI ] ] ,
+    [ rr:predicate airisp:hasFindingStatus ; rr:objectMap [ rml:reference "status" ; rr:termType rr:IRI ] ] ,
+    [ rr:predicate airisp:confidence ;       rr:objectMap [ rml:reference "confidence" ; rr:datatype xsd:string ] ] ,
+    [ rr:predicate airisp:manifestsAt ;      rr:objectMap [ rml:reference "manifests_at" ; rr:termType rr:IRI ] ] .
+
+<#CaseFinding>
+  rml:logicalSource [ rml:source "TABLES/findings.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "case" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate airisp:hasRiskFinding ; rr:objectMap [ rml:reference "finding" ; rr:termType rr:IRI ] ] .
+
+<#FindingStakeholder>
+  rml:logicalSource [ rml:source "TABLES/finding_stakeholders.csv" ; rml:referenceFormulation ql:CSV ] ;
+  rr:subjectMap [ rml:reference "finding" ; rr:termType rr:IRI ] ;
+  rr:predicateObjectMap [ rr:predicate airisp:affects ; rr:objectMap [ rml:reference "stakeholder" ; rr:termType rr:IRI ] ] .

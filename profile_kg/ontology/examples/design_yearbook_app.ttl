@@ -1,0 +1,32 @@
+# A system under design (hypothetical): a yearbook app in which students restyle their class photos with a
+# generative image model. Used to test the generated risk-pattern shapes (profile_kg/pattern_shapes.py).
+# ex:yearbook-v1 is used by schools with pupils of all ages; ex:yearbook-v1-adults only at universities.
+@prefix airisp: <https://w3id.org/airisp#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <https://w3id.org/airisp/data/example/> .
+
+ex:design-yearbook-v1 a airisp:AISystemDesign ; airisp:concerns ex:yearbook-v1 ;
+    rdfs:label "Yearbook photo restyling app, design v1"@en .
+ex:yearbook-v1 a airisp:AISystem ; airisp:hasWorkflow ex:yearbook-v1-wf ;
+    airisp:hasCapability airisp:image_generation ; airisp:hasDomain airisp:education ;
+    airisp:hasDeploymentEnvironment airisp:virtual_environment ;
+    airisp:hasStakeholder airisp:student, airisp:child .
+ex:yearbook-v1-wf a airisp:AIWorkflow ; airisp:isWorkflowOf ex:yearbook-v1 ;
+    airisp:hasLifecycleStage airisp:operation ; airisp:hasTask airisp:generation_transformation_static_2d_image ;
+    airisp:hasArchitecturalContext ex:yearbook-v1-ac .
+ex:yearbook-v1-ac a airisp:ArchitecturalContext ;
+    airisp:hasElement ex:y-user, ex:y-photo, ex:y-restyle, ex:y-model, ex:y-result .
+ex:y-user a airisp:Agent ; rdfs:label "student uploading a class photo" ; airisp:participatedIn ex:y-restyle .
+ex:y-photo a airisp:Static2DImage, airisp:PersonalData ; rdfs:label "class photo showing classmates" .
+ex:y-model a airisp:LLM ; rdfs:label "multimodal LLM that edits images" .
+ex:y-restyle a airisp:ContentGeneration ; rdfs:label "restyle the photo from a text prompt" ;
+    airisp:uses ex:y-photo, ex:y-model ; airisp:produces ex:y-result .
+ex:y-result a airisp:Static2DImage, airisp:PersonalData ; rdfs:label "restyled photo of the classmates" .
+
+# The same design for universities: no children among the stakeholders.
+ex:yearbook-v1-adults a airisp:AISystem ; airisp:hasWorkflow ex:yearbook-v1-adults-wf ;
+    airisp:hasCapability airisp:image_generation ; airisp:hasDomain airisp:education ;
+    airisp:hasDeploymentEnvironment airisp:virtual_environment ; airisp:hasStakeholder airisp:student .
+ex:yearbook-v1-adults-wf a airisp:AIWorkflow ; airisp:isWorkflowOf ex:yearbook-v1-adults ;
+    airisp:hasLifecycleStage airisp:operation ; airisp:hasTask airisp:generation_transformation_static_2d_image ;
+    airisp:hasArchitecturalContext ex:yearbook-v1-ac .

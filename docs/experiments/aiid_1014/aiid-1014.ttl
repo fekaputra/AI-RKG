@@ -1,0 +1,54 @@
+@prefix ak: <http://example.org/airkg#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ak:education a ak:Domain .
+
+ak:image_generation a ak:Task .
+
+ak:virtual_environment a ak:DeploymentEnvironment .
+
+<http://example.org/airkg/system/aiid-1014> a ak:AISystem ;
+    ak:description "AI system described in incident aiid-1014. Extracted by an LLM from an incident report; not a verified architecture. Not reviewed." ;
+    ak:hasDeploymentEnvironment ak:virtual_environment ;
+    ak:hasDomain ak:education ;
+    ak:hasWorkflow <http://example.org/airkg/system/aiid-1014/workflow> ;
+    ak:name "AI-generated nude images of students (Malta)" ;
+    ak:source "https://incidentdatabase.ai/cite/1014/"^^xsd:anyURI ;
+    rdfs:comment "reported risk: atlas-nonconsensual-use (high)",
+        "reported risk: mit-ai-risk-subdomain-4.3 (high)" .
+
+<http://example.org/airkg/system/aiid-1014/architecture> a ak:ArchitecturalContext ;
+    ak:hasElement <http://example.org/airkg/system/aiid-1014/e1>,
+        <http://example.org/airkg/system/aiid-1014/e2>,
+        <http://example.org/airkg/system/aiid-1014/e3>,
+        <http://example.org/airkg/system/aiid-1014/e4>,
+        <http://example.org/airkg/system/aiid-1014/e5> .
+
+<http://example.org/airkg/system/aiid-1014/e5> a ak:Agent ;
+    rdfs:label "app users creating images"@en ;
+    ak:participatedIn <http://example.org/airkg/system/aiid-1014/e3> .
+
+<http://example.org/airkg/system/aiid-1014/workflow> a ak:AIWorkflow ;
+    ak:hasArchitecturalContext <http://example.org/airkg/system/aiid-1014/architecture> ;
+    ak:hasTask ak:image_generation ;
+    ak:isWorkflowOf <http://example.org/airkg/system/aiid-1014> .
+
+<http://example.org/airkg/system/aiid-1014/e1> a ak:Image,
+        ak:PersonalData,
+        ak:UserInput ;
+    rdfs:label "photo of a person"@en .
+
+<http://example.org/airkg/system/aiid-1014/e2> a ak:GenerativeModel ;
+    rdfs:label "image generation model"@en .
+
+<http://example.org/airkg/system/aiid-1014/e3> a ak:ContentGeneration ;
+    rdfs:label "fake image generation"@en ;
+    ak:produces <http://example.org/airkg/system/aiid-1014/e4> ;
+    ak:uses <http://example.org/airkg/system/aiid-1014/e1>,
+        <http://example.org/airkg/system/aiid-1014/e2> .
+
+<http://example.org/airkg/system/aiid-1014/e4> a ak:GeneratedContent,
+        ak:Image ;
+    rdfs:label "generated image"@en .
+

@@ -195,7 +195,75 @@ class FakeProvider(Provider):
                               usage={"input_tokens": len(system + user) // 4, "output_tokens": len(text) // 4})
 
 
-PROVIDERS = {"anthropic": AnthropicProvider, "openai": OpenAICompatibleProvider, "fake": FakeProvider}
+class ClaudeCodeProvider(Provider):
+    """Answers through the Claude Code CLI in headless mode (`claude -p`) instead of the API, so calls use
+    the CLI's own login (for example a Claude subscription) rather than API credits.
+
+    The CLI runs with its own context stripped: our system prompt replaces Claude Code's, no tools, no
+    MCP servers, no settings files or CLAUDE.md, no saved session, in an empty working folder. The answer
+    is constrained with --json-schema like the API's structured output. ANTHROPIC_API_KEY is removed from
+    the CLI's environment unless the config block sets use_api_key: true, so a key loaded from .env is
+    not used (and billed) by accident.
+
+    Config block (optional), under the provider name:
+        claude-code: {binary: claude, timeout: 900, use_api_key: false, extra_args: []}
+    """
+    name = "claude-code"
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.opts = cfg.get("claude-code") if isinstance(cfg.get("claude-code"), dict) else {}
+
+    def with_cfg(self, cfg: dict) -> "ClaudeCodeProvider":
+        return ClaudeCodeProvider(cfg)
+
+    def command(self, system: str, schema: dict) -> list[str]:
+        cmd = [self.opts.get("binary", "claude"), "-p", "--output-format", "json",
+               "--model", self.cfg["model"], "--system-prompt", system,
+               "--json-schema", json.dumps(schema), "--tools", "", "--no-session-persistence",
+               "--strict-mcp-config", "--setting-sources", ""]
+        if self.cfg.get("effort"):
+            cmd += ["--effort", str(self.cfg["effort"])]
+        return cmd + list(self.opts.get("extra_args") or [])
+
+    def complete(self, system: str, user: str, schema: dict) -> ProviderResult:
+        import os
+        import subprocess
+        import tempfile
+        env = dict(os.environ)
+        if not self.opts.get("use_api_key"):
+            env.pop("ANTHROPIC_API_KEY", None)
+        with tempfile.TemporaryDirectory(prefix="llm-cc-") as tmp:  # empty folder: no CLAUDE.md or project files
+            try:
+                run = subprocess.run(self.command(system, schema), input=user, capture_output=True, text=True,
+                                     cwd=tmp, env=env, timeout=float(self.opts.get("timeout", 900)))
+            except FileNotFoundError as e:
+                raise SystemExit(f"Claude Code CLI not found ({self.opts.get('binary', 'claude')}); install it or set claude-code.binary") from e
+            except subprocess.TimeoutExpired as e:
+                raise ProviderError("claude -p timed out") from e
+        try:
+            out = json.loads(run.stdout)
+        except json.JSONDecodeError as e:
+            err = (run.stderr or run.stdout or "").strip()[:300]
+            raise ProviderError(f"claude -p exit {run.returncode}: {err}") from e
+        if out.get("is_error") or run.returncode != 0:
+            raise ProviderError(f"claude -p error ({out.get('subtype', run.returncode)}): {str(out.get('result', ''))[:300]}")
+        structured = out.get("structured_output")
+        text = json.dumps(structured) if structured is not None else str(out.get("result", "")).strip()
+        if text.startswith("```"):
+            text = text.strip("`").split("\n", 1)[-1].rsplit("```", 1)[0]
+        u = out.get("usage") or {}
+        models = list((out.get("modelUsage") or {}).keys())
+        usage = {"input_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
+                 + (u.get("cache_creation_input_tokens") or 0),
+                 "output_tokens": u.get("output_tokens") or 0,
+                 "cost_usd": out.get("total_cost_usd"), "session_id": out.get("session_id", "")}
+        return ProviderResult(text=text, model_version=models[0] if len(models) == 1 else self.cfg["model"],
+                              stop_reason=str(out.get("subtype", "")), usage=usage)
+
+
+PROVIDERS = {"anthropic": AnthropicProvider, "openai": OpenAICompatibleProvider, "fake": FakeProvider,
+             "claude-code": ClaudeCodeProvider}
 
 
 def get_provider(cfg: dict) -> Provider:
