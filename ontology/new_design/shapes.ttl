@@ -198,6 +198,30 @@ airisp:PatternDetectionShape a sh:NodeShape ;
     ] .
 
 
+# Cases and risk findings
+
+airisp:AISystemCaseShape a sh:NodeShape ;
+    sh:targetClass airisp:AISystemCase ;
+    sh:property [ sh:path airisp:concerns ; sh:minCount 1 ; sh:maxCount 1 ; sh:class airisp:AISystem ] ;
+    sh:property [ sh:path airisp:date ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path airisp:hasRiskFinding ; sh:class airisp:RiskFinding ] .
+
+airisp:RiskFindingShape a sh:NodeShape ;
+    sh:targetClass airisp:RiskFinding ;
+    sh:property [ sh:path airisp:ofRisk ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path airisp:confidence ; sh:maxCount 1 ; sh:in ( "high" "medium" "low" ) ] ;
+    sh:property [ sh:path airisp:affects ; sh:class airisp:Stakeholder ] ;
+    sh:sparql [
+        sh:message "Finding {$this} manifests at {?e}, which is not an element of its case's system." ;
+        sh:prefixes airisp:airispPrefixes ;
+        sh:select """
+            SELECT $this ?e WHERE {
+                $this airisp:manifestsAt ?e .
+                ?case airisp:hasRiskFinding $this ; airisp:concerns ?sys .
+                FILTER NOT EXISTS { ?sys airisp:hasWorkflow/airisp:hasArchitecturalContext/airisp:hasElement ?e }
+            }""" ] .
+
+
 airisp:airispPrefixes a owl:Ontology ;
     sh:declare [ sh:prefix "airisp" ;     sh:namespace "https://w3id.org/airisp#"^^xsd:anyURI ] ,
                [ sh:prefix "rdfs" ; sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
