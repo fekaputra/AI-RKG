@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk pattern shapes</title>
+<meta name="claude:search" content="A tool to choose AIRISP risk patterns by their statistics and take the matching SHACL-SPARQL shapes. Filters by specificity, pattern kind, incident counts, lift, risk catalogue and risk, with a live count, a sortable table of the chosen patterns with workflow diagrams and links to risks and incidents and a side-by-side view of a RiskPattern and its shape. Like a query builder or a rule picker for a validation engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#97a3a5);--rule:light-dark(#d9dcdf,#26343a);--teal:light-dark(#0b5d63,#5cc3c9);--tint:light-dark(#e7f1f1,#132529);--panel:light-dark(#f5f6f7,#111c1f);--warn:light-dark(#a4370f,#f08a5d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:12px}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--rule)}
+header p{max-width:70ch;margin:12px 0 0;color:var(--mute)}
+#load{margin-top:8px;color:var(--teal);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside{border-top:3px solid var(--ink);padding-top:12px}
+fieldset{border:0;border-bottom:1px solid var(--rule);margin:0;padding:12px 0}
+legend{font-weight:600;padding:0;margin-bottom:6px;font-size:15px}
+label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:15px;cursor:pointer}
+label small{color:var(--mute)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal);flex:none}
+input[type=number],input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;min-height:44px;width:100%}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums label{flex-direction:column;align-items:stretch;gap:4px;font-size:13px;color:var(--mute)}
+button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--teal);background:var(--bg);color:var(--teal);cursor:pointer}
+button.main{background:var(--teal);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets button{font-size:14px;min-height:40px;border-color:var(--rule);color:var(--ink)}
+.presets button[aria-pressed=true]{border-color:var(--teal);background:var(--tint);color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;min-height:32px;padding:4px 10px;border-color:var(--rule);color:var(--ink);background:var(--tint)}
+.readout{border-top:3px solid var(--ink);padding-top:12px}
+.big{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--teal)}
+.big small{font-family:Inter,sans-serif;font-size:17px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0}
+@media(max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs b{display:block;font-size:24px;font-weight:600}
+.figs span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:6px;margin:8px 0 18px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;background:var(--rule);border-radius:2px;overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--teal)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+#status{min-height:1.5em;color:var(--mute);font-size:14px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr[aria-selected=true]{background:var(--tint)}
+td small{display:block;color:var(--mute);font-size:13px}
+.sev{font-size:13px;font-weight:600}
+.sev.w{color:var(--warn)}.sev.i{color:var(--mute)}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:24px 0 10px}
+.pager{justify-content:space-between;margin-top:10px;font-size:14px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+pre{overflow-x:auto;margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:520px}
+#preview{border-top:1px solid var(--rule)}
+svg.wf{display:block;max-width:100%;height:auto;margin:6px 0 2px}
+svg.wf text{font:600 11px Inter,sans-serif;fill:var(--ink)}svg.wf .pr text{fill:var(--bg)}
+svg.wf .pr rect{fill:var(--teal)}svg.wf .da rect,svg.wf .mo polygon{fill:var(--tint);stroke:var(--mute)}
+svg.wf .ag rect{fill:none;stroke:var(--mute);stroke-dasharray:4 3}
+svg.wf .pers rect{stroke:var(--warn);stroke-width:2}svg.wf .gen polygon{stroke:var(--warn);stroke-width:2}
+svg.wf line{stroke:var(--mute);stroke-width:1.4}svg.wf line.by{stroke-dasharray:3 3}
+.ctx{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.ctx span{font-size:13px;background:var(--tint);border:1px solid var(--rule);padding:1px 6px;border-radius:3px}.ctx i{font-style:normal;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--mute);margin:4px 0 0}
+.inc{font-size:13px;color:var(--mute)}.inc a{display:inline-block;padding:3px 2px}
+td details summary,.inc summary{min-height:32px;font-size:13px;color:var(--teal);font-weight:500}
+#pvFig{margin:4px 0 16px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;min-height:36px;display:flex;align-items:center}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+a{color:var(--teal)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Risk pattern shapes</h1>
+  <p>Choose which AIRISP risk patterns to check, then take their SHACL-SPARQL shapes. Each shape flags an AI system (a design, an assessment or an incident) whose workflow contains the pattern. The selection, the files and the queries are the same as <code>profile_kg/select_shapes.py</code> gives.</p>
+  <div id="load">Loading the patterns…</div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+  <aside>
+    <h2>Filters</h2>
+    <div class="row presets" id="presets">
+      <button type="button" data-p="specific">Specific risks</button>
+      <button type="button" data-p="all">All patterns</button>
+      <button type="button" data-p="arch10">Architecture, 10+ incidents</button>
+      <button type="button" data-p="owasp">OWASP, lift 2+</button>
+    </div>
+    <fieldset>
+      <legend>Strength</legend>
+      <label><input type="checkbox" id="specific"> Specific risks only <small>lift ≥ 3 and 3+ incidents name the risk</small></label>
+      <div class="nums">
+        <label>Min. incidents <input type="number" id="minSupport" min="0" step="1" inputmode="numeric"></label>
+        <label>Min. naming risk <input type="number" id="minReporting" min="0" step="1" inputmode="numeric"></label>
+        <label>Min. lift <input type="number" id="minLift" min="0" step="0.5" inputmode="decimal"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Kind of pattern</legend>
+      <label><input type="checkbox" id="k-architecture" data-kind="architecture"> Architecture <small>elements and flows</small></label>
+      <label><input type="checkbox" id="k-application" data-kind="application"> Application <small>context values</small></label>
+      <label><input type="checkbox" id="k-combination" data-kind="combination"> Combination <small>both</small></label>
+    </fieldset>
+    <fieldset>
+      <legend>Risk catalogue</legend>
+      <label><input type="checkbox" id="c-ibm" data-cat="ibm"> IBM AI Risk Atlas</label>
+      <label><input type="checkbox" id="c-mit" data-cat="mit"> MIT AI Risk Repository</label>
+      <label><input type="checkbox" id="c-owasp" data-cat="owasp"> OWASP Top 10 for LLM applications</label>
+    </fieldset>
+    <fieldset>
+      <legend>Risks</legend>
+      <input type="search" id="riskInput" list="riskList" placeholder="Type a risk, then pick it" autocomplete="off">
+      <datalist id="riskList"></datalist>
+      <div class="chips" id="chips"></div>
+    </fieldset>
+    <p class="note">No box ticked in a group means no limit on it. Lift: how much more often incidents with the pattern name the risk than incidents in general.</p>
+  </aside>
+
+  <section class="readout" aria-live="polite">
+    <div class="big"><span id="nSel">–</span> <small>shapes of <span id="nAll">–</span></small></div>
+    <div class="figs">
+      <div><b id="fPat">–</b><span>patterns</span></div>
+      <div><b id="fRisk">–</b><span>risks</span></div>
+      <div><b id="fWarn">–</b><span>sh:Warning</span></div>
+      <div><b id="fInfo">–</b><span>sh:Info</span></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="row">
+      <button type="button" class="main" id="save" hidden>Save shapes and patterns (.zip)</button>
+      <button type="button" id="copyShapes">Copy shapes</button>
+      <button type="button" id="copyPatterns">Copy patterns</button>
+    </div>
+    <p id="status"></p>
+    <details>
+      <summary>The same selection as SPARQL, for a triple store</summary>
+      <p class="note">Over <code>patterns.ttl</code>: the SELECT gives the chosen RiskPatterns. With patterns and shapes in one store, the UPDATE switches every other shape off (<code>sh:deactivated true</code>).</p>
+      <div class="pair">
+        <div><h3>Selection query <button type="button" data-copy="qSel">Copy</button></h3><pre id="qSel"></pre></div>
+        <div><h3>Deactivate the rest <button type="button" data-copy="qDeact">Copy</button></h3><pre id="qDeact"></pre></div>
+      </div>
+    </details>
+
+    <div class="tools">
+      <label style="flex-direction:column;align-items:stretch;gap:4px;font-size:13px;color:var(--mute)">Find in the selection<input type="search" id="find" placeholder="Pattern id, risk or element"></label>
+      <label style="flex-direction:column;align-items:stretch;gap:4px;font-size:13px;color:var(--mute)">Sort by<select id="sort">
+        <option value="lift">Lift</option><option value="k">Incidents naming the risk</option><option value="s">Incidents with the pattern</option><option value="id">Pattern id</option>
+      </select></label>
+    </div>
+    <div class="legend" id="lg"></div>
+    <div class="scroll"><table class="stack" id="list">
+      <thead><tr><th>Pattern</th><th>Risk</th><th class="n">Naming / with pattern</th><th class="n">Lift</th><th>Severity</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="row pager"><button type="button" id="prev">Previous</button><span id="page"></span><button type="button" id="next">Next</button></div>
+  </section>
+</div></main>
+
+<section class="band" id="preview"><div class="wrap">
+  <h2 id="pvTitle">Pattern and shape</h2>
+  <p class="note" id="pvNote"></p>
+  <div id="pvFig"></div>
+  <div class="pair">
+    <div><h3>RiskPattern (patterns.ttl) <button type="button" data-copy="pvPat">Copy</button></h3><pre id="pvPat"></pre></div>
+    <div><h3>SHACL shape (shapes.ttl) <button type="button" data-copy="pvShape">Copy</button></h3><pre id="pvShape"></pre></div>
+  </div>
+</div></section>
+
+<script src="render.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n.toLocaleString("en-US");
+const KINDS = ["architecture", "application", "combination"];
+const PRESETS = {
+  specific: {specific: true},
+  all: {},
+  arch10: {kinds: ["architecture"], minSupport: 10},
+  owasp: {catalogues: ["owasp"], minLift: 2},
+};
+const PER = 50;
+const AB = {ContentGeneration:"generation",Prediction:"prediction",Planning:"planning",Ranking:"ranking",Guardrail:"guardrail",SpecialCategoryPersonalData:"special cat.",SensitivePersonalData:"sensitive",PersonalData:"personal",GenerativeModel:"generative",ToolInvocation:"tool call",ConfidentialData:"confidential",Retrieval:"retrieval",PretrainedModel:"pretrained",AIAgent:"AI agent"};
+const PROC = new Set(["Process","Infer","Transform","Generate","Train","Engineer"]);
+// The pattern template as the patterns page draws it: g.n {id: [class, markers, is process]}, g.e [[item, process, uses|produces|by]]
+function graph(p) {
+  const n = {}, e = [];
+  p.L.forEach((l, i) => n["p" + (i + 1)] = [l.split("[")[0], l.includes("[") ? l.slice(0, -1).split("[")[1] : "", PROC.has(l.split("[")[0]) ? 1 : 0]);
+  for (const [a, rel, b] of p.E) e.push(rel === "participatedIn" ? ["p" + (a + 1), "p" + (b + 1), "by"] : ["p" + (b + 1), "p" + (a + 1), rel]);
+  return {n, e};
+}
+// Workflow diagram, the same layout as the AIRISP patterns page (docs/experiments/group_patterns_page.py)
+const W=108,H=34,CW=136,RH=48,PAD=8;
+function wf(g){
+ const N=g.n,ids=Object.keys(N);if(!ids.length)return"";
+ const P=ids.filter(i=>N[i][2]),out={},ins={},col={};
+ for(const[a,p,rel]of g.e){if(rel==="produces")out[a]=p;else(ins[p]=ins[p]||[]).push([a,rel])}
+ const kind=i=>N[i][0];
+ const main=i=>!N[i][2]&&kind(i)!=="Agent"&&!(kind(i)==="Model"&&!out[i]);
+ for(let k=0;k<20;k++)for(const p of P){let c=1;for(const[a,rel]of ins[p]||[])if(rel==="uses"&&main(a))c=Math.max(c,(out[a]?col[out[a]]+1:0)+1);col[p]=c}
+ for(const i of ids)if(!N[i][2]){if(out[i])col[i]=col[out[i]]+1;else if(main(i)){const u=g.e.find(e=>e[0]===i);col[i]=u?col[u[1]]-1:0}}
+ for(const i of ids)if(col[i]===undefined||isNaN(col[i])){const u=g.e.find(e=>e[0]===i);col[i]=u&&!isNaN(col[u[1]])?col[u[1]]:0}
+ const band=i=>main(i)||N[i][2]?1:kind(i)==="Agent"?2:0,cnt={};
+ for(const i of ids){const k=col[i]+"|"+band(i);(cnt[k]=cnt[k]||[]).push(i)}
+ let top=0,mid=0,bot=0;for(const k in cnt){const n=cnt[k].length,b=+k.split("|")[1];if(b===0)top=Math.max(top,n);else if(b===1)mid=Math.max(mid,n);else bot=Math.max(bot,n)}
+ const cy=PAD+top*RH+mid*RH/2,pos={};
+ for(const k in cnt){const[c,b]=k.split("|").map(Number),L=cnt[k];L.forEach((i,j)=>{const x=PAD+c*CW+W/2;
+  pos[i]=[x,b===1?cy+(j-(L.length-1)/2)*RH:b===0?cy-mid*RH/2-RH/2-j*RH:cy+mid*RH/2+RH/2+j*RH]})}
+ const minc=Math.min(...ids.map(i=>col[i]));for(const i of ids)pos[i][0]-=minc*CW;
+ const cols=Math.max(...ids.map(i=>col[i]))-minc+1,w=PAD*2+(cols-1)*CW+W,h=PAD*2+(top+mid+bot)*RH;
+ const edge=(a,b,rel)=>{const[x1,y1]=pos[a],[x2,y2]=pos[b];let p,q;
+  if(Math.abs(x1-x2)<1){p=[x1,y1+(y2>y1?H/2:-H/2)];q=[x2,y2+(y2>y1?-H/2:H/2)]}else{const d=x2>x1?1:-1;p=[x1+d*W/2,y1];q=[x2-d*W/2,y2]}
+  return`<line class="${rel==="by"?"by":""}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${rel==="by"?"":'marker-end="url(#ah)"'}/>`};
+ let s="";for(const[a,p,rel]of g.e)s+=rel==="produces"?edge(p,a,rel):edge(a,p,rel);
+ for(const i of ids){const[k,m,isP]=N[i],[x,y]=pos[i],t=esc(k)+(m?" · "+esc(m.split(",").map(z=>AB[z]||z).join(", ")):"");
+  const c=isP?"pr":k==="Agent"?"ag":k==="Model"?"mo":"da",x0=x-W/2,y0=y-H/2;
+  const shape=c==="mo"?`<polygon points="${x0+10},${y0} ${x0+W-10},${y0} ${x0+W},${y} ${x0+W-10},${y0+H} ${x0+10},${y0+H} ${x0},${y}"/>`:`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="${c==="pr"||c==="ag"?H/2:2}"/>`;
+  s+=`<g class="${c} ${/Personal/.test(m)?"pers":""} ${/Generative/.test(m)?"gen":""}">${shape}<text x="${x}" y="${y+4}" text-anchor="middle">${t.length>19?`<tspan font-size="10">${t}</tspan>`:t}</text></g>`}
+ return`<svg class="wf" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="workflow diagram"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:var(--mute)"/></marker></defs>${s}</svg>`}
+const ctx = p => p.C.length ? `<div class="ctx">${p.C.map(([c, , , v]) => `<span><i>${esc(c)}</i> ${esc(v)}</span>`).join("")}</div>` : "";
+const figure = p => wf(graph(p)) + ctx(p);
+const rlink = (id, r) => (r.url && r.url.startsWith("https://") ? `<a href="${esc(r.url)}" target="_blank" rel="noopener"${r.unote ? ' title="The catalogue has no page for this risk; the link opens the catalogue."' : ""}>${esc(r.name)}</a>` : esc(r.name));
+const ilink = i => data.urls[i] ? `<a href="${esc(data.urls[i])}" target="_blank" rel="noopener">${esc(i)}</a>` : esc(i);
+const incs = g => { const ex = new Set(g.ex), con = g.f.filter(i => !ex.has(i));
+  return `<details class="inc"><summary>${g.f.length} incidents</summary><b>Explicit:</b> ${g.ex.map(ilink).join(" ")}${con.length ? `<br><b>Contained:</b> ${con.map(ilink).join(" ")}` : ""}</details>`; };
+let data = null, chosen = [], shown = [], page = 0, current = null, downloads = null;
+const state = {specific: true, kinds: [], catalogues: [], risks: [], minSupport: 0, minReporting: 0, minLift: 0, find: "", sort: "lift", pick: null};
+
+function readForm() {
+  state.specific = $("specific").checked;
+  state.kinds = KINDS.filter(k => $("k-" + k).checked);
+  state.catalogues = ["ibm", "mit", "owasp"].filter(c => $("c-" + c).checked);
+  state.minSupport = Math.max(0, parseInt($("minSupport").value) || 0);
+  state.minReporting = Math.max(0, parseInt($("minReporting").value) || 0);
+  state.minLift = Math.max(0, parseFloat($("minLift").value) || 0);
+  state.find = $("find").value.trim().toLowerCase();
+  state.sort = $("sort").value;
+}
+function writeForm() {
+  $("specific").checked = !!state.specific;
+  KINDS.forEach(k => $("k-" + k).checked = state.kinds.includes(k));
+  ["ibm", "mit", "owasp"].forEach(c => $("c-" + c).checked = state.catalogues.includes(c));
+  $("minSupport").value = state.minSupport || "";
+  $("minReporting").value = state.minReporting || "";
+  $("minLift").value = state.minLift || "";
+  $("find").value = state.find;
+  $("sort").value = state.sort;
+}
+const filters = () => ({specific: state.specific, kinds: state.kinds, catalogues: state.catalogues, risks: state.risks,
+  minSupport: state.minSupport, minReporting: state.minReporting, minLift: state.minLift});
+
+function remember() { try { localStorage.setItem("rps-state", JSON.stringify(state)); } catch (e) {} window.claude?.hot?.snapshot?.(() => state); }
+
+function update(keepPage) {
+  if (!data) return;
+  const f = filters();
+  chosen = RPS.select(data, f);
+  const G = data.groups, P = data.patterns;
+  const pats = new Set(chosen.map(i => G[i].p)), risks = new Set(chosen.map(i => G[i].r));
+  const warn = chosen.filter(i => G[i].spec).length;
+  $("nSel").textContent = fmt(chosen.length);
+  $("fPat").textContent = fmt(pats.size);
+  $("fRisk").textContent = fmt(risks.size);
+  $("fWarn").textContent = fmt(warn);
+  $("fInfo").textContent = fmt(chosen.length - warn);
+  const per = {}; KINDS.forEach(k => per[k] = [0, 0]);
+  G.forEach(g => per[P[g.p].kind][1]++);
+  chosen.forEach(i => per[P[G[i].p].kind][0]++);
+  $("bars").innerHTML = KINDS.map(k => `<div class="bar"><span>${k[0].toUpperCase() + k.slice(1)}</span><i><span style="width:${(100 * per[k][0] / per[k][1]).toFixed(2)}%"></span></i><em>${fmt(per[k][0])}</em></div>`).join("");
+  $("qSel").textContent = RPS.selectionQuery(f);
+  $("qDeact").textContent = RPS.deactivateQuery(f);
+  document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", String(same(PRESETS[b.dataset.p], f))));
+  ["save", "copyShapes", "copyPatterns"].forEach(id => $(id).disabled = !chosen.length);
+  $("chips").innerHTML = state.risks.map(r => `<button type="button" class="chip" data-r="${esc(r)}" aria-label="Remove ${esc(r)}">${esc(data.risks[r]?.name || r)} ×</button>`).join("");
+  table(keepPage);
+  remember();
+}
+function same(p, f) {
+  const n = x => JSON.stringify([!!x.specific, [...(x.kinds || [])].sort(), [...(x.catalogues || [])].sort(), x.risks || [], x.minSupport || 0, x.minReporting || 0, x.minLift || 0]);
+  return n(p) === n(f);
+}
+
+function table(keepPage) {
+  const G = data.groups, P = data.patterns, R = data.risks, q = state.find;
+  shown = q ? chosen.filter(i => {
+    const g = G[i], p = P[g.p];
+    return (p.id + " " + g.r + " " + R[g.r].name + " " + p.d).toLowerCase().includes(q);
+  }) : chosen.slice();
+  const key = {lift: i => -parseFloat(G[i].lift), k: i => -G[i].k, s: i => -P[G[i].p].s, id: i => i}[state.sort];
+  shown.sort((a, b) => key(a) - key(b) || a - b);
+  if (!keepPage) page = 0;
+  page = Math.min(page, Math.max(0, Math.ceil(shown.length / PER) - 1));
+  const rows = shown.slice(page * PER, page * PER + PER);
+  $("rows").innerHTML = rows.map(i => {
+    const g = G[i], p = P[g.p], r = R[g.r];
+    return `<tr data-i="${i}" tabindex="0" aria-selected="${i === current}"><td><b>${esc(p.id)}</b>${figure(p)}<details class="inc"><summary>As text</summary>${esc(p.d)}</details></td>` +
+      `<td><b>${rlink(g.r, r)}</b><small>${esc(g.r)} · ${esc(r.cat)}</small>${incs(g)}</td><td class="n">${fmt(g.k)} / ${fmt(p.s)}</td><td class="n">${esc(g.lift1)}</td>` +
+      `<td><span class="sev ${g.spec ? "w" : "i"}">${g.spec ? "Warning" : "Info"}</span></td></tr>`;
+  }).join("") || `<tr><td colspan="5">No pattern passes these filters.</td></tr>`;
+  const pages = Math.max(1, Math.ceil(shown.length / PER));
+  $("page").textContent = shown.length ? `${fmt(page * PER + 1)}–${fmt(Math.min(shown.length, page * PER + PER))} of ${fmt(shown.length)}` : "";
+  $("prev").disabled = page === 0;
+  $("next").disabled = page >= pages - 1;
+}
+
+function preview(i) {
+  if (i === null || !data.groups[i]) return;
+  current = i; state.pick = i;
+  const g = data.groups[i], p = data.patterns[g.p], r = data.risks[g.r];
+  const [pat, shape] = RPS.render(data, [i]);
+  $("pvTitle").textContent = `${p.id} and ${r.name}`;
+  $("pvFig").innerHTML = figure(p) + `<p class="inc">Risk: <b>${rlink(g.r, r)}</b> (${esc(g.r)} · ${esc(r.cat)})</p>` + incs(g).replace("<details", "<details open");
+  $("pvNote").textContent = `${g.k} of the ${p.s} incidents with this ${p.kind} pattern name the risk (${g.r}); ${r.n} of all ${fmt(data.incidents)} incidents do. Lift ${g.lift1}, so the shape reports ${g.spec ? "a warning" : "for information"}.`;
+  $("pvPat").textContent = pat.slice(RPS.HEADER_PATTERNS.length);
+  $("pvShape").textContent = shape.slice(RPS.headerShapes(data.specific).length);
+  document.querySelectorAll("#rows tr").forEach(t => t.setAttribute("aria-selected", String(+t.dataset.i === i)));
+}
+
+const say = t => $("status").textContent = t;
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); say(`Copied ${what}.`); }
+  catch (e) { say(`Copying was refused by the browser; ${what} is shown on the page instead.`); }
+}
+const files = () => RPS.render(data, chosen.slice().sort((a, b) => a - b));
+
+addEventListener("input", e => { if (e.target.closest("aside") || e.target.id === "find" || e.target.id === "sort") { if (e.target.id !== "riskInput") { readForm(); update(); } } });
+$("riskInput").addEventListener("change", e => {
+  const v = e.target.value.trim(), id = v.split(" · ")[0];
+  if (data && data.risks[id] && !state.risks.includes(id)) { state.risks.push(id); e.target.value = ""; update(); }
+});
+$("chips").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { state.risks = state.risks.filter(r => r !== b.dataset.r); update(); } });
+$("presets").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]"); if (!b) return;
+  const p = PRESETS[b.dataset.p];
+  Object.assign(state, {specific: !!p.specific, kinds: p.kinds || [], catalogues: p.catalogues || [], risks: [], minSupport: p.minSupport || 0, minReporting: 0, minLift: p.minLift || 0});
+  writeForm(); update();
+});
+$("rows").addEventListener("click", e => { if (e.target.closest("a,summary,details")) return; const t = e.target.closest("tr[data-i]"); if (t) { preview(+t.dataset.i); remember(); $("preview").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); } });
+$("rows").addEventListener("keydown", e => { if (e.key === "Enter") { const t = e.target.closest("tr[data-i]"); if (t) { preview(+t.dataset.i); remember(); } } });
+$("prev").addEventListener("click", () => { page--; table(true); });
+$("next").addEventListener("click", () => { page++; table(true); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy($(b.dataset.copy).textContent, "the text"); });
+$("copyShapes").addEventListener("click", () => { const [, s] = files(); copy(s, `${fmt(chosen.length)} shapes (${fmt(s.length)} characters)`); });
+$("copyPatterns").addEventListener("click", () => { const [p] = files(); copy(p, `the RiskPatterns (${fmt(p.length)} characters)`); });
+$("save").addEventListener("click", async () => {
+  if (!downloads || !window.JSZip) return;
+  const [p, s] = files(), f = filters();
+  const zip = new JSZip();
+  zip.file("shapes.ttl", s); zip.file("patterns.ttl", p);
+  zip.file("selection.rq", RPS.selectionQuery(f)); zip.file("deactivate.ru", RPS.deactivateQuery(f));
+  say("Packing the files…");
+  const blob = await zip.generateAsync({type: "blob", compression: "DEFLATE"});
+  try { await downloads.save({filename: `risk-pattern-shapes-${chosen.length}.zip`, data: blob}); say("Saved."); }
+  catch (e) { say(e?.code === "declined" ? "Not saved." : e?.code === "rate_limited" ? "A save is already waiting; try again in a moment." : "Saving is not available here; use Copy instead."); if (["unavailable", "host_unavailable", "not_granted", "capability_disabled", "capability_removed"].includes(e?.code)) $("save").hidden = true; }
+});
+addEventListener("claude:export", e => e.detail.setRows("#list", shown.map(i => {
+  const g = data.groups[i], p = data.patterns[g.p], r = data.risks[g.r];
+  return {Pattern: p.id, Description: p.d, Kind: p.kind, Risk: r.name, "Risk id": g.r, "Naming the risk": g.k, "With the pattern": p.s, Lift: g.lift1, Severity: g.spec ? "Warning" : "Info"};
+})));
+
+function start(saved) {
+  if (saved && typeof saved === "object" && "specific" in saved) Object.assign(state, saved);
+  else try { const s = JSON.parse(localStorage.getItem("rps-state") || "null"); if (s) Object.assign(state, s); } catch (e) {}
+  writeForm();
+  fetch("patterns.json").then(async res => {
+    const reader = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; $("load").textContent = `Loading the patterns… ${(got / 1e6).toFixed(1)} MB`; }
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    data = JSON.parse(new TextDecoder().decode(buf));
+    state.risks = state.risks.filter(r => data.risks[r]);
+    $("nAll").textContent = fmt(data.groups.length);
+    $("riskList").innerHTML = Object.entries(data.risks).map(([id, r]) => `<option value="${esc(id + " · " + r.name)}"></option>`).join("");
+    $("load").textContent = `${fmt(data.groups.length)} risk patterns from ${fmt(data.incidents)} incident and assessment profiles; ${Object.keys(data.risks).length} risks.`;
+    $("lg").innerHTML = wf({n:{a:["Data","",0],b:["Model","GenerativeModel",0],p:["Infer","",1],o:["Data","PersonalData",0],h:["Agent","",0]},e:[["a","p","uses"],["b","p","uses"],["o","p","produces"],["h","p","by"]]}) +
+      "<span>Filled: process. Box: data. Hexagon: model. Dashed: agent (a person or organisation; “AI agent” marks an AI one). Outlined in orange: personal data or a generative model. Grey labels: required context values. Click a row for its RiskPattern and shape.</span>";
+    update(true);
+    const co = data.groups.findIndex(g => data.patterns[g.p].id === "CO-265" && g.spec);
+    preview(Number.isInteger(state.pick) && data.groups[state.pick] ? state.pick : co >= 0 ? co : chosen[0] ?? 0);
+  }).catch(e => { $("load").textContent = "The patterns could not be loaded: " + e.message; });
+  window.claude?.use?.("downloads").then(d => { downloads = d; $("save").hidden = !d; }).catch(() => {});
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
