@@ -35,3 +35,11 @@ docs/experiments/group_graph/
 docs/experiments/rerun_20261217_examples/
 # editor session
 .strixonomy/
+
+# profile_kg: generated data and the re-typing cache (model answers: back up, don't delete); regenerate with the scripts
+profile_kg/data/
+profile_kg/cache_retype/
+profile_kg/*.log
+# paper sections are kept outside git
+latex/
+.DS_Store
