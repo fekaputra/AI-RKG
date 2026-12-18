@@ -1,0 +1,1130 @@
+{
+ "namespace": "https://w3id.org/airisp#",
+ "ontology_commit": "2448d9eaa74433c3388cb27a31660dc2a9bc34eb",
+ "element_classes": {
+  "Agent": {
+   "parent": "Element",
+   "kind": "Agent",
+   "definition": "A person, organisation or AI agent that takes part in a process."
+  },
+  "Anonymisation": {
+   "parent": "Transform",
+   "kind": "Process",
+   "definition": "Altering data irreversibly so that a person can no longer be identified, directly or indirectly."
+  },
+  "AnonymisedData": {
+   "parent": "NonPersonalData",
+   "kind": "Data",
+   "definition": "Data that was about people but from which no person can be identified any more."
+  },
+  "AudioData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data in the form of sound, e.g. a voice recording."
+  },
+  "ContentGeneration": {
+   "parent": "Infer",
+   "kind": "Process",
+   "definition": "Applying a generative model to produce new content."
+  },
+  "Data": {
+   "parent": "Element",
+   "kind": "Data",
+   "definition": "Information that a process uses or produces, e.g. inputs, records, documents or outputs."
+  },
+  "DataPreparation": {
+   "parent": "Transform",
+   "kind": "Process",
+   "definition": "Preparing data, e.g. organising and transforming it to make it ready for use."
+  },
+  "Engineer": {
+   "parent": "Generate",
+   "kind": "Process",
+   "definition": "Generating a model by people writing down knowledge, e.g. building an ontology or a rule base."
+  },
+  "Generate": {
+   "parent": "Process",
+   "kind": "Process",
+   "definition": "A process that produces a model."
+  },
+  "GraphData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data in the form of nodes and edges, e.g. a social network or a knowledge graph."
+  },
+  "Guardrail": {
+   "parent": "Infer",
+   "kind": "Process",
+   "definition": "Applying a model or a classifier to check the input or output of another model, and to block or change it when it is unsafe, e.g. a filter for prompt injection or unsafe output."
+  },
+  "ImageData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data in the form of an image. Use a subclass when the text says which kind."
+  },
+  "Infer": {
+   "parent": "Process",
+   "kind": "Process",
+   "definition": "Applying a model to input data to derive new information, e.g. a prediction, a decision or generated content."
+  },
+  "InputData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data that is provided as an input to the system."
+  },
+  "LLM": {
+   "parent": "NeuralNetwork",
+   "kind": "Model",
+   "definition": "A large neural language model trained on large amounts of text, used to understand and generate language."
+  },
+  "Model": {
+   "parent": "Element",
+   "kind": "Model",
+   "definition": "A representation that a process applies to input to infer something, built by training on data or by engineering knowledge."
+  },
+  "Multimedia": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "One input or output that holds several kinds of data without a predetermined structure, e.g. a document with text and images."
+  },
+  "NeuralNetwork": {
+   "parent": "Model",
+   "kind": "Model",
+   "definition": "A model made of layers of connected artificial neurons whose weights are learned from data."
+  },
+  "NonPersonalData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data that is not about a person, e.g. sensor readings of a machine or weather data."
+  },
+  "Output": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data that is produced as an output of the system."
+  },
+  "PersonalData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data about an identified or identifiable person."
+  },
+  "Planning": {
+   "parent": "Infer",
+   "kind": "Process",
+   "definition": "A model or agent deciding a sequence of actions to reach a goal."
+  },
+  "Prediction": {
+   "parent": "Infer",
+   "kind": "Process",
+   "definition": "Applying a model to an input to estimate a value, class or score, e.g. risk prediction, classification or recognition."
+  },
+  "PredictionResult": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "An inference or prediction of an action, of data or of a decision, e.g. a risk score, a classification or a match."
+  },
+  "Process": {
+   "parent": "Element",
+   "kind": "Process",
+   "definition": "An activity that uses data or models and produces data or models."
+  },
+  "Pseudonymisation": {
+   "parent": "Transform",
+   "kind": "Process",
+   "definition": "Processing personal data so that it can no longer be attributed to a person without additional information that is kept apart."
+  },
+  "PseudonymisedData": {
+   "parent": "PersonalData",
+   "kind": "Data",
+   "definition": "Personal data whose identifiers are replaced, so that the person can only be identified with extra information kept apart."
+  },
+  "Ranking": {
+   "parent": "Infer",
+   "kind": "Process",
+   "definition": "Applying a model to order items by relevance or priority."
+  },
+  "Redaction": {
+   "parent": "Transform",
+   "kind": "Process",
+   "definition": "Removing sensitive information from data or a document."
+  },
+  "SemanticModel": {
+   "parent": "Model",
+   "kind": "Model",
+   "definition": "A model built from explicit knowledge, e.g. an ontology, a knowledge base or a set of logical rules."
+  },
+  "SensitivePersonalData": {
+   "parent": "PersonalData",
+   "kind": "Data",
+   "definition": "Personal data whose misuse can seriously harm the person, e.g. financial or location data."
+  },
+  "SpecialCategoryPersonalData": {
+   "parent": "SensitivePersonalData",
+   "kind": "Data",
+   "definition": "Personal data in the special categories of GDPR Art. 9, e.g. health, biometric, genetic data, or racial or ethnic origin."
+  },
+  "Static2DImage": {
+   "parent": "ImageData",
+   "kind": "Data",
+   "definition": "A still two-dimensional image, e.g. a photo or a scan."
+  },
+  "Static3DImage": {
+   "parent": "ImageData",
+   "kind": "Data",
+   "definition": "A still three-dimensional image, e.g. a volume scan or a point cloud."
+  },
+  "StatisticalModel": {
+   "parent": "Model",
+   "kind": "Model",
+   "definition": "A model learned from data with statistical or classical machine learning methods, e.g. regression or a decision tree."
+  },
+  "StructuredData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Tabular data or other data with a predetermined structure, e.g. records of a database."
+  },
+  "StructuredText": {
+   "parent": "Text",
+   "kind": "Data",
+   "definition": "Text with a consistent, at least partly predetermined format, e.g. JSON, Markdown or code."
+  },
+  "Text": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data in the form of text. Use a subclass when the text says which kind."
+  },
+  "TimeSeriesData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data points recorded over time where the time stamp matters, e.g. sensor readings."
+  },
+  "Token": {
+   "parent": "Text",
+   "kind": "Data",
+   "definition": "Sub-word units of text, the result of a tokenisation done before the AI system."
+  },
+  "Train": {
+   "parent": "Generate",
+   "kind": "Process",
+   "definition": "Generating a model by learning from data."
+  },
+  "TrainedModel": {
+   "parent": "Model",
+   "kind": "Model",
+   "definition": "A model that results from model training."
+  },
+  "TrainingData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data involved in the training of an AI system or model."
+  },
+  "Transform": {
+   "parent": "Process",
+   "kind": "Process",
+   "definition": "Applying a function without a model to data, e.g. filtering, converting, looking up data or running a tool."
+  },
+  "UnstructuredText": {
+   "parent": "Text",
+   "kind": "Data",
+   "definition": "Text without a consistent predetermined format, e.g. a prompt, an article or a chat message."
+  },
+  "VideoData": {
+   "parent": "Data",
+   "kind": "Data",
+   "definition": "Data in the form of moving images, e.g. camera footage."
+  }
+ },
+ "patches": "profile_kg/ontology/airisp_patches.ttl",
+ "context_classes": {
+  "AutonomyLevel": [
+   {
+    "id": "assistive",
+    "name": "Assistive Automation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "autonomous",
+    "name": "Autonomous",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "conditional_automation",
+    "name": "Conditional Automation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "full_automation",
+    "name": "Full Automation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "high_automation",
+    "name": "High Automation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "not_automated",
+    "name": "Not Automated",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "partial_automation",
+    "name": "Partial Automation",
+    "under": [],
+    "grouping_node": false
+   }
+  ],
+  "Capability": [
+   {
+    "id": "audio_generation",
+    "name": "Audio Generation",
+    "under": [
+     "content_generation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "automatic_summarisation",
+    "name": "Automatic Summarisation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "biometric_identification",
+    "name": "Biometric Identification",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "content_generation",
+    "name": "Content Generation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "emotion_recognition",
+    "name": "Emotion Recognition",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "face_recognition",
+    "name": "Face Recognition",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "image_classification",
+    "name": "Image Classification",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "image_generation",
+    "name": "Image Generation",
+    "under": [
+     "content_generation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "machine_translation",
+    "name": "Machine Translation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "named_entity_recognition",
+    "name": "Named Entity Recognition",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "natural_language_generation",
+    "name": "Natural Language Generation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "object_detection",
+    "name": "Object Detection",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "profiling",
+    "name": "Profiling",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "question_answering",
+    "name": "Question Answering",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "speech_recognition",
+    "name": "Speech Recognition",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "text_classification",
+    "name": "Text Classification",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "video_generation",
+    "name": "Video Generation",
+    "under": [
+     "content_generation"
+    ],
+    "grouping_node": false
+   }
+  ],
+  "DeploymentEnvironment": [
+   {
+    "id": "cloud_location",
+    "name": "Cloud Location",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "physical_environment",
+    "name": "Within Physical Environment",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "public_space",
+    "name": "Public Space",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "virtual_environment",
+    "name": "Within Virtual Environment",
+    "under": [],
+    "grouping_node": false
+   }
+  ],
+  "Domain": [
+   {
+    "id": "accommodation_and_food_services",
+    "name": "Accommodation and food service activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "activities_of_households",
+    "name": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "administrative_and_support_services",
+    "name": "Administrative and support service activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "agriculture_forestry_and_fishing",
+    "name": "Agriculture, forestry and fishing",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "arts_and_entertainment",
+    "name": "Arts, entertainment and recreation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "construction",
+    "name": "Construction",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "education",
+    "name": "Education",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "electricity_and_gas_supply",
+    "name": "Electricity, gas, steam and air conditioning supply",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "extraterritorial_organisations",
+    "name": "Activities of extraterritorial organizations and bodies",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "financial_services",
+    "name": "Financial and insurance activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "human_health_and_social_work",
+    "name": "Human health and social work activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "information_and_communication",
+    "name": "Information and communication",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "manufacturing",
+    "name": "Manufacturing",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "mining_and_quarrying",
+    "name": "Mining and quarrying",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "other_service_activities",
+    "name": "Other service activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "professional_scientific_and_technical",
+    "name": "Professional, scientific and technical activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "public_administration",
+    "name": "Public administration and defence; compulsory social security",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "real_estate",
+    "name": "Real estate activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "transportation_and_storage",
+    "name": "Transportation and storage",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "water_supply_and_waste_management",
+    "name": "Water supply; sewerage, waste management and remediation activities",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "wholesale_and_retail",
+    "name": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+    "under": [],
+    "grouping_node": false
+   }
+  ],
+  "LifecycleStage": [
+   {
+    "id": "deployment",
+    "name": "Deployment",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "design",
+    "name": "Design",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "development",
+    "name": "Development",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "inception",
+    "name": "Inception",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "operation",
+    "name": "Operation",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "retirement",
+    "name": "Retirement",
+    "under": [],
+    "grouping_node": false
+   }
+  ],
+  "RegulatoryContext": [
+   {
+    "id": "eu_ai_act",
+    "name": "AI Act",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "gdpr",
+    "name": "General Data Protection Regulation (GDPR)",
+    "under": [],
+    "grouping_node": false
+   }
+  ],
+  "Stakeholder": [
+   {
+    "id": "affected_group",
+    "name": "Human Subject",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_customer",
+    "name": "Customer",
+    "under": [
+     "ai_role"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_deployer",
+    "name": "Deployer",
+    "under": [
+     "ai_role"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_developer",
+    "name": "Developer",
+    "under": [
+     "ai_role"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_role",
+    "name": "Actor",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_subject",
+    "name": "Subject",
+    "under": [
+     "ai_role"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "ai_user",
+    "name": "User",
+    "under": [
+     "ai_customer"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "child",
+    "name": "Child",
+    "under": [
+     "vulnerable_person"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "citizen",
+    "name": "Citizen",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "consumer",
+    "name": "Consumer",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "employee",
+    "name": "Employee",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "job_applicant",
+    "name": "Job Applicant",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "patient",
+    "name": "Patient",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "student",
+    "name": "Student",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "vulnerable_person",
+    "name": "Vulnerable Human",
+    "under": [
+     "affected_group"
+    ],
+    "grouping_node": false
+   }
+  ],
+  "Task": [
+   {
+    "id": "clustering",
+    "name": "Clustering",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "future_state_prediction",
+    "name": "Future State Prediction",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "generation",
+    "name": "Generation",
+    "under": [],
+    "grouping_node": true
+   },
+   {
+    "id": "generation_creation",
+    "name": "Generation-Creation",
+    "under": [
+     "generation"
+    ],
+    "grouping_node": true
+   },
+   {
+    "id": "generation_creation_audio_data",
+    "name": "Generation-Creation-Audio Data",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_graph_data",
+    "name": "Generation-Creation-Graph Data",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_multimedia",
+    "name": "Generation-Creation-Multimedia",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_static_2d_image",
+    "name": "Generation-Creation-Static 2D Image",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_static_3d_image",
+    "name": "Generation-Creation-Static 3D Image",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_structured_data",
+    "name": "Generation-Creation-Structured Data",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_structured_text",
+    "name": "Generation-Creation-Structured Text",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_time_series_data",
+    "name": "Generation-Creation-Time-Series Data",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_token",
+    "name": "Generation-Creation-Token",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_unstructured_text",
+    "name": "Generation-Creation-Unstructured Text",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_creation_video_data",
+    "name": "Generation-Creation-Video Data",
+    "under": [
+     "generation_creation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation",
+    "name": "Generation-Transformation",
+    "under": [
+     "generation"
+    ],
+    "grouping_node": true
+   },
+   {
+    "id": "generation_transformation_audio_data",
+    "name": "Generation-Transformation-Audio Data",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_graph_data",
+    "name": "Generation-Transformation-Graph Data",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_multimedia",
+    "name": "Generation-Transformation-Multimedia",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_static_2d_image",
+    "name": "Generation-Transformation-Static 2D Image",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_static_3d_image",
+    "name": "Generation-Transformation-Static 3D Image",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_structured_data",
+    "name": "Generation-Transformation-Structured Data",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_structured_text",
+    "name": "Generation-Transformation-Structured Text",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_time_series_data",
+    "name": "Generation-Transformation-Time-Series Data",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_token",
+    "name": "Generation-Transformation-Token",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_unstructured_text",
+    "name": "Generation-Transformation-Unstructured Text",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "generation_transformation_video_data",
+    "name": "Generation-Transformation-Video Data",
+    "under": [
+     "generation_transformation"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "identification",
+    "name": "Identification",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "labelling",
+    "name": "Labelling",
+    "under": [],
+    "grouping_node": true
+   },
+   {
+    "id": "labelling_binary",
+    "name": "Labelling: Binary",
+    "under": [
+     "labelling"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "labelling_multi_class",
+    "name": "Labelling: Multi-Class",
+    "under": [
+     "labelling"
+    ],
+    "grouping_node": false
+   },
+   {
+    "id": "ranking",
+    "name": "Ranking",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "regression",
+    "name": "Regression",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "retrieval",
+    "name": "Retrieval",
+    "under": [],
+    "grouping_node": false
+   },
+   {
+    "id": "segmentation",
+    "name": "Segmentation",
+    "under": [],
+    "grouping_node": false
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "audio_generation",
+   "name": "Audio Generation",
+   "definition": "Producing audio, including synthetic speech."
+  },
+  {
+   "id": "automatic_summarisation",
+   "name": "Automatic Summarisation",
+   "definition": "Shortening a portion of content such as text while keeping the important meaning."
+  },
+  {
+   "id": "biometric_identification",
+   "name": "Biometric Identification",
+   "definition": "Identifying people from physical or behavioural characteristics."
+  },
+  {
+   "id": "content_generation",
+   "name": "Content Generation",
+   "definition": "Producing new content of any kind (text, images, audio, video, code)."
+  },
+  {
+   "id": "emotion_recognition",
+   "name": "Emotion Recognition",
+   "definition": "Inferring emotions or intentions of people from their data."
+  },
+  {
+   "id": "face_recognition",
+   "name": "Face Recognition",
+   "definition": "Identifying or verifying people from images of their faces."
+  },
+  {
+   "id": "image_classification",
+   "name": "Image Classification",
+   "definition": "Assigning images to categories."
+  },
+  {
+   "id": "image_generation",
+   "name": "Image Generation",
+   "definition": "Producing images."
+  },
+  {
+   "id": "machine_translation",
+   "name": "Machine Translation",
+   "definition": "Translating text or speech from one language into another."
+  },
+  {
+   "id": "named_entity_recognition",
+   "name": "Named Entity Recognition",
+   "definition": "Identifying names of people, organisations, places and other entities in text."
+  },
+  {
+   "id": "natural_language_generation",
+   "name": "Natural Language Generation",
+   "definition": "Converting data that carries meaning into natural language."
+  },
+  {
+   "id": "object_detection",
+   "name": "Object Detection",
+   "definition": "Locating and identifying objects in images, video or sensor data."
+  },
+  {
+   "id": "profiling",
+   "name": "Profiling",
+   "definition": "Constructing a profile of a person or a group of people."
+  },
+  {
+   "id": "question_answering",
+   "name": "Question Answering",
+   "definition": "Answering questions posed in natural language, from documents, knowledge sources or a model."
+  },
+  {
+   "id": "speech_recognition",
+   "name": "Speech Recognition",
+   "definition": "Converting spoken language into text."
+  },
+  {
+   "id": "text_classification",
+   "name": "Text Classification",
+   "definition": "Assigning texts to categories, e.g. content moderation or hate-speech detection."
+  },
+  {
+   "id": "video_generation",
+   "name": "Video Generation",
+   "definition": "Producing video."
+  }
+ ],
+ "stakeholders": [
+  {
+   "id": "affected_group",
+   "name": "Human Subject"
+  },
+  {
+   "id": "ai_customer",
+   "name": "Customer"
+  },
+  {
+   "id": "ai_deployer",
+   "name": "Deployer"
+  },
+  {
+   "id": "ai_developer",
+   "name": "Developer"
+  },
+  {
+   "id": "ai_role",
+   "name": "Actor"
+  },
+  {
+   "id": "ai_subject",
+   "name": "Subject"
+  },
+  {
+   "id": "ai_user",
+   "name": "User"
+  },
+  {
+   "id": "child",
+   "name": "Child"
+  },
+  {
+   "id": "citizen",
+   "name": "Citizen"
+  },
+  {
+   "id": "consumer",
+   "name": "Consumer"
+  },
+  {
+   "id": "employee",
+   "name": "Employee"
+  },
+  {
+   "id": "job_applicant",
+   "name": "Job Applicant"
+  },
+  {
+   "id": "patient",
+   "name": "Patient"
+  },
+  {
+   "id": "student",
+   "name": "Student"
+  },
+  {
+   "id": "vulnerable_person",
+   "name": "Vulnerable Human"
+  }
+ ]
+}

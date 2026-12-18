@@ -1,0 +1,11 @@
+{
+  "source": "https://w3id.org/beam/core# (redirects to https://semsys.ai.wu.ac.at/beam/core; served as text/html, content is Turtle)",
+  "downloaded": "2026-12-18T00:51:20+01:00",
+  "version": "0.1.0",
+  "modified": "2026-02-05",
+  "namespace": "http://w3id.org/beam/core#",
+  "license": "https://creativecommons.org/licenses/by/4.0",
+  "triples": 128,
+  "sha256": "68d1ddbc133a3f25235827adb65eaf76be8234c019f67543fd5afee4a45f7072",
+  "note": "Read-only snapshot. ontology_beam/beam-core.ttl in the repo is a different, later local draft (1.0.0-alpha)."
+}
