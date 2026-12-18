@@ -34,9 +34,11 @@ OUT = P / "data/kg"
 A = "https://w3id.org/airisp#"
 DATA = "https://w3id.org/airisp/data/"
 
-ONTOLOGY = [O / "airisp/airisp.ttl", O / "airisp/contexts.ttl", O / "airisp_patches.ttl", O / "airisp_extension.ttl",
-            O / "airisp_beam_alignment.ttl"]
-SHAPES = [O / "airisp/shapes.ttl", O / "airisp_extension_shapes.ttl"]
+sys.path.insert(0, str(P))
+from airisp_files import BEAM_ALIGNMENT, ONTOLOGY as AIRISP_ONTOLOGY, SHAPES as AIRISP_SHAPES  # noqa: E402
+
+ONTOLOGY = AIRISP_ONTOLOGY + [BEAM_ALIGNMENT]        # the repository's AIRISP (ontology/new_design/)
+SHAPES = [AIRISP_SHAPES]
 PATTERN_SHAPES = P / "data/pattern_shapes/shapes.ttl"
 INSTANCES = {"cases": P / "data/rdf_all/cases.nt", "patterns": P / "data/pattern_shapes/patterns.ttl"}
 

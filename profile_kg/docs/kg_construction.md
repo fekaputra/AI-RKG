@@ -101,8 +101,9 @@ llm-motif --config config_prompt_v2_r3.yaml run --stage profile    # run 3
 - One Haiku 5.5 call per record (effort low, cache `profile_kg/cache_retype/`): the AIRISP application context
   values (at most one per class, two RegulatoryContexts) and up to 3 Capabilities, existing values only, and
   refinements of elements to subclasses of classes they already have. Workflows, evidence and risks unchanged.
-- Ontology: the AIRISP snapshot `profile_kg/ontology/airisp/` (upstream commit 2448d9e) with
-  `airisp_patches.ttl` and `airisp_extension.ttl`, loaded by `vocab_airisp.py`.
+- Ontology: the AIRISP snapshot of upstream commit 2448d9e with local patches and extension (since merged into
+  `ontology/new_design/` as PR #13; the run's vocabulary is kept in `profile_kg/vocab/`). A re-run with the merged
+  ontology gives other prompts, so it would not hit the cache.
 - 2,491 API calls, $3.25. Output in `profile_kg/data/retype_all/`, frozen by hand (no script) together with the
   R0496 fix as `staging/profiles/integrated_20261217_airisp/` (`MANIFEST.json`).
 
@@ -158,7 +159,7 @@ Inside `pattern_shapes.py` (step 3): `grouping()` and `pattern_render.export_dat
 ```
 
 AIRISP-KG is built here, separately from the repository's main build (`scripts/`, `make`, `build/`), and uses
-none of its data: the ontology layer (AIRISP snapshot, patches, extension, BEAM alignment), `cases.nt` and
+none of its data: the ontology layer (AIRISP from `ontology/new_design/` with its BEAM alignment), `cases.nt` and
 `patterns.ttl` go into one sorted N-Triples file. `stats.md` lists triples per part, instances per class and
 dangling IRIs; `--validate` runs the integrity shapes (AIRISP's and the extension's) on the whole KG; AIRISP's
 `PatternDetectionShape` is left out, since it would match all 12,064 patterns against all 2,497 systems.
