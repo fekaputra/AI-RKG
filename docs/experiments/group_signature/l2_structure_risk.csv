@@ -1,0 +1,42 @@
+group_id,level,parent,risk_id,number_of_incidents,incidents
+S-006/atlas-nonconsensual-use,L2 structure+risk,S-006,atlas-nonconsensual-use,21,aiid-1014 aiid-1023 aiid-1091 aiid-1127 aiid-1202 aiid-1262 aiid-1314 aiid-1317 aiid-1329 aiid-1331 aiid-1405 aiid-1429 aiid-1515 aiid-1518 aiid-1521 aiid-1553 aiid-1623 aiid-1755 aiid-299 aiid-610 aiid-690
+S-006/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-006,mit-ai-risk-subdomain-4.3,12,aiid-1014 aiid-1068 aiid-1314 aiid-1317 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-1588 aiid-299 aiid-610
+S-006/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-006,mit-ai-risk-subdomain-3.1,8,aiid-1023 aiid-1252 aiid-1262 aiid-1317 aiid-1504 aiid-1521 aiid-506 aiid-614
+S-006/mit-ai-risk-subdomain-4.1,L2 structure+risk,S-006,mit-ai-risk-subdomain-4.1,8,aiid-1091 aiid-1127 aiid-1202 aiid-1262 aiid-1518 aiid-1742 aiid-284 aiid-690
+S-006/mit-ai-risk-subdomain-7.3,L2 structure+risk,S-006,mit-ai-risk-subdomain-7.3,7,aiid-105 aiid-128 aiid-177 aiid-20 aiid-221 aiid-284 aiid-52
+S-007/atlas-nonconsensual-use,L2 structure+risk,S-007,atlas-nonconsensual-use,24,aiid-1014 aiid-1023 aiid-1091 aiid-1105 aiid-1111 aiid-1127 aiid-1202 aiid-1245 aiid-1262 aiid-1314 aiid-1317 aiid-1329 aiid-1331 aiid-1405 aiid-1429 aiid-1515 aiid-1518 aiid-1521 aiid-1553 aiid-1623 aiid-1755 aiid-299 aiid-610 aiid-690
+S-007/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-007,mit-ai-risk-subdomain-4.3,16,aiid-1014 aiid-1068 aiid-1105 aiid-1111 aiid-1245 aiid-1314 aiid-1317 aiid-1331 aiid-1405 aiid-1429 aiid-1478 aiid-1518 aiid-1553 aiid-1588 aiid-299 aiid-610
+S-007/mit-ai-risk-subdomain-4.1,L2 structure+risk,S-007,mit-ai-risk-subdomain-4.1,10,aiid-1091 aiid-1127 aiid-1202 aiid-1262 aiid-1518 aiid-1742 aiid-205 aiid-243 aiid-690 aiid-761
+S-007/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-007,mit-ai-risk-subdomain-3.1,9,aiid-1023 aiid-1252 aiid-1262 aiid-1317 aiid-1504 aiid-1521 aiid-506 aiid-614 aiid-761
+S-008/atlas-nonconsensual-use,L2 structure+risk,S-008,atlas-nonconsensual-use,15,aiid-1014 aiid-1023 aiid-1127 aiid-1262 aiid-1314 aiid-1329 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-1623 aiid-1755 aiid-299 aiid-610
+S-008/mit-ai-risk-subdomain-1.1,L2 structure+risk,S-008,mit-ai-risk-subdomain-1.1,15,aiid-124 aiid-135 aiid-154 aiid-161 aiid-166 aiid-172 aiid-238 aiid-265 aiid-273 aiid-280 aiid-40 aiid-49 aiid-618 aiid-79 aiid-99
+S-008/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-008,mit-ai-risk-subdomain-4.3,9,aiid-1014 aiid-1314 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-299 aiid-610
+S-008/atlas-decision-bias,L2 structure+risk,S-008,atlas-decision-bias,8,aiid-124 aiid-135 aiid-140 aiid-154 aiid-161 aiid-238 aiid-265 aiid-618
+S-008/mit-ai-risk-subdomain-4.1,L2 structure+risk,S-008,mit-ai-risk-subdomain-4.1,5,aiid-1127 aiid-1213 aiid-1262 aiid-1518 aiid-692
+S-009/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-009,mit-ai-risk-subdomain-3.1,9,aiid-1137 aiid-1184 aiid-1262 aiid-1317 aiid-614 aiid-74 aiid-761 aiid-960 avid-AVID-2026-R0515
+S-009/atlas-nonconsensual-use,L2 structure+risk,S-009,atlas-nonconsensual-use,8,aiid-1089 aiid-1111 aiid-1214 aiid-1245 aiid-1262 aiid-1297 aiid-1317 aiid-1526
+S-009/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-009,mit-ai-risk-subdomain-4.3,7,aiid-1111 aiid-1214 aiid-1245 aiid-1297 aiid-1317 aiid-1318 aiid-1526
+S-009/mit-ai-risk-subdomain-1.1,L2 structure+risk,S-009,mit-ai-risk-subdomain-1.1,5,aiid-124 aiid-163 aiid-172 aiid-265 aiid-40
+S-009/mit-ai-risk-subdomain-4.1,L2 structure+risk,S-009,mit-ai-risk-subdomain-4.1,5,aiid-1089 aiid-1128 aiid-1262 aiid-692 aiid-761
+S-010/atlas-nonconsensual-use,L2 structure+risk,S-010,atlas-nonconsensual-use,21,aiid-1014 aiid-1023 aiid-1091 aiid-1127 aiid-1202 aiid-1262 aiid-1314 aiid-1317 aiid-1329 aiid-1331 aiid-1405 aiid-1429 aiid-1515 aiid-1518 aiid-1521 aiid-1553 aiid-1623 aiid-1755 aiid-299 aiid-610 aiid-690
+S-010/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-010,mit-ai-risk-subdomain-4.3,12,aiid-1014 aiid-1068 aiid-1314 aiid-1317 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-1588 aiid-299 aiid-610
+S-010/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-010,mit-ai-risk-subdomain-3.1,8,aiid-1023 aiid-1252 aiid-1262 aiid-1317 aiid-1504 aiid-1521 aiid-506 aiid-614
+S-010/mit-ai-risk-subdomain-4.1,L2 structure+risk,S-010,mit-ai-risk-subdomain-4.1,7,aiid-1091 aiid-1127 aiid-1202 aiid-1262 aiid-1518 aiid-1742 aiid-690
+S-011/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-011,mit-ai-risk-subdomain-3.1,7,aiid-1137 aiid-1262 aiid-1317 aiid-614 aiid-74 aiid-960 avid-AVID-2026-R0515
+S-011/mit-ai-risk-subdomain-1.1,L2 structure+risk,S-011,mit-ai-risk-subdomain-1.1,5,aiid-124 aiid-163 aiid-172 aiid-265 aiid-40
+S-012/atlas-nonconsensual-use,L2 structure+risk,S-012,atlas-nonconsensual-use,8,aiid-1089 aiid-1111 aiid-1214 aiid-1245 aiid-1262 aiid-1297 aiid-1317 aiid-1526
+S-012/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-012,mit-ai-risk-subdomain-4.3,7,aiid-1111 aiid-1214 aiid-1245 aiid-1297 aiid-1317 aiid-1318 aiid-1526
+S-012/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-012,mit-ai-risk-subdomain-3.1,6,aiid-1137 aiid-1184 aiid-1262 aiid-1317 aiid-74 aiid-960
+S-013/atlas-nonconsensual-use,L2 structure+risk,S-013,atlas-nonconsensual-use,8,aiid-1089 aiid-1111 aiid-1214 aiid-1245 aiid-1262 aiid-1297 aiid-1317 aiid-1526
+S-013/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-013,mit-ai-risk-subdomain-3.1,8,aiid-1137 aiid-1184 aiid-1262 aiid-1317 aiid-614 aiid-761 aiid-960 avid-AVID-2026-R0515
+S-013/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-013,mit-ai-risk-subdomain-4.3,7,aiid-1111 aiid-1214 aiid-1245 aiid-1297 aiid-1317 aiid-1318 aiid-1526
+S-014/atlas-nonconsensual-use,L2 structure+risk,S-014,atlas-nonconsensual-use,5,aiid-1023 aiid-1202 aiid-1244 aiid-1329 aiid-1359
+S-014/mit-ai-risk-subdomain-7.3,L2 structure+risk,S-014,mit-ai-risk-subdomain-7.3,5,aiid-136 aiid-268 aiid-35 aiid-7 aiid-796
+S-016/atlas-nonconsensual-use,L2 structure+risk,S-016,atlas-nonconsensual-use,15,aiid-1014 aiid-1023 aiid-1127 aiid-1262 aiid-1314 aiid-1329 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-1623 aiid-1755 aiid-299 aiid-610
+S-016/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-016,mit-ai-risk-subdomain-4.3,9,aiid-1014 aiid-1314 aiid-1331 aiid-1405 aiid-1429 aiid-1518 aiid-1553 aiid-299 aiid-610
+S-017/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-017,mit-ai-risk-subdomain-3.1,5,aiid-1137 aiid-1262 aiid-1317 aiid-74 aiid-960
+S-018/atlas-nonconsensual-use,L2 structure+risk,S-018,atlas-nonconsensual-use,8,aiid-1089 aiid-1111 aiid-1214 aiid-1245 aiid-1262 aiid-1297 aiid-1317 aiid-1526
+S-018/mit-ai-risk-subdomain-4.3,L2 structure+risk,S-018,mit-ai-risk-subdomain-4.3,7,aiid-1111 aiid-1214 aiid-1245 aiid-1297 aiid-1317 aiid-1318 aiid-1526
+S-018/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-018,mit-ai-risk-subdomain-3.1,5,aiid-1137 aiid-1184 aiid-1262 aiid-1317 aiid-960
+S-019/mit-ai-risk-subdomain-3.1,L2 structure+risk,S-019,mit-ai-risk-subdomain-3.1,6,aiid-1137 aiid-1262 aiid-1317 aiid-614 aiid-960 avid-AVID-2026-R0515
+S-020/atlas-nonconsensual-use,L2 structure+risk,S-020,atlas-nonconsensual-use,5,aiid-1023 aiid-1202 aiid-1244 aiid-1329 aiid-1359

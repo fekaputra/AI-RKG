@@ -30,3 +30,22 @@ extractor/llm_motif/output/audit/
 extractor/llm_motif/output/review/review_sheet_*
 *.log
 *.tar
+
+# llm_motif run caches and working outputs (back up the caches: they hold every model answer)
+extractor/llm_motif/cache_*/
+extractor/llm_motif/output_*/
+extractor/llm_motif/*.log
+# generated grouping pages and data (frozen copies live in staging/profiles/)
+docs/experiments/group_whole_system*/
+docs/experiments/group_graph/
+docs/experiments/rerun_20261217_examples/
+# editor session
+.strixonomy/
+
+# profile_kg: generated data and the re-typing cache (model answers: back up, don't delete); regenerate with the scripts
+profile_kg/data/
+profile_kg/cache_retype/
+profile_kg/*.log
+# paper sections are kept outside git
+latex/
+.DS_Store

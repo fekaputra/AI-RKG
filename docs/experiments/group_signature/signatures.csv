@@ -1,0 +1,164 @@
+incident_id,signature
+aiid-1014,Agent participatedIn Infer; Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-1023,Agent participatedIn Infer; Agent participatedIn Transform; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]; Transform produces Data[PersonalData]; Transform uses Data[PersonalData]
+aiid-103,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-105,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1068,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-108,Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-1089,Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1091,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-110,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-1105,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]
+aiid-1111,Agent participatedIn Infer; Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1127,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-1128,Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-113,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-1137,Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1157,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-116,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-118,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1184,Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1192,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1198,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1202,"Agent participatedIn Infer; Agent participatedIn Transform[ToolInvocation]; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel,PretrainedModel]; Transform[ToolInvocation] produces Data; Transform[ToolInvocation] uses Data"
+aiid-1211,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1213,Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model; Transform produces Data; Transform uses Data[PersonalData]
+aiid-1214,Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1216,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-124,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-1244,Agent participatedIn Transform[ToolInvocation]; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform[ToolInvocation] produces Data; Transform[ToolInvocation] uses Data
+aiid-1245,Agent participatedIn Infer; Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1252,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+aiid-1262,Agent participatedIn Infer; Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-128,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1297,Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1314,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-1317,Agent participatedIn Infer; Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1318,Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-1329,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+aiid-1331,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-135,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-1359,Agent participatedIn Transform[ToolInvocation]; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform[ToolInvocation] produces Data; Transform[ToolInvocation] uses Data
+aiid-136,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-140,Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-1405,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-141,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-1429,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-144,Infer produces Data; Infer uses Data; Infer uses Model; Process produces Data; Process uses Data
+aiid-145,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1478,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]
+aiid-1504,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1515,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1518,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-1521,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1526,Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-154,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-1553,Agent participatedIn Infer; Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-1588,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-160,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1607,Agent participatedIn Process; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-161,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-1623,Agent participatedIn Infer; Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-163,Infer produces Data; Infer uses Data; Infer uses Model; Process produces Data; Process uses Data
+aiid-1644,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform[Retrieval] produces Data; Transform[Retrieval] uses Data
+aiid-1658,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-166,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-1688,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-169,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1691,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-172,Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-1733,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1742,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1755,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-177,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1791,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-1813,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]
+aiid-182,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-1832,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-185,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-20,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-205,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]
+aiid-209,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-216,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-220,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-221,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-223,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-230,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-238,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-243,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]
+aiid-265,Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-268,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-271,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-273,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-280,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-283,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-284,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-292,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-297,Infer produces Data; Infer uses Data; Infer uses Model; Process produces Data; Process uses Data
+aiid-299,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-343,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-35,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Transform[ToolInvocation] produces Data; Transform[ToolInvocation] uses Data
+aiid-36,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-40,Agent participatedIn Process; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data
+aiid-49,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-503,Infer produces Data; Infer uses Data[ConfidentialData]; Infer uses Model[GenerativeModel]
+aiid-506,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-511,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-52,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model
+aiid-610,Agent participatedIn Infer; Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model[GenerativeModel]
+aiid-614,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-618,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-690,Agent participatedIn Infer; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-692,Agent participatedIn Process; Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data[PersonalData]
+aiid-7,Infer produces Data; Infer uses Data; Infer uses Model; Transform[ToolInvocation] produces Data; Transform[ToolInvocation] uses Data
+aiid-70,Infer produces Data; Infer uses Data; Infer uses Model
+aiid-74,Agent participatedIn Process; Infer produces Data[PersonalData]; Infer uses Data[PersonalData]; Infer uses Model; Process produces Data; Process uses Data[PersonalData]
+aiid-748,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+aiid-761,Agent participatedIn Infer; Infer produces Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-79,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+aiid-796,Infer produces Data; Infer uses Data; Infer uses Model; Transform produces Data; Transform uses Data
+aiid-960,Agent participatedIn Process; Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+aiid-99,Infer produces Data; Infer uses Data[PersonalData]; Infer uses Model
+avid-AVID-2023-V027,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2025-R0002,Infer produces Data; Infer uses Data; Infer uses Model[PretrainedModel]
+avid-AVID-2025-R0016,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+avid-AVID-2026-R0062,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0125,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0126,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+avid-AVID-2026-R0130,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0135,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+avid-AVID-2026-R0139,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+avid-AVID-2026-R0147,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0151,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0154,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+avid-AVID-2026-R0156,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+avid-AVID-2026-R0158,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0161,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0190,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0199,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0207,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0211,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0255,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0265,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Transform produces Data; Transform uses Data
+avid-AVID-2026-R0270,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0295,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0300,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0315,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0328,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0332,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0368,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0454,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0464,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0468,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0474,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0480,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+avid-AVID-2026-R0498,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0515,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]; Process produces Data; Process uses Data
+avid-AVID-2026-R0550,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0586,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0616,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0619,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0648,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0671,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0673,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
+avid-AVID-2026-R0691,Infer produces Data; Infer uses Data; Infer uses Model[GenerativeModel]
