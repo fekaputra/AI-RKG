@@ -91,7 +91,9 @@ class Ontology:
             n = self.local(c)
             if not keep(n):
                 continue
-            parents = sorted(self.local(p) for p in self.g.objects(c, RDFS.subClassOf) if isinstance(p, URIRef))
+            # Only AIRKG parents: external alignment superclasses (e.g. beam:System) are not part of the prompt vocabulary.
+            parents = sorted(self.local(p) for p in self.g.objects(c, RDFS.subClassOf)
+                             if isinstance(p, URIRef) and str(p).startswith(self.ns))
             text = f"- {n}" + (f" < {', '.join(parents)}" if parents else "")
             r = self._restrictions(c)
             if r:
