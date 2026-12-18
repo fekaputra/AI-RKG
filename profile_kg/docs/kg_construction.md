@@ -162,6 +162,9 @@ none of its data: the ontology layer (AIRISP snapshot, patches, extension, BEAM 
 `patterns.ttl` go into one sorted N-Triples file. `stats.md` lists triples per part, instances per class and
 dangling IRIs; `--validate` runs the integrity shapes (AIRISP's and the extension's) on the whole KG; AIRISP's
 `PatternDetectionShape` is left out, since it would match all 12,064 patterns against all 2,497 systems.
+`--sample=N [--seed=S]` (alone, no build) checks N random pattern shapes: each shape's query on each system must
+find exactly the pattern's support, including its evidence systems (seconds to about a minute per shape).
+The gzipped profiles, KG and shapes are in `profile_kg/release/` (see its README for regenerating the rest).
 
 ## 4. Choosing which shapes to run
 
