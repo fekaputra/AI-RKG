@@ -32,6 +32,13 @@ DEFAULTS = {
     "max_share": 0.3,
 }
 
+# marker -> its broader marker (opt-in, setting "marker_parents"; empty for the AIRKG settings), e.g.
+# SpecialCategoryPersonalData -> SensitivePersonalData -> PersonalData. A label carries only the most
+# specific marker of such a chain, and a broader one matches it (subsumption), so a pattern with
+# Data[PersonalData] contains an element labelled Data[SpecialCategoryPersonalData].
+# Module level because _general() is shared by signature and graph_pattern; set by Signer().
+MARKER_PARENTS: dict[str, str] = {}
+
 
 class Signer:
     """Reduces element classes to ``Anchor[markers]`` using the ontology's class hierarchy."""
@@ -42,6 +49,8 @@ class Signer:
         self.anchors = list(s["anchors"])
         self.markers = list(s["markers"])
         self.aliases = dict(s.get("marker_aliases") or {})
+        MARKER_PARENTS.clear()
+        MARKER_PARENTS.update(s.get("marker_parents") or {})
         known = set(vocab.element_classes) | {"Element"}
         # markers not (yet) in the ontology only match through an alias
         self.missing = sorted(m for m in self.markers if m not in known)
@@ -59,6 +68,8 @@ class Signer:
         sup |= {self.aliases[c] for c in list(sup) if c in self.aliases}
         anchor = next((a for a in self.anchors if a in sup), "Element")
         marks = [m for m in self.markers if m in sup]
+        implied = {a for m in marks for a in _broader(m)}
+        marks = [m for m in marks if m not in implied]  # only the most specific marker of a chain
         return f"{anchor}[{','.join(marks)}]" if marks else anchor
 
     def element_labels(self, answer: dict) -> dict[str, str]:
@@ -72,8 +83,18 @@ class Signer:
                       for f in answer["flows"] if f["from"] in lab and f["to"] in lab)
 
 
+def _broader(marker: str) -> list[str]:
+    out, m = [], MARKER_PARENTS.get(marker)
+    while m and m not in out:
+        out.append(m)
+        m = MARKER_PARENTS.get(m)
+    return out
+
+
 def _general(label: str) -> list[str]:
-    """The label and every version with fewer markers: A[x,y] -> A[x,y], A[x], A[y], A."""
+    """The label and every version with fewer markers: A[x,y] -> A[x,y], A[x], A[y], A.
+    With marker parents, a marker may also be replaced by a broader one:
+    Data[SpecialCategoryPersonalData] -> also Data[SensitivePersonalData], Data[PersonalData], Data."""
     if "[" not in label:
         return [label]
     anchor, marks = label[:-1].split("[", 1)
@@ -81,7 +102,14 @@ def _general(label: str) -> list[str]:
     out = []
     for k in range(len(ms) + 1):
         out += [f"{anchor}[{','.join(c)}]" if c else anchor for c in combinations(ms, k)]
-    return out
+    if not any(MARKER_PARENTS.get(m) for m in ms):
+        return out
+    from itertools import product
+    seen = dict.fromkeys(out)
+    for choice in product(*([m, *_broader(m), None] for m in ms)):
+        c = [m for m in choice if m]
+        seen.setdefault(f"{anchor}[{','.join(c)}]" if c else anchor)
+    return list(seen)
 
 
 def expand(triples: Iterable[Triple]) -> frozenset[Triple]:
