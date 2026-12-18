@@ -1,15 +1,13 @@
 # profile_kg: incident profiles to ontology instances
 
 A pipeline separate from the main build (`scripts/`, `make`): it turns the integrated incident profiles
-(`staging/profiles/integrated_20261217/`) into RDF instances of the AIRKG ontology. Status: design.
+(`staging/profiles/integrated_20261217_airisp/`) into RDF instances of the AIRISP ontology, and the risk patterns into SHACL shapes.
 
-## Stages (planned)
+## Steps
 
-1. **select**: `select_subset.py` writes a deterministic design subset to `data/subset_v1/` (done).
-2. **map**: profiles -> RDF (one `ak:AISystem` per incident, workflow, elements, flows, contexts, risks,
-   failure point, stakeholders, provenance). Needs the design decisions below.
-3. **validate**: SHACL (`ontology/new_design/shapes.ttl`, plus shapes for the new parts).
-4. **report**: counts and checks; then the full 2,501 profiles.
+[docs/kg_construction.md](docs/kg_construction.md) lists every step of the KG construction as the paper describes
+it (catalogues, shortlist, three profile runs, integration, alignment to AIRISP, pattern mining, RDF and shapes,
+shape selection), with the command, inputs, outputs and settings of each, and where paper and code differ.
 
 ## Design subset `data/subset_v1/`
 
